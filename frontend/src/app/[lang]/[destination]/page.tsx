@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, CloudRain, Compass, MapPin, Sparkles, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, CloudRain, Compass, MapPin, Route, Sparkles, Wallet } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
 import { fetchDestinationOverview } from "@/features/destinations/api/destinations-api";
@@ -140,17 +140,17 @@ async function Overview({ params }: { params: Params }) {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Button asChild size="lg" className="h-11 rounded-xl px-5 text-sm font-semibold">
+                <Link href={routes.plan(lang, slug)}>
+                  <Route data-icon="inline-start" />
+                  {dict.destination.planTrip}
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-5 text-sm font-semibold">
                 <Link href={routes.places(lang, slug)}>
                   {dict.destination.seePlaces}
                   <ArrowRight data-icon="inline-end" />
                 </Link>
               </Button>
-              <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-border bg-card/60 px-3.5 py-2.5 text-xs text-muted-foreground">
-                <span className="font-semibold text-foreground">{dict.destination.planTrip}</span>
-                <span className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[0.68rem] font-medium text-secondary-foreground">
-                  {dict.destination.soon}
-                </span>
-              </span>
             </div>
           </div>
 
@@ -209,14 +209,18 @@ async function Overview({ params }: { params: Params }) {
             <p className="max-w-[64ch] text-base leading-relaxed text-foreground sm:text-lg">{overview.intro}</p>
           </div>
 
-          <aside className="rounded-2xl border border-dashed border-border bg-muted/45 p-5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-display text-lg font-semibold text-foreground">{dict.destination.planTrip}</span>
-              <span className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[0.68rem] font-semibold uppercase text-secondary-foreground">
-                {dict.destination.soon}
-              </span>
+          <aside className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-2xs">
+            <span className="font-display text-lg font-semibold text-foreground">{dict.destination.planTrip}</span>
+            <p className="text-sm leading-relaxed text-muted-foreground">{dict.destination.planTripHint}</p>
+            <div className="ticket-divider pt-3">
+              <Link
+                href={routes.plan(lang, slug)}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+              >
+                {dict.destination.planTripCta}
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{dict.destination.planTripHint}</p>
           </aside>
         </Container>
       )}

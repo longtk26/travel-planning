@@ -49,6 +49,20 @@ type DiscoveryConfig struct {
 	ResultsPerQuery int           // places requested per category search (max 20)
 }
 
+type ItineraryConfig struct {
+	AnthropicAPIKey   string        // empty = no LLM: the heuristic planner and templates generate plans
+	LLMModel          string        // default claude-opus-5-5
+	LLMEffort         string        // low | medium | high: lower keeps generation under the 20 s target
+	LLMMaxTokens      int           // per proposal
+	LLMInputUsdPerMT  float64       // price per million input tokens, for the per-generation cost log
+	LLMOutputUsdPerMT float64       // price per million output tokens
+	GenerationTimeout time.Duration // whole pipeline incl. repair rounds; falls back to template/heuristic after
+	RepairRounds      int           // max LLM repair rounds (E2-S4: 2)
+	KeepVersions      int           // itinerary versions kept per trip (E2-S6: 20)
+	EditCookieMaxAge  time.Duration // lifetime of the anonymous edit-token cookie
+	CookieSecure      bool          // Secure flag on cookies (on outside development)
+}
+
 type Config struct {
 	Server       ServerConfig
 	Database     DatabaseConfig
@@ -56,4 +70,5 @@ type Config struct {
 	Ranking      RankingConfig
 	Sync         SyncConfig
 	Discovery    DiscoveryConfig
+	Itinerary    ItineraryConfig
 }

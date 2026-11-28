@@ -183,6 +183,16 @@ func (f *fakePlaces) ListForScoring(_ context.Context, destinationID string, now
 	return out, nil
 }
 
+func (f *fakePlaces) FindByIDs(_ context.Context, ids []string, now time.Time) ([]entity.Place, error) {
+	var out []entity.Place
+	for _, id := range ids {
+		if p, ok := f.places[id]; ok {
+			out = append(out, f.withLiveSnapshot(*p, now))
+		}
+	}
+	return out, nil
+}
+
 func (f *fakePlaces) SaveScores(_ context.Context, scores map[string]entity.PlaceScore) error {
 	for id, s := range scores {
 		f.scores[id] = s

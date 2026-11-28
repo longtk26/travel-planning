@@ -6,6 +6,7 @@
 //	go run ./cmd/cli sync-places [--every 6h]   (discovery for stale destinations + snapshot refresh)
 //	go run ./cmd/cli recompute-scores [--destination da-lat]
 //	go run ./cmd/cli google-usage
+//	go run ./cmd/cli seed-templates --file seeds/itinerary-templates.json
 package main
 
 import (
@@ -24,6 +25,8 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
 	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
+	itinerarydto "github.com/longtk26/travel-planning/backend/app/modules/itinerary/dto"
+	itineraryin "github.com/longtk26/travel-planning/backend/app/modules/itinerary/ports/in"
 	"go.uber.org/fx"
 )
 
@@ -36,6 +39,7 @@ commands:
   sync-places        [--every 6h]   discover stale destinations + refresh Google snapshots, once or repeatedly
   recompute-scores   [--destination <slug>]   all destinations when omitted
   google-usage       this month's Google calls per SKU vs. the configured caps
+  seed-templates     --file seeds/itinerary-templates.json   curated itinerary templates (needs discovered places)
 `
 
 func main() {
@@ -62,7 +66,8 @@ func run(command string, args []string) error {
 
 	gin.SetMode(gin.ReleaseMode) // routes are registered by the shared container but never served
 	var jobs discoveryin.IDiscoveryJobs
-	fxApp := app.BuildCLIContainer(fx.Populate(&jobs))
+	var itineraryJobs itineraryin.IItineraryJobs
+	fxApp := app.BuildCLIContainer(fx.Populate(&jobs, &itineraryJobs))
 	if err := fxApp.Start(ctx); err != nil {
 		return err
 	}
@@ -96,6 +101,8 @@ func run(command string, args []string) error {
 			return err
 		}
 		return printJSON(report)
+	case "seed-templates":
+		return seedTemplates(ctx, itineraryJobs, orDefault(*file, "seeds/itinerary-templates.json"))
 	default:
 		fmt.Fprint(os.Stderr, usage)
 		return fmt.Errorf("unknown command %q", command)
@@ -120,6 +127,38 @@ func seedDestinations(ctx context.Context, jobs discoveryin.IDiscoveryJobs, path
 		return err
 	}
 	return printJSON(result)
+}
+
+func seedTemplates(ctx context.Context, jobs itineraryin.IItineraryJobs, path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	var seeds []itinerarydto.TemplateSeedDto
+	dec := json.NewDecoder(f)
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&seeds); err != nil {
+		return fmt.Errorf("parse %s: %w", path, err)
+	}
+	results, err := jobs.SeedTemplates(ctx, seeds)
+	if err != nil {
+		return err
+	}
+	if err := printJSON(results); err != nil {
+		return err
+	}
+	drafts := 0
+	for _, r := range results {
+		if !r.Published {
+			drafts++
+		}
+	}
+	if drafts > 0 {
+		fmt.Fprintf(os.Stderr, "%d template(s) kept as draft: see issues above\n", drafts)
+	}
+	return nil
 }
 
 func importPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, destination, path string) error {

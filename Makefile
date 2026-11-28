@@ -9,7 +9,7 @@ PG_CONTAINER ?= postgres
 PSQL = docker exec $(PG_CONTAINER) psql -U $(DB_USER) -tAc
 
 .DEFAULT_GOAL := help
-.PHONY: help be fe setup db-create migrate seed discover import usage test check-env
+.PHONY: help be fe setup db-create migrate seed discover templates import usage test check-env
 
 help: ## Show available targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' Makefile | awk 'BEGIN {FS = ":.*## "} {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -20,7 +20,7 @@ be: setup ## Prepare the database and run the Go API on :8080
 fe: frontend/node_modules ## Run the Next.js dev server on :3000 (talks to the API on :8080)
 	cd frontend && pnpm dev
 
-setup: check-env db-create migrate seed discover ## Create DB, migrate, seed destinations, discover places
+setup: check-env db-create migrate seed discover templates ## Create DB, migrate, seed destinations, discover places, seed templates
 
 check-env:
 	@test -f backend/.env || { echo "backend/.env is missing: cp backend/.env.example backend/.env"; exit 1; }
@@ -38,6 +38,9 @@ seed: ## Upsert destinations from backend/seeds/destinations.json (no Google cal
 
 discover: ## Find places on Google for destinations not refreshed in 25 days (7 calls each; force=1 redoes all)
 	cd backend && go run ./cmd/cli discover-places $(if $(force),--force) $(if $(destination),--destination $(destination))
+
+templates: ## Upsert curated itinerary templates (published only when every place resolves and validates)
+	cd backend && go run ./cmd/cli seed-templates --file seeds/itinerary-templates.json
 
 import: ## Optional curated layer from a CSV (destination=da-lat file=seeds/places/da-lat.csv)
 	cd backend && go run ./cmd/cli import-places --destination $(or $(destination),da-lat) --file $(or $(file),seeds/places/da-lat.csv)

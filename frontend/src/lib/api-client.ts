@@ -18,21 +18,44 @@ function baseUrl(): string {
   return typeof window === "undefined" ? SERVER_API_BASE_URL : "";
 }
 
+async function toApiError(response: Response): Promise<ApiError> {
+  let message = response.statusText;
+  try {
+    const body: { message?: string; errors?: { field: string; message: string }[] } = await response.json();
+    message = body.message ?? body.errors?.map((e) => `${e.field}: ${e.message}`).join("; ") ?? message;
+  } catch {
+    // Non-JSON error body: keep the status text.
+  }
+  return new ApiError(response.status, message);
+}
+
 export async function apiGet<TData>(path: string, signal?: AbortSignal): Promise<TData> {
   const response = await fetch(`${baseUrl()}${path}`, {
     signal,
     headers: { Accept: "application/json" },
   });
-  if (!response.ok) {
-    let message = response.statusText;
-    try {
-      const body: { message?: string } = await response.json();
-      message = body.message ?? message;
-    } catch {
-      // Non-JSON error body: keep the status text.
-    }
-    throw new ApiError(response.status, message);
-  }
+  if (!response.ok) throw await toApiError(response);
+  return response.json() as Promise<TData>;
+}
+
+/**
+ * JSON write from the browser. Same-origin, so the trip edit-token cookie (httpOnly, set by the API) is sent
+ * and stored automatically; page scripts never see it.
+ */
+export async function apiSend<TData>(
+  method: "POST" | "PUT" | "PATCH",
+  path: string,
+  body: unknown,
+  signal?: AbortSignal,
+): Promise<TData> {
+  const response = await fetch(`${baseUrl()}${path}`, {
+    method,
+    signal,
+    credentials: "same-origin",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify(body ?? {}),
+  });
+  if (!response.ok) throw await toApiError(response);
   return response.json() as Promise<TData>;
 }
 

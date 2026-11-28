@@ -31,4 +31,8 @@ recompute:
 usage:
 	go run ./cmd/cli google-usage
 
-.PHONY: run test db gorm-gen newmg up upto down downto seed import sync worker recompute usage
+# Itinerary planning (Epic 2): curated templates, after places are discovered
+templates:
+	go run ./cmd/cli seed-templates --file seeds/itinerary-templates.json
+
+.PHONY: run test db gorm-gen newmg up upto down downto seed import sync worker recompute usage templates

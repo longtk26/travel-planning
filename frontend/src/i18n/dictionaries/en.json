@@ -16,7 +16,7 @@
     "switchLanguageLabel": "View in Vietnamese",
     "home": "Home",
     "explore": "Explore",
-    "itinerarySoon": "Itineraries · Soon"
+    "myTrips": "My trips"
   },
   "home": {
     "eyebrow": "Vietnam Field Guide",
@@ -51,8 +51,7 @@
     "overview": "Overview",
     "seePlaces": "See places",
     "planTrip": "Plan my trip",
-    "planTripHint": "Auto 2D1N / 3D2N itineraries & shared group funds are coming soon.",
-    "soon": "Soon",
+    "planTripHint": "A time-blocked plan for 1 to 4 days: opening hours, travel time and meals checked, with a cost estimate.",
     "inSeason": "Ideal this month",
     "bestTime": "Best time to visit",
     "budget": "Per person / day",
@@ -67,7 +66,8 @@
     "seeAll": "See all places",
     "areas": "Neighborhoods & areas",
     "noTopPlaces": "Not enough data to rank places yet.",
-    "placeCount": "{count} places"
+    "placeCount": "{count} places",
+    "planTripCta": "Start planning"
   },
   "places": {
     "title": "Places in {name}",
@@ -119,14 +119,16 @@
     "address": "Address",
     "openInMaps": "Open in Google Maps",
     "addToTrip": "Add to my trip",
-    "soon": "Soon",
     "editorNote": "Field note",
     "morePhotos": "Show {count} more photos",
     "photoBy": "Photo:",
     "noPhoto": "No photo yet",
     "photoUnavailable": "Photo temporarily unavailable",
     "map": "Map",
-    "unknown": "Not available"
+    "unknown": "Not available",
+    "addToTripHint": "Pick a trip to {name} to add this place.",
+    "noTripYet": "No trip here yet.",
+    "startTrip": "Plan a new trip"
   },
   "attribution": {
     "source": "Ratings and opening hours from {provider}"
@@ -196,5 +198,276 @@
     "popularTitle": "Popular guides",
     "regions": "North · Central · South Vietnam",
     "data": "Place data includes content from Google Maps."
+  },
+  "plan": {
+    "title": "Plan {name}",
+    "metaTitle": "Plan a trip to {name}",
+    "subtitle": "A few quick questions, then Đi Đâu builds a time-blocked plan. Change anything afterwards.",
+    "back": "Back to {name}",
+    "step": "Step {current} of {total}",
+    "next": "Continue",
+    "prev": "Back",
+    "submit": "Build my itinerary",
+    "submitting": "Creating your trip…",
+    "whenTitle": "When are you going?",
+    "startDate": "Start date",
+    "duration": "Duration",
+    "custom": "Custom",
+    "days": "Days",
+    "nights": "Nights",
+    "presetLabel": "{days}D{nights}N",
+    "dayTrip": "Day trip",
+    "arriveTime": "Arrival time",
+    "departTime": "Departure time",
+    "timesHint": "Defaults assume an overnight bus in and an evening ride out. Picking a specific bus or flight comes later.",
+    "whoTitle": "Who's going, from where?",
+    "origin": "Leaving from",
+    "partySize": "Travellers",
+    "people": "{count} people",
+    "styleTitle": "Trip style",
+    "budget": "Budget",
+    "pace": "Pace",
+    "likesTitle": "What do you enjoy?",
+    "interests": "Interests",
+    "interestsHint": "Pick as many as you like; the plan favours places that fit.",
+    "mustVisit": "Must-visit places",
+    "mustVisitHint": "Optional. If one can't fit (closed that day, for example), we tell you why.",
+    "searchPlaces": "Search places in {name}…",
+    "noResults": "No matching places.",
+    "selected": "{count} of 10 selected",
+    "errors": {
+      "startDate": "Pick today or a later date",
+      "partySize": "Between 1 and 30 people",
+      "days": "Between 1 and 10 days",
+      "nights": "Nights must be between 0 and the number of days",
+      "times": "A day trip needs at least 4 hours",
+      "generic": "Couldn't create the trip: {message}"
+    },
+    "origins": {
+      "hcm": "Ho Chi Minh City",
+      "hanoi": "Hanoi",
+      "other": "Somewhere else"
+    },
+    "budgets": {
+      "budget": "Budget",
+      "mid": "Mid-range",
+      "premium": "Comfort"
+    },
+    "budgetHints": {
+      "budget": "Under ~800k ₫ per person per day",
+      "mid": "~800k – 1.8M ₫ per person per day",
+      "premium": "From ~1.8M ₫ per person per day"
+    },
+    "paces": {
+      "relaxed": "Relaxed",
+      "balanced": "Balanced",
+      "packed": "Packed"
+    },
+    "paceHints": {
+      "relaxed": "3 stops a day, late starts",
+      "balanced": "4 stops a day",
+      "packed": "5–6 stops a day, early starts"
+    },
+    "interestLabels": {
+      "nature": "Nature",
+      "food": "Food",
+      "cafe": "Cafés",
+      "photo": "Photo spots",
+      "culture": "Culture & history",
+      "adventure": "Active",
+      "nightlife": "Nightlife",
+      "family": "Family & kids"
+    }
+  },
+  "trip": {
+    "metaTitle": "Trip to {name}",
+    "eyebrow": "Itinerary",
+    "title": "{name} · {days}",
+    "dates": "{start} – {end}",
+    "people": "{count} people",
+    "dayTab": "Day {n}",
+    "dayHeading": "Day {n} · {date}",
+    "notFound": "This trip can't be opened",
+    "notFoundHint": "Trips open only in the browser that created them (accounts for syncing come later). Start a new trip instead.",
+    "loadError": "Couldn't load the trip.",
+    "retry": "Try again",
+    "draftTitle": "Ready to plan",
+    "draftHint": "We pick places that fit your interests, order them by opening hours, and work out travel and meals.",
+    "generate": "Build itinerary",
+    "generating": "Building your itinerary…",
+    "progress": [
+      "Picking places that fit you",
+      "Ordering by opening hours",
+      "Working out travel and meals",
+      "Estimating costs"
+    ],
+    "sources": {
+      "llm": "Suggested by AI, checked against opening hours and travel time",
+      "template": "Based on a tested itinerary",
+      "heuristic": "Built automatically from top-rated places"
+    },
+    "actions": {
+      "regenerate": "Regenerate",
+      "regenerateTitle": "Regenerate the whole itinerary?",
+      "regenerateHint": "Locked items stay where they are; everything else is planned again.",
+      "regenerateDay": "Regenerate this day",
+      "confirm": "Regenerate",
+      "cancel": "Cancel",
+      "undo": "Undo",
+      "history": "History",
+      "settings": "Trip details",
+      "addPlace": "Add place",
+      "addCustom": "Add custom item",
+      "more": "Options",
+      "lock": "Lock this time",
+      "unlock": "Unlock",
+      "remove": "Remove",
+      "swap": "Swap for another place",
+      "editTime": "Edit time",
+      "moveTo": "Move to day {n}",
+      "navigate": "Directions",
+      "dayRoute": "Day route in Google Maps",
+      "dragHandle": "Drag to reorder",
+      "moveUp": "Move up",
+      "moveDown": "Move down"
+    },
+    "saved": "Saved",
+    "saveError": "Couldn't save: {message}",
+    "conflict": "The itinerary changed elsewhere; reloaded.",
+    "items": {
+      "arrive": "Arrive in {destination}",
+      "depart": "Head home",
+      "check_in": "Check in",
+      "check_out": "Check out",
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "mealNearby": "{meal} nearby",
+      "free_time": "Free time",
+      "stayTbd": "Stay: choose in a later step",
+      "transportTbd": "Transport: choose in a later step",
+      "unavailable": "This place is no longer available"
+    },
+    "free": "{duration} free",
+    "locked": "Locked",
+    "modes": {
+      "walk": "Walk",
+      "motorbike": "Motorbike",
+      "car": "Car / taxi"
+    },
+    "leg": "{mode} · {minutes} min · {distance}",
+    "violationsTitle": "{count} things to review",
+    "allGood": "All checks pass: opening hours, travel time and meals.",
+    "violations": {
+      "invalid_time": "End time must be after the start",
+      "overlap": "Overlaps the previous item by {minutes} min",
+      "place_closed": "Closed at this time",
+      "place_unavailable": "No longer in the catalogue",
+      "travel_too_tight": "Not enough travel time: needs {needed}, has {gap}",
+      "meal_outside_window": "{meal} should be between {start} and {end}",
+      "meal_missing": "No {meal} yet ({start}–{end})",
+      "day_too_long": "Day runs {span}, longer than your pace ({max})",
+      "before_arrival": "Before you arrive ({time})",
+      "after_departure": "After you leave ({time})",
+      "check_in_too_early": "Check-in usually starts at {time}",
+      "check_out_too_late": "Check out by {time}",
+      "check_in_missing": "No check-in yet"
+    },
+    "notices": {
+      "must_visit_closed": "{name} is closed on your travel days.",
+      "must_visit_no_time": "There wasn't room for {name}. You can add it by hand.",
+      "must_visit_unknown": "One of your must-visit places is no longer available."
+    },
+    "cost": {
+      "title": "Estimated cost",
+      "perPerson": "Per person",
+      "total": "Whole group ({count} people)",
+      "contribution": "Suggested fund contribution: {amount} per person",
+      "contributionHint": "Usable as the group fund contribution (coming soon).",
+      "categories": {
+        "transport_intercity": "Getting there & back",
+        "transport_local": "Getting around",
+        "accommodation": "Stay",
+        "food": "Food & drink",
+        "tickets": "Tickets",
+        "other": "Other (10% buffer)"
+      },
+      "notes": {
+        "intercity_not_included": "Bus or flight tickets there and back are not included.",
+        "prices_estimated": "Prices are ranges estimated from local data and your budget level."
+      },
+      "notIncluded": "Not included",
+      "rooms": "{rooms} rooms × {nights} nights"
+    },
+    "history": {
+      "title": "Edit history",
+      "hint": "The last 20 versions are kept.",
+      "current": "Current",
+      "restore": "Restore",
+      "items": "{count} items",
+      "reasons": {
+        "generate": "Generated",
+        "regenerate_day": "Day regenerated",
+        "edit": "Edited",
+        "restore": "Restored"
+      }
+    },
+    "addPlace": {
+      "title": "Add a place",
+      "toDay": "To day",
+      "search": "Search places…",
+      "all": "All",
+      "add": "Add",
+      "added": "Added {name}",
+      "inTrip": "Already in the itinerary",
+      "empty": "No matching places."
+    },
+    "custom": {
+      "title": "Custom item",
+      "name": "Name",
+      "namePlaceholder": "e.g. Souvenir shopping, nap",
+      "start": "Start",
+      "end": "End",
+      "note": "Note",
+      "costPerPerson": "Cost per person (₫)",
+      "save": "Save"
+    },
+    "editTime": {
+      "title": "Edit time",
+      "start": "Start",
+      "duration": "Duration (minutes)",
+      "shift": "Shift later items to fit",
+      "save": "Save"
+    },
+    "swap": {
+      "title": "Swap place",
+      "hint": "Same kind, open in this time slot, close to the previous stop.",
+      "away": "{distance} away",
+      "choose": "Choose",
+      "empty": "No suitable alternatives for this slot."
+    },
+    "settings": {
+      "title": "Trip details",
+      "hint": "Costs and checks update to match. To change the number of days, start a new trip.",
+      "save": "Save"
+    },
+    "attribution": "Ratings, opening hours and locations: {provider}.",
+    "privacy": "This trip is saved in this browser. Signing in to share and sync comes later.",
+    "perPerson": "/person"
+  },
+  "trips": {
+    "title": "My trips",
+    "subtitle": "Trips created in this browser.",
+    "empty": "No trips yet.",
+    "emptyCta": "Pick a destination",
+    "days": "{days}D{nights}N",
+    "dayTrip": "Day trip",
+    "status": {
+      "draft": "Draft",
+      "planned": "Planned",
+      "ongoing": "Under way",
+      "completed": "Done"
+    },
+    "updated": "Updated {date}"
   }
 }

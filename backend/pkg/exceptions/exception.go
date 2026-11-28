@@ -15,6 +15,9 @@ var (
 	ErrForbidden = func(message string, err error) *AppError {
 		return NewException(http.StatusForbidden, "FORBIDDEN", message, err)
 	}
+	ErrConflict = func(message string, err error) *AppError {
+		return NewException(http.StatusConflict, "CONFLICT", message, err)
+	}
 	ErrServiceUnavailable = func(message string, err error) *AppError {
 		return NewException(http.StatusServiceUnavailable, "SERVICE_UNAVAILABLE", message, err)
 	}

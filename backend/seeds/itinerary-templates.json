@@ -1,0 +1,323 @@
+[
+  {
+    "slug": "da-lat-2n1d-classic",
+    "destination": "da-lat",
+    "days": 2,
+    "nights": 1,
+    "name_vi": "Đà Lạt 2N1Đ — Kinh điển",
+    "name_en": "Da Lat 2D1N — Classic",
+    "description_vi": "Những điểm phải đến lần đầu tới Đà Lạt: hồ, nhà thờ, biệt thự cổ, thiền viện và đồi chè.",
+    "description_en": "The first-timer's Da Lat: the lake, churches, old villas, a monastery and tea hills.",
+    "pace": "balanced",
+    "interests": [
+      "nature",
+      "photo",
+      "culture"
+    ],
+    "items": [
+      {
+        "day": 1,
+        "kind": "breakfast",
+        "place": "Bánh căn Nhà Chung",
+        "note_vi": "Bánh căn nóng giòn, món sáng đặc trưng Đà Lạt",
+        "note_en": "Crispy bánh căn, Da Lat's signature breakfast"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Hồ Xuân Hương",
+        "note_vi": "Dạo quanh hồ trung tâm khi sương còn mỏng",
+        "note_en": "Walk the central lake while the mist lifts"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Nhà thờ Con Gà",
+        "note_vi": "Nhà thờ chính tòa hơn 80 năm, biểu tượng của thành phố",
+        "note_en": "The 80-year-old cathedral, a city landmark"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Dinh Bảo Đại",
+        "note_vi": "Dinh thự mùa hè của vị vua cuối cùng",
+        "note_en": "The last emperor's summer palace"
+      },
+      {
+        "day": 1,
+        "kind": "lunch",
+        "place": "Quán cơm Linh Đà Lạt",
+        "note_vi": "Cơm gia đình kiểu Đà Lạt, giá dễ chịu",
+        "note_en": "Home-style Da Lat rice dishes at fair prices"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Biệt thự Hằng Nga",
+        "note_vi": "Kiến trúc kỳ lạ như truyện cổ tích, nhiều góc chụp",
+        "note_en": "A fairy-tale oddity of a building, great for photos"
+      },
+      {
+        "day": 1,
+        "kind": "dinner",
+        "place": "Lẩu gà lá é Tao Ngộ",
+        "note_vi": "Lẩu gà lá é ấm bụng cho buổi tối se lạnh",
+        "note_en": "Chicken hotpot with lá é herb for a chilly evening"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Chợ Đà Lạt",
+        "note_vi": "Chợ đêm: bánh tráng nướng, sữa đậu nành nóng",
+        "note_en": "Night market: grilled rice paper and hot soy milk"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Đồi chè Cầu Đất",
+        "note_vi": "Đồi chè xanh mướt, đẹp nhất buổi sáng",
+        "note_en": "Rolling tea hills, best in the morning"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Thiền viện Trúc Lâm",
+        "note_vi": "Thiền viện yên tĩnh nhìn xuống hồ Tuyền Lâm",
+        "note_en": "A quiet monastery above Tuyen Lam lake"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Ga Đà Lạt",
+        "note_vi": "Nhà ga cổ kiến trúc Pháp, ghé chụp ảnh trước khi về",
+        "note_en": "The French-era station, one last photo before leaving"
+      }
+    ]
+  },
+  {
+    "slug": "da-lat-2n1d-chill-cafes",
+    "destination": "da-lat",
+    "days": 2,
+    "nights": 1,
+    "name_vi": "Đà Lạt 2N1Đ — Chill cà phê",
+    "name_en": "Da Lat 2D1N — Chill cafés",
+    "description_vi": "Nhịp chậm, nhiều quán cà phê view đẹp, chợ đêm và dạo phố.",
+    "description_en": "Slow days of view cafés, the night market and city strolls.",
+    "pace": "relaxed",
+    "interests": [
+      "cafe",
+      "photo",
+      "food"
+    ],
+    "items": [
+      {
+        "day": 1,
+        "kind": "breakfast",
+        "place": "Bánh căn Nhà Chung",
+        "note_vi": "Bắt đầu ngày mới với bánh căn nóng",
+        "note_en": "Start the day with hot bánh căn"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Hồ Xuân Hương",
+        "note_vi": "Dạo hồ buổi sáng, không khí trong lành",
+        "note_en": "A fresh morning walk around the lake"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Kokoro Cafe",
+        "note_vi": "Quán cà phê nhỏ xinh, ngồi lâu không chán",
+        "note_en": "A cosy café you can linger in"
+      },
+      {
+        "day": 1,
+        "kind": "lunch",
+        "place": "Quán cơm Linh Đà Lạt",
+        "note_vi": "Bữa trưa cơm nhà ấm cúng",
+        "note_en": "A homely rice lunch"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Horizon Coffee",
+        "note_vi": "Ngắm thung lũng và thành phố lúc chiều",
+        "note_en": "Valley and city views in the afternoon"
+      },
+      {
+        "day": 1,
+        "kind": "dinner",
+        "place": "Lẩu gà lá é Tao Ngộ",
+        "note_vi": "Lẩu gà lá é, món tối nhất định phải thử",
+        "note_en": "Chicken hotpot with lá é, a must-try dinner"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Chợ Đêm Đà Lạt",
+        "note_vi": "Ăn vặt và mua áo len ở chợ đêm",
+        "note_en": "Street snacks and woollens at the night market"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "New Light Coffee",
+        "note_vi": "Cà phê sáng trong khu phố yên tĩnh",
+        "note_en": "Morning coffee on a quiet street"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Quảng trường Lâm Viên",
+        "note_vi": "Quảng trường với nụ hoa dã quỳ khổng lồ bên hồ",
+        "note_en": "The lakeside square with giant flower-bud sculptures"
+      },
+      {
+        "day": 2,
+        "kind": "lunch",
+        "place": "Quán cơm Linh Đà Lạt - Sương Nguyệt Anh",
+        "note_vi": "Cơm trưa trước khi rời Đà Lạt",
+        "note_en": "A last rice lunch before leaving"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Lỡ Đà Lạt",
+        "note_vi": "Quán cà phê view đồi thông để chào tạm biệt",
+        "note_en": "A pine-hill view café to say goodbye"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Ga Đà Lạt",
+        "note_vi": "Nhà ga cổ, chụp ảnh lưu niệm",
+        "note_en": "The old station for a souvenir photo"
+      }
+    ]
+  },
+  {
+    "slug": "da-lat-3n2d-explorer",
+    "destination": "da-lat",
+    "days": 3,
+    "nights": 2,
+    "name_vi": "Đà Lạt 3N2Đ — Khám phá",
+    "name_en": "Da Lat 3D2N — Explorer",
+    "description_vi": "Trung tâm thành phố, núi Langbiang, thung lũng và săn mây Cầu Đất.",
+    "description_en": "The city centre, Langbiang mountain, the valleys and cloud-hunting at Cau Dat.",
+    "pace": "balanced",
+    "interests": [
+      "nature",
+      "photo",
+      "adventure",
+      "culture"
+    ],
+    "items": [
+      {
+        "day": 1,
+        "kind": "breakfast",
+        "place": "Bánh căn Nhà Chung",
+        "note_vi": "Bánh căn nóng giòn mở màn chuyến đi",
+        "note_en": "Crispy bánh căn to open the trip"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Hồ Xuân Hương",
+        "note_vi": "Dạo hồ, làm quen với thành phố",
+        "note_en": "A lakeside walk to get your bearings"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Nhà thờ Con Gà",
+        "note_vi": "Nhà thờ chính tòa màu hồng nổi tiếng",
+        "note_en": "The famous pink cathedral"
+      },
+      {
+        "day": 1,
+        "kind": "lunch",
+        "place": "Quán cơm Linh Đà Lạt",
+        "note_vi": "Cơm gia đình kiểu Đà Lạt",
+        "note_en": "Home-style Da Lat rice dishes"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Biệt thự Hằng Nga",
+        "note_vi": "Ngôi nhà kỳ dị nhiều góc chụp",
+        "note_en": "The quirky Crazy House"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Thiền viện Trúc Lâm",
+        "note_vi": "Thiền viện yên tĩnh trên đồi Phụng Hoàng",
+        "note_en": "A quiet monastery on Phoenix hill"
+      },
+      {
+        "day": 1,
+        "kind": "dinner",
+        "place": "Lẩu gà lá é Tao Ngộ",
+        "note_vi": "Lẩu gà lá é cho buổi tối đầu tiên",
+        "note_en": "Chicken hotpot for the first evening"
+      },
+      {
+        "day": 1,
+        "kind": "activity",
+        "place": "Chợ Đà Lạt",
+        "note_vi": "Chợ đêm và ăn vặt",
+        "note_en": "Night market snacks"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Núi Langbiang",
+        "note_vi": "Leo hoặc đi xe jeep lên đỉnh, nên đi sớm",
+        "note_en": "Hike or jeep to the summit; go early"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Thung lũng Tình Yêu",
+        "note_vi": "Thung lũng hồ và đồi thông thơ mộng",
+        "note_en": "A romantic valley of lake and pines"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Đồi Mộng Mơ",
+        "note_vi": "Khu vườn nhiều tiểu cảnh để chụp ảnh",
+        "note_en": "Gardens full of photo spots"
+      },
+      {
+        "day": 2,
+        "kind": "activity",
+        "place": "Quảng trường Lâm Viên",
+        "note_vi": "Dạo quảng trường bên hồ buổi tối",
+        "note_en": "An evening stroll on the lakeside square"
+      },
+      {
+        "day": 3,
+        "kind": "activity",
+        "place": "Đồi chè Cầu Đất",
+        "note_vi": "Đồi chè và mây sớm ở Cầu Đất",
+        "note_en": "Tea hills and early clouds at Cau Dat"
+      },
+      {
+        "day": 3,
+        "kind": "activity",
+        "place": "Thiên Đường Săn Mây Cầu Đất",
+        "note_vi": "Điểm săn mây nổi tiếng gần đồi chè",
+        "note_en": "A famous cloud-hunting spot near the tea hills"
+      },
+      {
+        "day": 3,
+        "kind": "activity",
+        "place": "Ga Đà Lạt",
+        "note_vi": "Nhà ga cổ trước khi về",
+        "note_en": "The old station before heading home"
+      }
+    ]
+  }
+]

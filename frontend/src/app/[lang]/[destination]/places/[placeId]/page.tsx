@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft, Clock, ExternalLink, MapPin, Plus, Sun, Ticket, Wallet } from "lucide-react";
+import { ArrowLeft, Clock, ExternalLink, MapPin, Sun, Ticket, Wallet } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
 import { fetchPlaceDetail } from "@/features/places/api/places-api";
@@ -11,6 +11,7 @@ import { MapEmbed } from "@/features/places/components/MapEmbed";
 import { PlacePhotos } from "@/features/places/components/PlacePhotos";
 import { RatingLine } from "@/features/places/components/RatingLine";
 import type { TPlaceDetail } from "@/features/places/types";
+import { AddToTrip } from "@/features/trips/components/AddToTrip";
 import type { TLocale } from "@/i18n/config";
 import { getDictionary, type TDictionary } from "@/i18n/get-dictionary";
 import { routes } from "@/i18n/routes";
@@ -188,15 +189,17 @@ async function PlaceDetail({ params }: Props) {
                 </a>
               </Button>
             )}
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-border bg-muted/45 px-4 py-3 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-                <Plus className="size-3.5 text-primary" aria-hidden />
-                {dict.place.addToTrip}
-              </span>
-              <span className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[0.68rem] font-semibold uppercase text-secondary-foreground">
-                {dict.place.soon}
-              </span>
-            </div>
+            <AddToTrip
+              lang={lang}
+              placeId={place.id}
+              destination={place.destination}
+              strings={{
+                addToTrip: dict.place.addToTrip,
+                addToTripHint: dict.place.addToTripHint,
+                noTripYet: dict.place.noTripYet,
+                startTrip: dict.place.startTrip,
+              }}
+            />
           </div>
         </aside>
       </div>

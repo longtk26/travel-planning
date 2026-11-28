@@ -57,6 +57,9 @@ func (r *PlaceRepository) listQuery(ctx context.Context, f domain.PlaceListFilte
 	if f.Category != nil {
 		q = q.Where("places.category = ?", string(*f.Category))
 	}
+	if f.SearchKey != "" {
+		q = q.Where("places.search_key LIKE ?", "%"+f.SearchKey+"%")
+	}
 	if len(f.Tags) > 0 {
 		tags, _ := json.Marshal(f.Tags)
 		q = q.Where("places.tags @> ?::jsonb", string(tags))
@@ -149,6 +152,18 @@ func (r *PlaceRepository) ListForScoring(ctx context.Context, destinationID stri
 	var rows []models.Place
 	err := r.conn(ctx).Preload("Snapshot", "expires_at > ?", now).
 		Where("destination_id = ?", destinationID).Find(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	return r.toEntities(rows), nil
+}
+
+func (r *PlaceRepository) FindByIDs(ctx context.Context, ids []string, now time.Time) ([]entity.Place, error) {
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	var rows []models.Place
+	err := r.conn(ctx).Preload("Snapshot", "expires_at > ?", now).Where("id IN ?", ids).Find(&rows).Error
 	if err != nil {
 		return nil, err
 	}

@@ -2,6 +2,7 @@ package dto
 
 type ListPlacesQueryDto struct {
 	Lang     string   `form:"lang" binding:"omitempty,oneof=vi en"`
+	Q        string   `form:"q" binding:"max=100"` // name search, diacritic-insensitive
 	Category string   `form:"category" binding:"omitempty,oneof=attraction food cafe viewpoint market nightlife nature"`
 	Tags     string   `form:"tags" binding:"max=200"` // comma-separated; place must have all of them
 	Area     string   `form:"area" binding:"max=100"`

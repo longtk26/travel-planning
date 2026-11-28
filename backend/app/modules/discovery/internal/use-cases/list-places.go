@@ -9,6 +9,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/rules"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
+	"github.com/longtk26/travel-planning/backend/pkg/textnorm"
 )
 
 // ListPlaces browses a destination's places with filters, sorting and pagination (E1-S6).
@@ -49,6 +50,9 @@ func (uc *DiscoveryUseCases) ListPlaces(ctx context.Context, destinationSlug str
 	if query.Category != "" {
 		category := entity.PlaceCategory(query.Category)
 		filter.Category = &category
+	}
+	if key := textnorm.SearchKey(query.Q); key != "" {
+		filter.SearchKey = key
 	}
 	if area := strings.TrimSpace(query.Area); area != "" {
 		filter.Area = &area

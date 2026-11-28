@@ -20,6 +20,7 @@ const (
 type PlaceListFilter struct {
 	DestinationID      string
 	Category           *entity.PlaceCategory
+	SearchKey          string   // normalised substring of the name; empty = no filter
 	Tags               []string // place must have all tags
 	Area               *string
 	PriceMaxVnd        *int64 // compares COALESCE(ticket_price, avg_spend); unknown prices are excluded
@@ -43,6 +44,8 @@ type IPlaceRepository interface {
 
 	// ListForScoring returns every place of a destination (hidden included) with its live snapshot.
 	ListForScoring(ctx context.Context, destinationID string, now time.Time) ([]entity.Place, error)
+	// FindByIDs returns the places with these ids (hidden included) with their live snapshots; unknown ids are skipped.
+	FindByIDs(ctx context.Context, ids []string, now time.Time) ([]entity.Place, error)
 	SaveScores(ctx context.Context, scores map[string]entity.PlaceScore) error
 
 	// ListDueForSync returns visible places with a google_place_id whose snapshot is missing or

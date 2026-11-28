@@ -16,7 +16,7 @@
     "switchLanguageLabel": "Xem bằng tiếng Anh",
     "home": "Trang chủ",
     "explore": "Khám phá",
-    "itinerarySoon": "Lịch trình · Sắp có"
+    "myTrips": "Chuyến đi của tôi"
   },
   "home": {
     "eyebrow": "Sổ tay du lịch Việt Nam",
@@ -51,8 +51,7 @@
     "overview": "Tổng quan",
     "seePlaces": "Xem địa điểm",
     "planTrip": "Lên lịch trình",
-    "planTripHint": "Tự động tạo lịch trình 2N1Đ, 3N2Đ và quỹ nhóm SePay sắp ra mắt.",
-    "soon": "Sắp có",
+    "planTripHint": "Lịch trình theo giờ cho 1 đến 4 ngày: giờ mở cửa, đường đi và bữa ăn đã được kiểm tra, kèm ước tính chi phí.",
     "inSeason": "Đang vào mùa đẹp",
     "bestTime": "Thời điểm đẹp",
     "budget": "Chi phí / người / ngày",
@@ -67,7 +66,8 @@
     "seeAll": "Xem tất cả địa điểm",
     "areas": "Các khu vực nên ghé",
     "noTopPlaces": "Chưa có đủ dữ liệu để xếp hạng địa điểm.",
-    "placeCount": "{count} địa điểm"
+    "placeCount": "{count} địa điểm",
+    "planTripCta": "Lên lịch trình"
   },
   "places": {
     "title": "Địa điểm ở {name}",
@@ -119,14 +119,16 @@
     "address": "Địa chỉ",
     "openInMaps": "Mở trong Google Maps",
     "addToTrip": "Thêm vào chuyến đi",
-    "soon": "Sắp có",
     "editorNote": "Ghi chú thực địa",
     "morePhotos": "Xem thêm {count} ảnh",
     "photoBy": "Ảnh:",
     "noPhoto": "Chưa có ảnh",
     "photoUnavailable": "Ảnh tạm thời không hiển thị được",
     "map": "Bản đồ",
-    "unknown": "Chưa có thông tin"
+    "unknown": "Chưa có thông tin",
+    "addToTripHint": "Chọn chuyến đi tới {name} để thêm địa điểm này.",
+    "noTripYet": "Chưa có chuyến đi nào tới đây.",
+    "startTrip": "Lên lịch trình mới"
   },
   "attribution": {
     "source": "Đánh giá và giờ mở cửa từ {provider}"
@@ -196,5 +198,276 @@
     "popularTitle": "Điểm đến phổ biến",
     "regions": "Bắc · Trung · Nam Việt Nam",
     "data": "Dữ liệu địa điểm có sử dụng Google Maps."
+  },
+  "plan": {
+    "title": "Lên lịch trình {name}",
+    "metaTitle": "Lên lịch trình {name}",
+    "subtitle": "Vài câu hỏi nhanh, rồi Đi Đâu xếp lịch theo giờ cho bạn. Bạn chỉnh lại thoải mái sau.",
+    "back": "Về {name}",
+    "step": "Bước {current}/{total}",
+    "next": "Tiếp tục",
+    "prev": "Quay lại",
+    "submit": "Tạo lịch trình",
+    "submitting": "Đang tạo chuyến đi…",
+    "whenTitle": "Khi nào đi?",
+    "startDate": "Ngày bắt đầu",
+    "duration": "Thời gian",
+    "custom": "Tuỳ chỉnh",
+    "days": "Số ngày",
+    "nights": "Số đêm",
+    "presetLabel": "{days}N{nights}Đ",
+    "dayTrip": "1 ngày",
+    "arriveTime": "Giờ đến nơi",
+    "departTime": "Giờ rời đi",
+    "timesHint": "Mặc định xe giường nằm tới sáng sớm và về chiều tối. Chọn xe/máy bay cụ thể sẽ có ở bước sau.",
+    "whoTitle": "Đi cùng ai, từ đâu?",
+    "origin": "Khởi hành từ",
+    "partySize": "Số người",
+    "people": "{count} người",
+    "styleTitle": "Kiểu chuyến đi",
+    "budget": "Ngân sách",
+    "pace": "Nhịp độ",
+    "likesTitle": "Bạn thích gì?",
+    "interests": "Sở thích",
+    "interestsHint": "Chọn bao nhiêu cũng được, lịch trình sẽ ưu tiên những nơi hợp.",
+    "mustVisit": "Nhất định phải đến",
+    "mustVisitHint": "Không bắt buộc. Nếu nơi nào không xếp được (ví dụ đóng cửa), chúng tôi sẽ báo lý do.",
+    "searchPlaces": "Tìm địa điểm ở {name}…",
+    "noResults": "Không tìm thấy địa điểm phù hợp.",
+    "selected": "Đã chọn {count}/10",
+    "errors": {
+      "startDate": "Chọn ngày bắt đầu từ hôm nay trở đi",
+      "partySize": "Từ 1 đến 30 người",
+      "days": "Từ 1 đến 10 ngày",
+      "nights": "Số đêm từ 0 đến số ngày",
+      "times": "Chuyến đi trong ngày cần ít nhất 4 tiếng",
+      "generic": "Chưa tạo được chuyến đi: {message}"
+    },
+    "origins": {
+      "hcm": "TP. Hồ Chí Minh",
+      "hanoi": "Hà Nội",
+      "other": "Nơi khác"
+    },
+    "budgets": {
+      "budget": "Tiết kiệm",
+      "mid": "Vừa phải",
+      "premium": "Thoải mái"
+    },
+    "budgetHints": {
+      "budget": "Khoảng dưới 800k ₫/người/ngày",
+      "mid": "Khoảng 800k – 1,8 triệu ₫/người/ngày",
+      "premium": "Từ 1,8 triệu ₫/người/ngày"
+    },
+    "paces": {
+      "relaxed": "Thong thả",
+      "balanced": "Vừa phải",
+      "packed": "Dày đặc"
+    },
+    "paceHints": {
+      "relaxed": "3 điểm/ngày, dậy muộn",
+      "balanced": "4 điểm/ngày",
+      "packed": "5–6 điểm/ngày, dậy sớm"
+    },
+    "interestLabels": {
+      "nature": "Thiên nhiên",
+      "food": "Ăn uống",
+      "cafe": "Cà phê",
+      "photo": "Chụp ảnh, check-in",
+      "culture": "Văn hoá, lịch sử",
+      "adventure": "Vận động",
+      "nightlife": "Về đêm",
+      "family": "Gia đình, trẻ nhỏ"
+    }
+  },
+  "trip": {
+    "metaTitle": "Chuyến đi {name}",
+    "eyebrow": "Lịch trình",
+    "title": "{name} · {days}",
+    "dates": "{start} – {end}",
+    "people": "{count} người",
+    "dayTab": "Ngày {n}",
+    "dayHeading": "Ngày {n} · {date}",
+    "notFound": "Không mở được chuyến đi này",
+    "notFoundHint": "Chuyến đi chỉ mở được trên trình duyệt đã tạo ra nó (chưa có tài khoản để đồng bộ). Hãy tạo chuyến đi mới.",
+    "loadError": "Không tải được chuyến đi.",
+    "retry": "Thử lại",
+    "draftTitle": "Sẵn sàng xếp lịch",
+    "draftHint": "Chúng tôi chọn địa điểm hợp sở thích, xếp theo giờ mở cửa, tính đường đi và bữa ăn.",
+    "generate": "Tạo lịch trình",
+    "generating": "Đang xếp lịch trình…",
+    "progress": [
+      "Chọn địa điểm hợp với bạn",
+      "Xếp theo giờ mở cửa",
+      "Tính đường đi và bữa ăn",
+      "Ước tính chi phí"
+    ],
+    "sources": {
+      "llm": "AI gợi ý, đã kiểm tra giờ mở cửa và đường đi",
+      "template": "Theo lịch trình mẫu đã kiểm chứng",
+      "heuristic": "Tự động từ các địa điểm được đánh giá cao"
+    },
+    "actions": {
+      "regenerate": "Tạo lại",
+      "regenerateTitle": "Tạo lại cả lịch trình?",
+      "regenerateHint": "Các mục đã ghim được giữ nguyên, phần còn lại sẽ được xếp mới.",
+      "regenerateDay": "Tạo lại ngày này",
+      "confirm": "Tạo lại",
+      "cancel": "Huỷ",
+      "undo": "Hoàn tác",
+      "history": "Lịch sử",
+      "settings": "Thông tin chuyến đi",
+      "addPlace": "Thêm địa điểm",
+      "addCustom": "Thêm mục riêng",
+      "more": "Tuỳ chọn",
+      "lock": "Ghim giờ này",
+      "unlock": "Bỏ ghim",
+      "remove": "Xoá",
+      "swap": "Đổi địa điểm khác",
+      "editTime": "Sửa giờ",
+      "moveTo": "Chuyển sang ngày {n}",
+      "navigate": "Chỉ đường",
+      "dayRoute": "Lộ trình ngày trên Google Maps",
+      "dragHandle": "Kéo để sắp xếp lại",
+      "moveUp": "Lên trên",
+      "moveDown": "Xuống dưới"
+    },
+    "saved": "Đã lưu",
+    "saveError": "Chưa lưu được: {message}",
+    "conflict": "Lịch trình vừa thay đổi ở nơi khác, đã tải lại.",
+    "items": {
+      "arrive": "Đến {destination}",
+      "depart": "Lên đường về",
+      "check_in": "Nhận phòng",
+      "check_out": "Trả phòng",
+      "breakfast": "Ăn sáng",
+      "lunch": "Ăn trưa",
+      "dinner": "Ăn tối",
+      "mealNearby": "{meal} gần đó",
+      "free_time": "Thời gian tự do",
+      "stayTbd": "Chỗ ở: chọn ở bước sau",
+      "transportTbd": "Phương tiện: chọn ở bước sau",
+      "unavailable": "Địa điểm không còn khả dụng"
+    },
+    "free": "Trống {duration}",
+    "locked": "Đã ghim",
+    "modes": {
+      "walk": "Đi bộ",
+      "motorbike": "Xe máy",
+      "car": "Ô tô / taxi"
+    },
+    "leg": "{mode} · {minutes} phút · {distance}",
+    "violationsTitle": "{count} điều cần xem lại",
+    "allGood": "Lịch trình hợp lệ: giờ mở cửa, đường đi và bữa ăn đều ổn.",
+    "violations": {
+      "invalid_time": "Giờ kết thúc phải sau giờ bắt đầu",
+      "overlap": "Trùng {minutes} phút với mục trước",
+      "place_closed": "Địa điểm đóng cửa vào giờ này",
+      "place_unavailable": "Địa điểm không còn trong danh mục",
+      "travel_too_tight": "Không kịp di chuyển: cần {needed}, chỉ có {gap}",
+      "meal_outside_window": "{meal} nên trong khoảng {start}–{end}",
+      "meal_missing": "Chưa có {meal} ({start}–{end})",
+      "day_too_long": "Ngày dài {span}, vượt nhịp đã chọn ({max})",
+      "before_arrival": "Trước giờ đến nơi ({time})",
+      "after_departure": "Sau giờ rời đi ({time})",
+      "check_in_too_early": "Nhận phòng thường từ {time}",
+      "check_out_too_late": "Cần trả phòng trước {time}",
+      "check_in_missing": "Chưa có giờ nhận phòng"
+    },
+    "notices": {
+      "must_visit_closed": "{name} đóng cửa trong những ngày bạn đi.",
+      "must_visit_no_time": "Không đủ thời gian cho {name}. Bạn có thể thêm thủ công.",
+      "must_visit_unknown": "Một địa điểm bạn chọn không còn khả dụng."
+    },
+    "cost": {
+      "title": "Chi phí ước tính",
+      "perPerson": "Mỗi người",
+      "total": "Cả nhóm ({count} người)",
+      "contribution": "Gợi ý góp quỹ: {amount}/người",
+      "contributionHint": "Dùng làm mức góp cho quỹ nhóm (sắp có).",
+      "categories": {
+        "transport_intercity": "Xe/máy bay đi về",
+        "transport_local": "Di chuyển tại chỗ",
+        "accommodation": "Chỗ ở",
+        "food": "Ăn uống",
+        "tickets": "Vé tham quan",
+        "other": "Khác (dự phòng 10%)"
+      },
+      "notes": {
+        "intercity_not_included": "Chưa gồm vé xe/máy bay đi về.",
+        "prices_estimated": "Giá là khoảng ước tính từ dữ liệu địa phương và mức ngân sách."
+      },
+      "notIncluded": "Chưa tính",
+      "rooms": "{rooms} phòng × {nights} đêm"
+    },
+    "history": {
+      "title": "Lịch sử chỉnh sửa",
+      "hint": "Giữ 20 phiên bản gần nhất.",
+      "current": "Hiện tại",
+      "restore": "Khôi phục",
+      "items": "{count} mục",
+      "reasons": {
+        "generate": "Tạo lịch trình",
+        "regenerate_day": "Tạo lại một ngày",
+        "edit": "Chỉnh sửa",
+        "restore": "Khôi phục"
+      }
+    },
+    "addPlace": {
+      "title": "Thêm địa điểm",
+      "toDay": "Vào ngày",
+      "search": "Tìm địa điểm…",
+      "all": "Tất cả",
+      "add": "Thêm",
+      "added": "Đã thêm {name}",
+      "inTrip": "Đã có trong lịch trình",
+      "empty": "Không có địa điểm phù hợp."
+    },
+    "custom": {
+      "title": "Mục riêng",
+      "name": "Tên",
+      "namePlaceholder": "Ví dụ: Mua quà, nghỉ trưa",
+      "start": "Bắt đầu",
+      "end": "Kết thúc",
+      "note": "Ghi chú",
+      "costPerPerson": "Chi phí/người (₫)",
+      "save": "Lưu"
+    },
+    "editTime": {
+      "title": "Sửa giờ",
+      "start": "Bắt đầu",
+      "duration": "Thời lượng (phút)",
+      "shift": "Dời các mục phía sau cho vừa",
+      "save": "Lưu"
+    },
+    "swap": {
+      "title": "Đổi địa điểm",
+      "hint": "Cùng loại, mở cửa vào khung giờ này, gần điểm trước.",
+      "away": "cách {distance}",
+      "choose": "Chọn",
+      "empty": "Không có lựa chọn phù hợp cho khung giờ này."
+    },
+    "settings": {
+      "title": "Thông tin chuyến đi",
+      "hint": "Chi phí và kiểm tra sẽ cập nhật theo. Muốn đổi số ngày, hãy tạo chuyến đi mới.",
+      "save": "Lưu"
+    },
+    "attribution": "Điểm đánh giá, giờ mở cửa và vị trí: {provider}.",
+    "privacy": "Chuyến đi được lưu trên trình duyệt này. Đăng nhập để chia sẻ và đồng bộ sẽ có sau.",
+    "perPerson": "/người"
+  },
+  "trips": {
+    "title": "Chuyến đi của tôi",
+    "subtitle": "Các chuyến đi đã tạo trên trình duyệt này.",
+    "empty": "Bạn chưa có chuyến đi nào.",
+    "emptyCta": "Chọn điểm đến",
+    "days": "{days}N{nights}Đ",
+    "dayTrip": "1 ngày",
+    "status": {
+      "draft": "Bản nháp",
+      "planned": "Đã có lịch trình",
+      "ongoing": "Đang đi",
+      "completed": "Đã xong"
+    },
+    "updated": "Cập nhật {date}"
   }
 }

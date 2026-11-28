@@ -15,6 +15,18 @@ export const placesSegment: Record<TLocale, string> = {
   en: "places",
 };
 
+/** Localized "plan a trip" segment under a destination. The app folder is always `plan`. */
+export const planSegment: Record<TLocale, string> = {
+  vi: "len-ke-hoach",
+  en: "plan",
+};
+
+/** Localized top-level "trips" segment. The app folder is always `trips`. */
+export const tripsSegment: Record<TLocale, string> = {
+  vi: "chuyen-di",
+  en: "trips",
+};
+
 export const intlLocale: Record<TLocale, string> = {
   vi: "vi-VN",
   en: "en-US",

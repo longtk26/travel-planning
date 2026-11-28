@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Compass } from "lucide-react";
+import { Compass, Route } from "lucide-react";
 import { BrandWordmark } from "@/components/BrandMark";
 import { Container } from "@/components/layout/Container";
 import { LanguageSwitch, LanguageSwitchLink } from "@/components/LanguageSwitch";
@@ -30,15 +30,23 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
             <Compass className="size-4 text-primary" aria-hidden />
             {dict.nav.explore}
           </Link>
-          <span
-            aria-disabled="true"
-            className="inline-flex h-9 cursor-default items-center rounded-lg px-3 text-xs font-medium text-muted-foreground/80"
+          <Link
+            href={routes.trips(lang)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
-            {dict.nav.itinerarySoon}
-          </span>
+            <Route className="size-4 text-primary" aria-hidden />
+            {dict.nav.myTrips}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href={routes.trips(lang)}
+            aria-label={dict.nav.myTrips}
+            className="inline-flex size-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none md:hidden"
+          >
+            <Route className="size-4 text-primary" aria-hidden />
+          </Link>
           <ThemeToggle labels={dict.theme} className="hidden sm:inline-flex" />
           {/* The switch reads the current path, which is only known at request time. */}
           <Suspense
