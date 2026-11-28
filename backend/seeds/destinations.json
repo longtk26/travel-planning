@@ -1,0 +1,97 @@
+[
+  {
+    "slug": "da-lat",
+    "slug_en": "dalat",
+    "name": { "vi": "Đà Lạt", "en": "Da Lat" },
+    "tagline": {
+      "vi": "Thành phố ngàn hoa, se lạnh quanh năm",
+      "en": "The cool, flower-filled city of the Central Highlands"
+    },
+    "intro": {
+      "vi": "Đà Lạt nằm trên cao nguyên Lâm Viên, khí hậu mát mẻ quanh năm với rừng thông, hồ nước, đồi chè và những quán cà phê view thung lũng.",
+      "en": "Da Lat sits on the Lang Biang plateau with a cool climate all year, pine forests, lakes, tea hills and valley-view cafés."
+    },
+    "province": "Lâm Đồng",
+    "center": { "lat": 11.9404, "lng": 108.4583 },
+    "bounds": {
+      "low": { "lat": 11.85, "lng": 108.33 },
+      "high": { "lat": 12.08, "lng": 108.58 }
+    },
+    "hero_image_url": "",
+    "best_months": [12, 1, 2, 3],
+    "typical_weather": [
+      { "month": 1, "temp_min_c": 12, "temp_max_c": 23, "rainfall_mm": 10, "note": { "vi": "Mùa khô, se lạnh, mai anh đào nở cuối tháng", "en": "Dry and chilly; cherry blossoms late in the month" } },
+      { "month": 2, "temp_min_c": 13, "temp_max_c": 24, "rainfall_mm": 20, "note": { "vi": "Mùa khô, nắng đẹp", "en": "Dry and sunny" } },
+      { "month": 3, "temp_min_c": 14, "temp_max_c": 25, "rainfall_mm": 60, "note": { "vi": "Cuối mùa khô", "en": "End of the dry season" } },
+      { "month": 4, "temp_min_c": 15, "temp_max_c": 25, "rainfall_mm": 150, "note": { "vi": "Bắt đầu có mưa chiều", "en": "Afternoon showers begin" } },
+      { "month": 5, "temp_min_c": 16, "temp_max_c": 24, "rainfall_mm": 200, "note": { "vi": "Mùa mưa", "en": "Rainy season" } },
+      { "month": 6, "temp_min_c": 16, "temp_max_c": 23, "rainfall_mm": 190, "note": { "vi": "Mùa mưa", "en": "Rainy season" } },
+      { "month": 7, "temp_min_c": 16, "temp_max_c": 22, "rainfall_mm": 220, "note": { "vi": "Mùa mưa", "en": "Rainy season" } },
+      { "month": 8, "temp_min_c": 16, "temp_max_c": 22, "rainfall_mm": 230, "note": { "vi": "Mùa mưa", "en": "Rainy season" } },
+      { "month": 9, "temp_min_c": 16, "temp_max_c": 22, "rainfall_mm": 270, "note": { "vi": "Mưa nhiều nhất", "en": "Wettest month" } },
+      { "month": 10, "temp_min_c": 15, "temp_max_c": 22, "rainfall_mm": 230, "note": { "vi": "Cuối mùa mưa", "en": "End of the rainy season" } },
+      { "month": 11, "temp_min_c": 14, "temp_max_c": 22, "rainfall_mm": 90, "note": { "vi": "Mùa hoa dã quỳ", "en": "Wild sunflower season" } },
+      { "month": 12, "temp_min_c": 13, "temp_max_c": 22, "rainfall_mm": 30, "note": { "vi": "Mùa khô, lạnh nhất năm", "en": "Dry season, coldest month" } }
+    ],
+    "top_areas": [
+      { "name": { "vi": "Trung tâm & Hồ Xuân Hương", "en": "City centre & Xuan Huong Lake" }, "description": { "vi": "Chợ Đà Lạt, quảng trường Lâm Viên, đi bộ quanh hồ", "en": "Da Lat market, Lam Vien square, lakeside walks" } },
+      { "name": { "vi": "Hồ Tuyền Lâm", "en": "Tuyen Lam Lake" }, "description": { "vi": "Thiền viện Trúc Lâm, thác Datanla, rừng thông", "en": "Truc Lam monastery, Datanla falls, pine forest" } },
+      { "name": { "vi": "Cầu Đất", "en": "Cau Dat" }, "description": { "vi": "Đồi chè, săn mây lúc bình minh", "en": "Tea hills, sunrise cloud-hunting" } },
+      { "name": { "vi": "Lạc Dương", "en": "Lac Duong" }, "description": { "vi": "Núi Langbiang, trekking", "en": "Lang Biang mountain, trekking" } }
+    ],
+    "budget_per_person_per_day": { "min_vnd": 500000, "max_vnd": 1500000 },
+    "status": "published",
+    "sort_order": 1
+  },
+  {
+    "slug": "hoi-an",
+    "slug_en": "hoian",
+    "name": { "vi": "Hội An", "en": "Hoi An" },
+    "tagline": { "vi": "Phố cổ đèn lồng", "en": "The lantern-lit ancient town" },
+    "intro": { "vi": "", "en": "" },
+    "province": "Quảng Nam",
+    "center": { "lat": 15.8801, "lng": 108.338 },
+    "bounds": { "low": { "lat": 15.8, "lng": 108.25 }, "high": { "lat": 15.96, "lng": 108.45 } },
+    "hero_image_url": "",
+    "best_months": [2, 3, 4],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": { "min_vnd": 0, "max_vnd": 0 },
+    "status": "coming_soon",
+    "sort_order": 2
+  },
+  {
+    "slug": "sa-pa",
+    "slug_en": "sapa",
+    "name": { "vi": "Sa Pa", "en": "Sa Pa" },
+    "tagline": { "vi": "Ruộng bậc thang và đỉnh Fansipan", "en": "Rice terraces and Fansipan peak" },
+    "intro": { "vi": "", "en": "" },
+    "province": "Lào Cai",
+    "center": { "lat": 22.3364, "lng": 103.8438 },
+    "bounds": { "low": { "lat": 22.2, "lng": 103.7 }, "high": { "lat": 22.45, "lng": 103.95 } },
+    "hero_image_url": "",
+    "best_months": [9, 10, 3, 4],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": { "min_vnd": 0, "max_vnd": 0 },
+    "status": "coming_soon",
+    "sort_order": 3
+  },
+  {
+    "slug": "phu-quoc",
+    "slug_en": "phu-quoc",
+    "name": { "vi": "Phú Quốc", "en": "Phu Quoc" },
+    "tagline": { "vi": "Đảo ngọc phương Nam", "en": "The pearl island of the south" },
+    "intro": { "vi": "", "en": "" },
+    "province": "Kiên Giang",
+    "center": { "lat": 10.2899, "lng": 103.984 },
+    "bounds": { "low": { "lat": 9.95, "lng": 103.8 }, "high": { "lat": 10.45, "lng": 104.1 } },
+    "hero_image_url": "",
+    "best_months": [11, 12, 1, 2, 3],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": { "min_vnd": 0, "max_vnd": 0 },
+    "status": "coming_soon",
+    "sort_order": 4
+  }
+]

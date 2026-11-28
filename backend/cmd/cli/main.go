@@ -1,0 +1,173 @@
+// Command cli runs discovery data jobs: seeding, CSV import, Google sync and score recompute.
+//
+//	go run ./cmd/cli seed-destinations --file seeds/destinations.json
+//	go run ./cmd/cli import-places --destination da-lat --file seeds/places/da-lat.csv
+//	go run ./cmd/cli sync-places [--every 6h]
+//	go run ./cmd/cli recompute-scores [--destination da-lat]
+//	go run ./cmd/cli google-usage
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	"github.com/longtk26/travel-planning/backend/app"
+	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
+	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
+	"go.uber.org/fx"
+)
+
+const usage = `usage: cli <command> [flags]
+
+commands:
+  seed-destinations  --file seeds/destinations.json
+  import-places      --destination <slug> --file <csv>
+  sync-places        [--every 6h]   refresh Google snapshots once, or repeatedly
+  recompute-scores   [--destination <slug>]   all destinations when omitted
+  google-usage       this month's Google calls per SKU vs. the configured caps
+`
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Fprint(os.Stderr, usage)
+		os.Exit(2)
+	}
+	if err := run(os.Args[1], os.Args[2:]); err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+}
+
+func run(command string, args []string) error {
+	fs := flag.NewFlagSet(command, flag.ExitOnError)
+	file := fs.String("file", "", "input file")
+	destination := fs.String("destination", "", "destination slug")
+	every := fs.Duration("every", 0, "repeat interval for sync-places (0 = run once)")
+	_ = fs.Parse(args)
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	gin.SetMode(gin.ReleaseMode) // routes are registered by the shared container but never served
+	var jobs discoveryin.IDiscoveryJobs
+	fxApp := app.BuildCLIContainer(fx.Populate(&jobs))
+	if err := fxApp.Start(ctx); err != nil {
+		return err
+	}
+	defer func() { _ = fxApp.Stop(context.Background()) }()
+
+	switch command {
+	case "seed-destinations":
+		return seedDestinations(ctx, jobs, orDefault(*file, "seeds/destinations.json"))
+	case "import-places":
+		if *destination == "" || *file == "" {
+			return fmt.Errorf("import-places requires --destination and --file")
+		}
+		return importPlaces(ctx, jobs, *destination, *file)
+	case "sync-places":
+		return syncPlaces(ctx, jobs, *every)
+	case "recompute-scores":
+		if err := jobs.RecomputeScores(ctx, *destination); err != nil {
+			return err
+		}
+		fmt.Println("scores recomputed")
+		return nil
+	case "google-usage":
+		report, err := jobs.GoogleUsageReport(ctx)
+		if err != nil {
+			return err
+		}
+		return printJSON(report)
+	default:
+		fmt.Fprint(os.Stderr, usage)
+		return fmt.Errorf("unknown command %q", command)
+	}
+}
+
+func seedDestinations(ctx context.Context, jobs discoveryin.IDiscoveryJobs, path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	var seeds []dto.DestinationSeedDto
+	dec := json.NewDecoder(f)
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&seeds); err != nil {
+		return fmt.Errorf("parse %s: %w", path, err)
+	}
+	result, err := jobs.SeedDestinations(ctx, seeds)
+	if err != nil {
+		return err
+	}
+	return printJSON(result)
+}
+
+func importPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, destination, path string) error {
+	rows, parseErrors, err := readPlaceCSV(path)
+	if err != nil {
+		return err
+	}
+	result, err := jobs.ImportPlaces(ctx, destination, rows)
+	if err != nil {
+		return err
+	}
+	if len(parseErrors) > 0 {
+		result.Errors = append(parseErrors, result.Errors...)
+		result.Skipped += len(parseErrors)
+	}
+	if err := printJSON(result); err != nil {
+		return err
+	}
+	if len(result.Errors) > 0 {
+		return fmt.Errorf("%d row(s) skipped", len(result.Errors))
+	}
+	return nil
+}
+
+func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, every time.Duration) error {
+	runOnce := func() error {
+		result, err := jobs.SyncGoogleSnapshots(ctx)
+		if err != nil {
+			return err
+		}
+		return printJSON(result)
+	}
+	if every <= 0 {
+		return runOnce()
+	}
+
+	ticker := time.NewTicker(every)
+	defer ticker.Stop()
+	for {
+		if err := runOnce(); err != nil {
+			fmt.Fprintln(os.Stderr, "sync failed:", err) // keep the worker alive; next tick retries
+		}
+		select {
+		case <-ctx.Done():
+			return nil
+		case <-ticker.C:
+		}
+	}
+}
+
+func printJSON(v any) error {
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", "  ")
+	return enc.Encode(v)
+}
+
+func orDefault(value, fallback string) string {
+	if value == "" {
+		return fallback
+	}
+	return value
+}

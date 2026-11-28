@@ -1,0 +1,34 @@
+run:
+	go run cmd/main.go
+test:
+	go test ./...
+db:
+	docker compose up -d --wait postgres
+gorm-gen:
+	gorm gen -i ./app/models -o ./app/generated
+newmg:
+	migrate create -ext sql -dir migrations $(name)
+up:
+	@bash scripts/migrate-up.sh $(version)
+upto:
+	@bash scripts/migrate-upto.sh $(version)
+down:
+	@bash scripts/migrate-down.sh $(version)
+downto:
+	@bash scripts/migrate-downto.sh $(version)
+
+# Discovery data jobs (Epic 1)
+seed:
+	go run ./cmd/cli seed-destinations --file seeds/destinations.json
+import:
+	go run ./cmd/cli import-places --destination $(or $(destination),da-lat) --file $(or $(file),seeds/places/da-lat.csv)
+sync:
+	go run ./cmd/cli sync-places
+worker:
+	go run ./cmd/cli sync-places --every $(or $(every),6h)
+recompute:
+	go run ./cmd/cli recompute-scores --destination "$(destination)"
+usage:
+	go run ./cmd/cli google-usage
+
+.PHONY: run test db gorm-gen newmg up upto down downto seed import sync worker recompute usage
