@@ -1,6 +1,6 @@
 # Epic 1 — Destination Discovery
 
-> Status: DRAFT · Priority: P0 · Depends on: Epic 8 (admin CMS for curation)
+> Status: IN PROGRESS · Priority: P0 · Traveller side first; admin curation deferred until Epic 8 (see [Deferred](#deferred-until-epic-8-admin))
 
 ## Goal
 
@@ -22,13 +22,18 @@ engine (Epic 2) has high-quality candidates.
 
 ## Data model (draft)
 
-- `destination`: id, slug (`da-lat`), name_vi, name_en, province, center lat/lng, hero image, best months, typical weather,
-  status (draft/published).
-- `place`: id, destination_id, google_place_id, category (attraction / food / cafe / viewpoint / market / nightlife / nature),
+- `destination`: id, slug (`da-lat`), slug_en (`dalat`), name/tagline/intro (`_vi`, `_en`), province, center lat/lng,
+  search bounds (rectangle for Google Text Search), hero image, best months, typical weather by month, top areas,
+  budget per person per day (min/max VND), status (draft / coming_soon / published), search_key (diacritic-free).
+- `place`: id, destination_id, google_place_id, name, category (attraction / food / cafe / viewpoint / market / nightlife / nature),
   tags (`sunrise`, `check-in`, `family`, `rainy-day-ok`…), suggested_duration_min, best_time_of_day, ticket_price_vnd,
-  avg_spend_vnd, editorial_note, editorial_boost (−2…+2), hidden (bool), area/cluster.
-- `place_google_snapshot`: place_id, rating, user_rating_count, price_level, opening_hours (json), lat, lng, photo refs,
-  fetched_at (expires_at = fetched_at + 30d).
+  avg_spend_vnd, editorial_note (`_vi`, `_en`), editorial_boost (−2…+2), hidden (bool), needs_review (bool + reason), area/cluster,
+  score + breakdown (R, v, C, m, weighted_rating, eligible, computed_at).
+- `place_google_snapshot`: place_id, rating, user_rating_count, price_level, business_status, opening_hours (json), lat, lng,
+  photo refs, fetched_at (expires_at = fetched_at + 30d).
+- `place_opening_period`: place_id, open/close minute-of-week (Asia/Ho_Chi_Minh) derived from the snapshot → fast "open now" filter;
+  deleted with the snapshot.
+- `google_api_usage`: date, SKU, calls → cost metrics and daily budget cap.
 
 ---
 
@@ -42,7 +47,7 @@ engine (Epic 2) has high-quality candidates.
 - Home page shows published destinations as cards (image, name, short tagline, best season).
 - Search by name with and without diacritics (`da lat`, `Đà Lạt`, `dalat` all match).
 - Selecting a destination opens its overview page and starts the trip setup flow (Epic 2).
-- Unpublished destinations are not visible to non-admins.
+- Draft destinations are never returned by the public API (admin preview is deferred to Epic 8).
 - MVP ships with Đà Lạt only; others show "coming soon" if listed.
 
 ### E1-S2 — Destination overview page (P0)
@@ -54,16 +59,20 @@ engine (Epic 2) has high-quality candidates.
 - Shows a call-to-action "Plan my trip" → Epic 2.
 - Page is SEO-friendly (SSR, meta tags, `vi` and `en` slugs).
 
-### E1-S3 — Seed and curate places (admin) (P0)
+### E1-S3 — Seed destinations and import places (CLI) (P0)
 
-**As an** admin/editor **I want** to build the place list for a destination **so that** recommendations are high quality.
+**As a** developer/curator **I want** to load destinations and a curated place list from files **so that** travellers have
+high-quality data before the admin CMS exists.
 
 **Acceptance criteria**
-- Admin can search Google Places (Text Search, restricted to the destination's bounds) and import a result → stores `google_place_id` + initial snapshot.
-- Admin can bulk import from a curated CSV (name, google_place_id or query, category, tags, duration, ticket price, note).
-- Admin can edit curated fields, set `editorial_boost`, mark `hidden`, merge duplicates.
-- Each place has a category and at least one tag before it can be published.
-- Audit log of who changed what.
+- A CLI command seeds destinations from a JSON file (upsert by slug).
+- A CLI command bulk imports places from a curated CSV (name, google_place_id or query, category, tags, duration,
+  best time of day, ticket price, avg spend, area, note, editorial boost).
+- Rows with only a `query` are resolved with Google Text Search restricted to the destination's bounds → stores
+  `google_place_id` + initial snapshot. Rows with a `google_place_id` fetch an initial snapshot via Place Details.
+  Without a Google API key, places are imported with curated data only.
+- Each place must have a valid category and at least one tag; invalid rows are reported and skipped.
+- Import is idempotent (upsert by `google_place_id`, else by destination + name) and recomputes scores afterwards.
 
 ### E1-S4 — Google Places sync job (P0)
 
@@ -72,7 +81,7 @@ engine (Epic 2) has high-quality candidates.
 **Acceptance criteria**
 - A scheduled job refreshes each snapshot before `expires_at` (≤ 30 days) using Place Details with a fixed field mask (`rating,userRatingCount,regularOpeningHours,location,priceLevel,photos,businessStatus`).
 - Snapshots past 30 days that fail to refresh are **deleted** (not displayed stale); place falls back to curated data only.
-- Places with `businessStatus = CLOSED_PERMANENTLY` are auto-hidden and flagged for admin review.
+- Places with `businessStatus = CLOSED_PERMANENTLY` are auto-hidden and flagged (`needs_review`) for admin review.
 - Job is idempotent, rate-limited, retries with backoff, and records API cost metrics (calls per SKU).
 - Daily API budget cap is configurable; job stops and alerts when reached.
 
@@ -85,7 +94,7 @@ engine (Epic 2) has high-quality candidates.
 - Places with `userRatingCount` below a configurable minimum (default 30) are excluded from auto-recommendations unless `editorial_boost > 0`.
 - Final score = weighted_rating, adjusted by `editorial_boost`; stored and recomputed after each sync.
 - Unit tests cover: few-reviews 5.0★ ranks below many-reviews 4.6★; boost/hidden overrides.
-- Admin page shows score breakdown per place (R, v, C, m, boost).
+- Score breakdown per place (R, v, C, m, boost) is stored so the admin page (deferred) can show it.
 
 ### E1-S6 — Browse and filter places (P0)
 
@@ -130,3 +139,15 @@ engine (Epic 2) has high-quality candidates.
 **Acceptance criteria**
 - Flag when review count grows > X% within one sync period with rating ≥ 4.8, or rating ≥ 4.9 with count < threshold.
 - Flagged places appear in an admin queue; admin can hide or clear the flag.
+
+---
+
+## Deferred until Epic 8 (admin)
+
+Moved out of the P0 traveller-first pass because they need authenticated admin/editor roles:
+
+- **Admin place curation** (was in E1-S3): search Google Places from the back-office and import a result; edit curated
+  fields, set `editorial_boost`, mark `hidden`, merge duplicates; audit log of who changed what.
+- **Score breakdown page** (was in E1-S5): admin view of R, v, C, m, boost per place (data is already stored).
+- **Review queue** (from E1-S4): list places with `needs_review` (e.g. closed permanently) and clear the flag.
+- **Admin preview** of draft destinations (from E1-S1).
