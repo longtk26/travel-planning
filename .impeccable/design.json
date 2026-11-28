@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T04:42:00Z",
+  "title": "Design System: Đi Đâu",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Kiln Terracotta (Ngói Đỏ)",
+        "canonical": "oklch(0.545 0.16 38)",
+        "tonalRamp": [
+          "oklch(0.22 0.07 38)",
+          "oklch(0.32 0.10 38)",
+          "oklch(0.43 0.14 38)",
+          "oklch(0.545 0.16 38)",
+          "oklch(0.66 0.14 40)",
+          "oklch(0.77 0.10 44)",
+          "oklch(0.88 0.05 52)",
+          "oklch(0.95 0.025 58)"
+        ]
+      },
+      "pine": {
+        "role": "tertiary",
+        "displayName": "Highland Pine (Xanh Thông)",
+        "canonical": "oklch(0.45 0.095 162)",
+        "tonalRamp": [
+          "oklch(0.20 0.045 162)",
+          "oklch(0.30 0.07 162)",
+          "oklch(0.38 0.085 162)",
+          "oklch(0.45 0.095 162)",
+          "oklch(0.58 0.09 162)",
+          "oklch(0.72 0.07 162)",
+          "oklch(0.85 0.045 160)",
+          "oklch(0.935 0.032 160)"
+        ]
+      },
+      "monsoon": {
+        "role": "tertiary",
+        "displayName": "Monsoon Blue",
+        "canonical": "oklch(0.49 0.088 238)",
+        "tonalRamp": [
+          "oklch(0.22 0.045 238)",
+          "oklch(0.32 0.065 238)",
+          "oklch(0.41 0.08 238)",
+          "oklch(0.49 0.088 238)",
+          "oklch(0.61 0.08 236)",
+          "oklch(0.74 0.06 235)",
+          "oklch(0.86 0.038 235)",
+          "oklch(0.935 0.025 235)"
+        ]
+      },
+      "ochre": {
+        "role": "tertiary",
+        "displayName": "Lantern Ochre",
+        "canonical": "oklch(0.65 0.14 72)",
+        "tonalRamp": [
+          "oklch(0.24 0.055 72)",
+          "oklch(0.36 0.085 72)",
+          "oklch(0.50 0.115 72)",
+          "oklch(0.65 0.14 72)",
+          "oklch(0.74 0.125 74)",
+          "oklch(0.83 0.09 76)",
+          "oklch(0.90 0.055 78)",
+          "oklch(0.95 0.042 78)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Giấy Dó Paper",
+        "canonical": "oklch(0.976 0.008 78)",
+        "tonalRamp": [
+          "oklch(0.165 0.01 155)",
+          "oklch(0.235 0.012 155)",
+          "oklch(0.36 0.016 155)",
+          "oklch(0.55 0.014 80)",
+          "oklch(0.74 0.014 76)",
+          "oklch(0.888 0.014 75)",
+          "oklch(0.942 0.012 75)",
+          "oklch(0.976 0.008 78)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Espresso-Pine Ink",
+        "canonical": "oklch(0.21 0.018 165)",
+        "tonalRamp": [
+          "oklch(0.16 0.015 165)",
+          "oklch(0.21 0.018 165)",
+          "oklch(0.32 0.018 165)",
+          "oklch(0.47 0.018 165)",
+          "oklch(0.62 0.014 160)",
+          "oklch(0.76 0.012 80)",
+          "oklch(0.88 0.01 78)",
+          "oklch(0.95 0.008 78)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (Fraunces)",
+        "purpose": "Hero headlines, destination cover titles, and place detail H1s."
+      },
+      "headline": {
+        "displayName": "Headline (Fraunces)",
+        "purpose": "Editorial section headings and destination card titles."
+      },
+      "title": {
+        "displayName": "Title (Be Vietnam Pro)",
+        "purpose": "Place card titles, nav links, and sheet headers."
+      },
+      "body": {
+        "displayName": "Body (Be Vietnam Pro)",
+        "purpose": "Reading copy, editorial field notes, and descriptions."
+      },
+      "label": {
+        "displayName": "Data & Labels (JetBrains Mono)",
+        "purpose": "Uppercase eyebrows, VND figures, durations, rainfall, coordinates, and VietQR codes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-hover",
+        "value": "0 14px 30px -18px color-mix(in oklch, var(--foreground) 28%, transparent)",
+        "purpose": "Subtle warm lift on interactive destination and place cards on hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-card",
+        "value": "200ms ease-out",
+        "purpose": "Card border, shadow, and subtle -2px lift transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Kiln terracotta CTA for primary navigation and Google Maps actions.",
+      "html": "<button class=\"ds-btn-primary\">Xem địa điểm →</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: none; border-radius: 12px; background: var(--primary, oklch(0.545 0.16 38)); color: var(--primary-foreground, oklch(0.985 0.008 75)); font-family: var(--font-sans, system-ui, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s ease, transform 0.15s ease; } .ds-btn-primary:hover { opacity: 0.92; } .ds-btn-primary:focus-visible { outline: 3px solid color-mix(in oklch, var(--ring, oklch(0.545 0.16 38)) 50%, transparent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Stamp Filter Tab",
+      "kind": "chip",
+      "refersTo": "stamp-tab",
+      "description": "Crisp 8px-radius category and region filter stamps; active state inverts to ink.",
+      "html": "<div class=\"ds-tab-row\"><button class=\"ds-stamp ds-stamp-active\">Tất cả</button><button class=\"ds-stamp\">Đẹp tháng này</button><button class=\"ds-stamp\">Miền Trung</button></div>",
+      "css": ".ds-tab-row { display: flex; gap: 6px; flex-wrap: wrap; } .ds-stamp { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border, oklch(0.888 0.014 75)); background: var(--card, oklch(0.996 0.003 78)); color: var(--foreground, oklch(0.21 0.018 165)); font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; } .ds-stamp:hover { background: var(--muted, oklch(0.942 0.012 75)); } .ds-stamp-active { background: var(--foreground, oklch(0.21 0.018 165)); color: var(--background, oklch(0.976 0.008 78)); border-color: var(--foreground, oklch(0.21 0.018 165)); }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Warm paper search input for diacritic-insensitive destination lookup.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Ví dụ: Đà Nẵng, hoi an, sapa\" />",
+      "css": ".ds-input { width: 100%; max-width: 380px; height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border, oklch(0.888 0.014 75)); background: var(--card, oklch(0.996 0.003 78)); color: var(--foreground, oklch(0.21 0.018 165)); font-size: 14px; } .ds-input:focus { outline: 3px solid color-mix(in oklch, var(--ring, oklch(0.545 0.16 38)) 40%, transparent); border-color: var(--primary, oklch(0.545 0.16 38)); }"
+    },
+    {
+      "name": "Editorial Place Card",
+      "kind": "card",
+      "refersTo": "card-editorial",
+      "description": "Visual place card with rank badge, pine live status, ochre rating, and dashed ticket footer.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-top\"><span class=\"ds-cat\">Cà phê</span><span class=\"ds-open\">● Đang mở</span></div><h3 class=\"ds-card-title\">Tiệm Cà Phê Túi Mơ To</h3><div class=\"ds-card-foot\"><span>1 giờ · Phường 11</span><strong>65.000 ₫</strong></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; border: 1px solid var(--border, oklch(0.888 0.014 75)); background: var(--card, oklch(0.996 0.003 78)); color: var(--foreground, oklch(0.21 0.018 165)); transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; } .ds-card:hover { transform: translateY(-2px); border-color: color-mix(in oklch, var(--primary, oklch(0.545 0.16 38)) 40%, transparent); box-shadow: 0 12px 28px -16px color-mix(in oklch, var(--foreground, oklch(0.21 0.018 165)) 26%, transparent); } .ds-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; } .ds-cat { color: var(--muted-foreground, oklch(0.47 0.018 165)); font-weight: 500; } .ds-open { padding: 2px 8px; border-radius: 6px; background: var(--pine-soft, oklch(0.935 0.032 160)); color: var(--pine-foreground, oklch(0.31 0.075 162)); font-weight: 600; font-size: 11px; } .ds-card-title { margin: 0; font-size: 16px; font-weight: 600; } .ds-card-foot { display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border, oklch(0.888 0.014 75)); font-size: 12px; color: var(--muted-foreground, oklch(0.47 0.018 165)); } .ds-card-foot strong { font-family: var(--font-mono, ui-monospace, monospace); color: var(--foreground, oklch(0.21 0.018 165)); }"
+    },
+    {
+      "name": "Segmented Locale Switch",
+      "kind": "nav",
+      "refersTo": "stamp-tab",
+      "description": "Compact VI | EN segmented control in the sticky header.",
+      "html": "<div class=\"ds-locale\"><span class=\"ds-locale-on\">VI</span><span class=\"ds-locale-off\">EN</span></div>",
+      "css": ".ds-locale { display: inline-flex; align-items: center; padding: 2px; border-radius: 8px; border: 1px solid var(--border, oklch(0.888 0.014 75)); background: var(--card, oklch(0.996 0.003 78)); font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; font-weight: 500; } .ds-locale-on { padding: 4px 8px; border-radius: 6px; background: var(--foreground, oklch(0.21 0.018 165)); color: var(--background, oklch(0.976 0.008 78)); } .ds-locale-off { padding: 4px 8px; color: var(--muted-foreground, oklch(0.47 0.018 165)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sổ Tay Hành Trình (Modern Vietnamese Field Guide & Transit Ticket)",
+    "overview": "Đi Đâu bridges two distinct traveller moments: the editorial warmth of picking a weekend destination across Vietnam, and the operational clarity of following a time-blocked itinerary or reconciling a shared SePay group fund. The visual language draws directly from sunlit Vietnamese uncoated paper, kiln terracotta tile roofs, vintage train/bus ticket stubs, and café stamp cards — never generic blue-gray SaaS dashboards or tourist-brochure clichés.",
+    "keyCharacteristics": [
+      "Warm uncoated paper ground (Giấy Dó) paired with kiln terracotta (Ngói Đỏ) and espresso-pine ink, transitioning to warm charcoal night ink (Đêm Phố Cổ) in dark mode.",
+      "Expressive Vietnamese-first three-font system: Fraunces (editorial destinations), Be Vietnam Pro (UI & reading), and JetBrains Mono (money, time, coordinates, codes).",
+      "Strict semantic color separation: highland pine for live/positive states, monsoon blue for climate/transit, lantern ochre for ratings, and terracotta exclusively for brand & primary actions.",
+      "Bespoke regional topographic field-guide posters whenever curated hero photography is not yet present."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Lane Rule",
+        "body": "Terracotta drives action, pine signals open/in-season/paid, monsoon signals rain/transit, and ochre signals ratings. Never recycle terracotta for Open now badges or rain bars.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Ground Rule",
+        "body": "Neutral canvases and borders always carry warm paper/sandstone undertones (hue ~75–78 in light mode, warm ink hue ~155 in dark mode) — never cool blue-slate SaaS grays.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vietnamese Diacritic Rule",
+        "body": "Every loaded font must natively support the vietnamese subset so stacked diacritics never fall back to mismatched system glyphs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Data Rule",
+        "body": "Every currency amount, rating, review count, rainfall total, duration, and schedule time must use tabular-nums (and font-mono for dense comparison strips and ticket dossiers).",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Static containers never float on heavy shadows; use 1px solid var(--border) and tonal warm paper contrast at rest, reserving soft elevation for interactive hover and modal drawers.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use semantic CSS variables from globals.css (bg-card, text-pine-foreground, bg-monsoon, fill-ochre) — never hardcode raw hex/RGB utility classes in components.",
+      "Do reserve Fraunces (font-display) for destination names, hero headlines, and section headings, and JetBrains Mono (font-mono tabular-nums) for VND amounts, durations, schedules, coordinates, and VietQR codes.",
+      "Do keep PlacePhotos lazy-loaded after the primary image so Google Places Photo API calls stay within budget.",
+      "Do highlight live positive states (Open now, In season, future Paid / Reconciled) with pine-soft / pine + a 6px status dot.",
+      "Do reuse .ticket-divider (1px dashed var(--border)) for upcoming Epic 2 itinerary day totals and Epic 6–7 SePay VietQR slips so new modules inherit the same signature craft."
+    ],
+    "donts": [
+      "Don't regress backgrounds or borders to cool blue-gray SaaS neutrals or pure #000000 dark mode.",
+      "Don't make every button, filter tab, and badge a full pill (rounded-full) — keep architectural 12px CTAs and 6px–8px stamp tabs.",
+      "Don't render text-only boxes for destinations or icon-only squares for places when photography or DestinationVisual poster artwork can carry visual identity.",
+      "Don't put heavy drop shadows on static cards or stack 3+ full-width filter rows above the place list.",
+      "Don't hide or omit Google Maps attribution next to ratings or opening hours."
+    ]
+  }
+}
