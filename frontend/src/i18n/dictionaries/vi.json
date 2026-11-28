@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "Đi Đâu",
+    "description": "Chọn điểm đến ở Việt Nam, xem những nơi đáng ghé, giờ mở cửa và chi phí tham khảo."
+  },
+  "brand": "Đi Đâu",
+  "nav": {
+    "switchLanguage": "English",
+    "switchLanguageLabel": "Xem bằng tiếng Anh",
+    "home": "Trang chủ"
+  },
+  "home": {
+    "title": "Cuối tuần này đi đâu?",
+    "subtitle": "Chọn một điểm đến để xem những nơi đáng ghé, giờ mở cửa và chi phí tham khảo.",
+    "searchLabel": "Tìm điểm đến",
+    "searchPlaceholder": "Ví dụ: Đà Nẵng, hoi an, sapa",
+    "available": "Đang có",
+    "comingSoon": "Sắp ra mắt",
+    "bestTime": "Đẹp nhất",
+    "noResults": "Chưa có điểm đến nào khớp với \"{q}\".",
+    "noResultsHint": "Thử gõ không dấu, ví dụ \"da lat\".",
+    "explore": "Khám phá",
+    "allDestinations": "Tất cả điểm đến",
+    "placeCount": "{count} địa điểm",
+    "placesUpdating": "Đang cập nhật"
+  },
+  "destination": {
+    "seePlaces": "Xem địa điểm",
+    "planTrip": "Lên lịch trình",
+    "soon": "Sắp có",
+    "bestTime": "Thời điểm đẹp",
+    "budget": "Chi phí mỗi người mỗi ngày",
+    "budgetHint": "Ước tính, chưa gồm vé xe và khách sạn",
+    "weather": "Thời tiết theo tháng",
+    "weatherHint": "Nhiệt độ thấp nhất và cao nhất, lượng mưa trung bình",
+    "rain": "mưa",
+    "topPlaces": "Nổi bật nhất",
+    "topPlacesHint": "Xếp hạng theo đánh giá thật trên Google Maps, đa dạng loại hình",
+    "seeAll": "Xem tất cả địa điểm",
+    "areas": "Các khu vực",
+    "noTopPlaces": "Chưa có đủ dữ liệu để xếp hạng địa điểm.",
+    "placeCount": "{count} địa điểm"
+  },
+  "places": {
+    "title": "Địa điểm ở {name}",
+    "count": "{count} địa điểm",
+    "filters": "Bộ lọc",
+    "category": "Loại",
+    "allCategories": "Tất cả",
+    "tags": "Phù hợp với",
+    "openNow": "Đang mở cửa",
+    "price": "Giá",
+    "priceAny": "Mọi mức giá",
+    "priceFree": "Miễn phí",
+    "priceUpTo": "Đến {amount}",
+    "sort": "Sắp xếp",
+    "sortScore": "Nổi bật",
+    "sortPrice": "Giá thấp trước",
+    "sortDistance": "Gần tôi",
+    "locating": "Đang xác định vị trí...",
+    "locationDenied": "Không lấy được vị trí. Hãy cho phép truy cập vị trí để sắp xếp theo khoảng cách.",
+    "loadMore": "Xem thêm",
+    "loading": "Đang tải...",
+    "empty": "Không có địa điểm nào khớp với bộ lọc.",
+    "clearFilters": "Xóa bộ lọc",
+    "error": "Không tải được danh sách. Vui lòng thử lại.",
+    "retry": "Thử lại",
+    "showResults": "Xem kết quả",
+    "reviews": "{count} đánh giá",
+    "free": "Miễn phí",
+    "openBadge": "Đang mở",
+    "closedBadge": "Đã đóng cửa",
+    "away": "cách {distance}"
+  },
+  "place": {
+    "back": "Tất cả địa điểm ở {name}",
+    "duration": "Thời gian gợi ý",
+    "bestTimeOfDay": "Nên đến vào",
+    "ticket": "Giá vé",
+    "avgSpend": "Chi tiêu trung bình",
+    "priceLevel": "Mức giá",
+    "openingHours": "Giờ mở cửa",
+    "openNow": "Đang mở cửa",
+    "closedNow": "Đang đóng cửa",
+    "address": "Địa chỉ",
+    "openInMaps": "Mở trong Google Maps",
+    "addToTrip": "Thêm vào chuyến đi",
+    "soon": "Sắp có",
+    "editorNote": "Ghi chú của biên tập viên",
+    "morePhotos": "Xem thêm {count} ảnh",
+    "photoBy": "Ảnh:",
+    "noPhoto": "Chưa có ảnh",
+    "photoUnavailable": "Ảnh tạm thời không hiển thị được",
+    "map": "Bản đồ",
+    "unknown": "Chưa có thông tin"
+  },
+  "attribution": {
+    "source": "Đánh giá và giờ mở cửa từ {provider}"
+  },
+  "categories": {
+    "attraction": "Điểm tham quan",
+    "food": "Ăn uống",
+    "cafe": "Cà phê",
+    "viewpoint": "Điểm ngắm cảnh",
+    "market": "Chợ",
+    "nightlife": "Về đêm",
+    "nature": "Thiên nhiên"
+  },
+  "timeOfDay": {
+    "morning": "Buổi sáng",
+    "afternoon": "Buổi chiều",
+    "evening": "Buổi tối",
+    "night": "Ban đêm",
+    "any": "Bất kỳ lúc nào"
+  },
+  "tags": {
+    "check-in": "Check-in",
+    "sunrise": "Ngắm bình minh",
+    "local-food": "Món địa phương",
+    "family": "Gia đình",
+    "rainy-day-ok": "Đi được khi mưa",
+    "free": "Miễn phí",
+    "night": "Buổi tối",
+    "view": "View đẹp",
+    "nature": "Thiên nhiên",
+    "adventure": "Mạo hiểm",
+    "culture": "Văn hóa",
+    "history": "Lịch sử",
+    "walking": "Đi bộ",
+    "hiking": "Leo núi",
+    "architecture": "Kiến trúc",
+    "coffee": "Cà phê",
+    "breakfast": "Bữa sáng",
+    "dinner": "Bữa tối",
+    "beach": "Biển",
+    "museum": "Bảo tàng"
+  },
+  "priceLevels": {
+    "PRICE_LEVEL_FREE": "Miễn phí",
+    "PRICE_LEVEL_INEXPENSIVE": "Rẻ",
+    "PRICE_LEVEL_MODERATE": "Vừa phải",
+    "PRICE_LEVEL_EXPENSIVE": "Đắt",
+    "PRICE_LEVEL_VERY_EXPENSIVE": "Rất đắt"
+  },
+  "units": {
+    "hours": "{h} giờ",
+    "minutes": "{m} phút",
+    "hoursMinutes": "{h} giờ {m} phút"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang này",
+    "body": "Điểm đến hoặc địa điểm này không tồn tại hoặc chưa được mở.",
+    "home": "Về trang chủ"
+  },
+  "error": {
+    "title": "Có lỗi xảy ra",
+    "body": "Không tải được dữ liệu. Hãy thử lại sau ít phút.",
+    "retry": "Thử lại"
+  },
+  "footer": {
+    "data": "Dữ liệu địa điểm có sử dụng Google Maps."
+  }
+}

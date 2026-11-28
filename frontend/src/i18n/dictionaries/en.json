@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "Đi Đâu",
+    "description": "Pick a destination in Vietnam and see places worth visiting, opening hours and typical costs."
+  },
+  "brand": "Đi Đâu",
+  "nav": {
+    "switchLanguage": "Tiếng Việt",
+    "switchLanguageLabel": "View in Vietnamese",
+    "home": "Home"
+  },
+  "home": {
+    "title": "Where to this weekend?",
+    "subtitle": "Pick a destination to see places worth visiting, opening hours and typical costs.",
+    "searchLabel": "Find a destination",
+    "searchPlaceholder": "For example: Da Nang, Hội An, sapa",
+    "available": "Available now",
+    "comingSoon": "Coming soon",
+    "bestTime": "Best in",
+    "noResults": "No destination matches \"{q}\" yet.",
+    "noResultsHint": "Accents are optional, for example \"da lat\".",
+    "explore": "Explore",
+    "allDestinations": "All destinations",
+    "placeCount": "{count} places",
+    "placesUpdating": "Updating"
+  },
+  "destination": {
+    "seePlaces": "See places",
+    "planTrip": "Plan my trip",
+    "soon": "Soon",
+    "bestTime": "Best time to visit",
+    "budget": "Per person per day",
+    "budgetHint": "Estimate, excluding transport and accommodation",
+    "weather": "Weather by month",
+    "weatherHint": "Low and high temperature, average rainfall",
+    "rain": "rain",
+    "topPlaces": "Top places",
+    "topPlacesHint": "Ranked by trustworthy Google Maps ratings, across categories",
+    "seeAll": "See all places",
+    "areas": "Areas",
+    "noTopPlaces": "Not enough data to rank places yet.",
+    "placeCount": "{count} places"
+  },
+  "places": {
+    "title": "Places in {name}",
+    "count": "{count} places",
+    "filters": "Filters",
+    "category": "Type",
+    "allCategories": "All",
+    "tags": "Good for",
+    "openNow": "Open now",
+    "price": "Price",
+    "priceAny": "Any price",
+    "priceFree": "Free",
+    "priceUpTo": "Up to {amount}",
+    "sort": "Sort by",
+    "sortScore": "Top rated",
+    "sortPrice": "Lowest price",
+    "sortDistance": "Nearest",
+    "locating": "Finding your location...",
+    "locationDenied": "Couldn't get your location. Allow location access to sort by distance.",
+    "loadMore": "Show more",
+    "loading": "Loading...",
+    "empty": "No places match these filters.",
+    "clearFilters": "Clear filters",
+    "error": "Couldn't load places. Please try again.",
+    "retry": "Try again",
+    "showResults": "Show results",
+    "reviews": "{count} reviews",
+    "free": "Free",
+    "openBadge": "Open",
+    "closedBadge": "Closed",
+    "away": "{distance} away"
+  },
+  "place": {
+    "back": "All places in {name}",
+    "duration": "Suggested time",
+    "bestTimeOfDay": "Best time",
+    "ticket": "Ticket",
+    "avgSpend": "Average spend",
+    "priceLevel": "Price level",
+    "openingHours": "Opening hours",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "address": "Address",
+    "openInMaps": "Open in Google Maps",
+    "addToTrip": "Add to my trip",
+    "soon": "Soon",
+    "editorNote": "Editor's note",
+    "morePhotos": "Show {count} more photos",
+    "photoBy": "Photo:",
+    "noPhoto": "No photo yet",
+    "photoUnavailable": "Photo temporarily unavailable",
+    "map": "Map",
+    "unknown": "Not available"
+  },
+  "attribution": {
+    "source": "Ratings and opening hours from {provider}"
+  },
+  "categories": {
+    "attraction": "Attraction",
+    "food": "Food",
+    "cafe": "Café",
+    "viewpoint": "Viewpoint",
+    "market": "Market",
+    "nightlife": "Nightlife",
+    "nature": "Nature"
+  },
+  "timeOfDay": {
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "night": "Night",
+    "any": "Any time"
+  },
+  "tags": {
+    "check-in": "Photo spot",
+    "sunrise": "Sunrise",
+    "local-food": "Local food",
+    "family": "Family",
+    "rainy-day-ok": "Rainy-day friendly",
+    "free": "Free",
+    "night": "Evening",
+    "view": "Great view",
+    "nature": "Nature",
+    "adventure": "Adventure",
+    "culture": "Culture",
+    "history": "History",
+    "walking": "Walking",
+    "hiking": "Hiking",
+    "architecture": "Architecture",
+    "coffee": "Coffee",
+    "breakfast": "Breakfast",
+    "dinner": "Dinner",
+    "beach": "Beach",
+    "museum": "Museum"
+  },
+  "priceLevels": {
+    "PRICE_LEVEL_FREE": "Free",
+    "PRICE_LEVEL_INEXPENSIVE": "Inexpensive",
+    "PRICE_LEVEL_MODERATE": "Moderate",
+    "PRICE_LEVEL_EXPENSIVE": "Expensive",
+    "PRICE_LEVEL_VERY_EXPENSIVE": "Very expensive"
+  },
+  "units": {
+    "hours": "{h} h",
+    "minutes": "{m} min",
+    "hoursMinutes": "{h} h {m} min"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This destination or place doesn't exist or isn't open yet.",
+    "home": "Back to home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "We couldn't load this page. Please try again in a few minutes.",
+    "retry": "Try again"
+  },
+  "footer": {
+    "data": "Place data includes content from Google Maps."
+  }
+}
