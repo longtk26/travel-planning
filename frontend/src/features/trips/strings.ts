@@ -1,3 +1,4 @@
+import { stayStrings } from "@/features/stays/strings";
 import { transportStrings } from "@/features/transport/strings";
 import type { TDictionary } from "@/i18n/get-dictionary";
 import { t } from "@/i18n/translate";
@@ -14,6 +15,7 @@ export function tripStrings(dict: TDictionary) {
     reviews: dict.places.reviews,
     emptyCta: dict.trips.emptyCta,
     transport: transportStrings(dict),
+    stay: stayStrings(dict),
     plan: {
       budgets: dict.plan.budgets,
       paces: dict.plan.paces,

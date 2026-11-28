@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Travel planning web app for Vietnam destinations (MVP = 16 popular destinations): a time-blocked itinerary, transport and stay suggestions, and a shared group fund backed by a real bank account via SePay.
 
-Built so far, traveller side only (backend and frontend): Epic 1 (Destination Discovery), Epic 2 (Itinerary Planning), Epic 3 (Transportation, S1–S5). Admin parts are deferred to Epic 8; see each epic's "Deferred" section.
+Built so far, traveller side only (backend and frontend): Epic 1 (Destination Discovery), Epic 2 (Itinerary Planning), Epic 3 (Transportation, S1–S5), Epic 4 (Accommodation, S1–S4). Admin parts are deferred to Epic 8; see each epic's "Deferred" section.
 
 ## Commands
 
@@ -15,11 +15,12 @@ Day to day, from the repo root (needs `backend/.env` and `frontend/.env`, copied
 ```bash
 make be        # create DB in the Postgres container (PG_CONTAINER, default "postgres") if missing, migrate, seed the
                # 16 destinations, discover places on Google for stale destinations, seed templates and transport,
-               # discover rental providers, then run the API on :8080
+               # seed stay areas, discover rental providers and places to stay, then run the API on :8080
 make fe        # pnpm install if needed, then Next.js dev server on :3000 (uses the API on :8080)
 make test      # backend go test + frontend tsc and eslint
 make discover  # destination=da-nang force=1 to redo one | make import: optional curated CSV | make usage: Google calls vs. caps
 make transport # re-seed backend/seeds/transport.json | make providers: rental shops from Google (destination=, force=1)
+make stays     # seed stay areas + find places to stay on Google (destination=, force=1)
 ```
 
 Backend only (in `backend/`):
@@ -46,9 +47,10 @@ The CLI (`go run ./cmd/cli <command>`) builds the same Fx container as the API v
   - Use-case tests run against in-memory fakes (`internal/use-cases/fakes_test.go`); repository SQL has no automated tests, so verify it against a real Postgres when you change queries.
   - `app/modules/itinerary/` — Epic 2: trips (anonymous, edit-token cookie), generation, editing, versions, cost. Also owns the trip's transport choice (`GET/PUT /trips/:id/transport`).
   - `app/modules/transport/` — Epic 3: curated routes/arrival transfers/local prices (`seeds/transport.json`, all "needs review" until verified) and rental providers discovered on Google via discovery's `ports/in.IBusinessSearch` (Google content in `transport_provider_snapshots`, ≤ 30 days). Offers `ports/in.ITransportCatalog` to the itinerary module; dependency direction is discovery → transport → itinerary, never back.
+  - `app/modules/accommodation/` — Epic 4: curated areas (`seeds/accommodation.json`) and places to stay discovered on Google (snapshots ≤ 30 days; prices are area-based estimates). Offers `ports/in.IStayCatalog` to the itinerary module (discovery → accommodation → itinerary). The chosen stay's Google location is applied to check-in/out items in memory only and stripped before saving or serialising.
   - `auth`/`users` are template leftovers (sign-in is a stub). Epic 8 replaces them.
 - `frontend/` — Next.js 16 (App Router, **Cache Components on**), Tailwind v4, shadcn/ui (radix-nova), TanStack Query. Next 16 differs from older versions: read `frontend/AGENTS.md` and the bundled docs in `frontend/node_modules/next/dist/docs/` before changing routing, caching or data fetching.
-  - i18n: every route lives under `app/[lang]` (vi, en). `src/proxy.ts` serves Vietnamese **without** a prefix (`/da-lat/dia-diem/...` is rewritten to `/vi/da-lat/places/...`; also `len-ke-hoach`, `chuyen-di`, `di-chuyen`) and English under `/en`. Build links with `src/i18n/routes.ts`, never by hand. Strings live in `src/i18n/dictionaries/{vi,en}.json`; client components receive the slice they need as props.
+  - i18n: every route lives under `app/[lang]` (vi, en). `src/proxy.ts` serves Vietnamese **without** a prefix (`/da-lat/dia-diem/...` is rewritten to `/vi/da-lat/places/...`; also `len-ke-hoach`, `chuyen-di`, `di-chuyen`, `cho-o`) and English under `/en`. Build links with `src/i18n/routes.ts`, never by hand. Strings live in `src/i18n/dictionaries/{vi,en}.json`; client components receive the slice they need as props.
   - Data: server components fetch the Go API inside `<Suspense>` and call `connection()` first so `next build` never needs the API. The browser uses same-origin `/api/v1/*` (rewritten to the API in `next.config.ts`), so there is no CORS and photo URLs work. With Cache Components, a mid-stream `notFound()`/redirect keeps HTTP 200 (Next adds `noindex` / a client redirect); this is expected.
   - Google photos: each one shown is a billable call, so only the first photo loads with the detail page and lists show none. `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY` is public by design: it must be a separate key restricted to the Maps Embed API and HTTP referrers.
   - Design tokens are in `src/app/globals.css` (slate neutrals, single terracotta accent, dark mode via `prefers-color-scheme`). Use tokens, never raw colors; cards `rounded-2xl`, controls pills. If a CSS change does not show up after `pnpm build`, delete `frontend/.next` (Turbopack cache).

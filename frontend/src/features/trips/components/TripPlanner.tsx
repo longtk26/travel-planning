@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   ArrowLeft,
+  BedDouble,
   Route,
   CalendarDays,
   History,
@@ -36,6 +37,8 @@ import { useTripPlanner } from "../hooks/use-trip-planner";
 import { noticeMessage, type TTripStrings } from "../strings";
 import type { TItineraryItem } from "../types";
 import { AddPlaceSheet } from "./AddPlaceSheet";
+import { StaySummary } from "@/features/stays/components/StaySummary";
+import { useQuickStay } from "@/features/stays/hooks/use-quick-stay";
 import { TransportSummary } from "@/features/transport/components/TransportSummary";
 import { CostSummary } from "./CostSummary";
 import { DayTimeline } from "./DayTimeline";
@@ -56,6 +59,7 @@ type TripPlannerProps = {
 export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s }: TripPlannerProps) {
   const planner = useTripPlanner(tripId, lang, s, { autoGenerate, addPlaceId });
   const { detail } = planner;
+  const quickStay = useQuickStay(tripId, lang, { saved: s.stay.trip.saved, error: s.stay.trip.saveError });
 
   if (planner.isLoading) return <PlannerSkeleton />;
   if (planner.notFound) {
@@ -89,6 +93,9 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
   const destinationSlug = lang === "en" ? trip.destination.slug_en : trip.destination.slug;
   // Legs are booked in an app when the group gets around by ride-hailing (E3-S4).
   const rideApps = detail.transport.local_mode === "ride_hailing" ? detail.transport.ride_apps : [];
+  const stayBlock = detail.stay.available
+    ? { href: routes.tripStay(lang, tripId), top: detail.stay.top, choose: (id: string) => quickStay.mutate(id), choosing: quickStay.isPending }
+    : undefined;
 
   function actionsFor(dayIndex: number) {
     return (item: TItineraryItem) => ({
@@ -162,6 +169,14 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
                 {s.actions.transport}
               </Link>
             </Button>
+            {detail.stay.available && (
+              <Button asChild variant="outline" size="sm" className="h-9 rounded-lg">
+                <Link href={routes.tripStay(lang, tripId)}>
+                  <BedDouble data-icon="inline-start" />
+                  {s.actions.stay}
+                </Link>
+              </Button>
+            )}
             <Button variant="outline" size="sm" className="h-9 rounded-lg" onClick={() => planner.setPanel("settings")} disabled={busy}>
               <Settings2 data-icon="inline-start" />
               {s.actions.settings}
@@ -253,6 +268,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
                     onRegenerateDay={() => planner.runGenerate(d.index)}
                     rideApps={rideApps}
                     transportHref={routes.tripTransport(lang, tripId)}
+                    stay={stayBlock}
                     strings={s}
                   />
                 )}
@@ -263,6 +279,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
           <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
             <ReviewPanel days={days} violations={violations} onJump={jump} strings={s} />
             <TransportSummary detail={detail} lang={lang} strings={s.transport} />
+            <StaySummary detail={detail} lang={lang} strings={s.stay} />
             <CostSummary cost={cost} strings={s} />
             {detail.attribution && (
               <p className="text-xs text-muted-foreground">{t(s.attribution, { provider: detail.attribution.provider })}</p>

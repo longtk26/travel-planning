@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/longtk26/travel-planning/backend/app/modules/accommodation"
 	"github.com/longtk26/travel-planning/backend/app/modules/auth"
 	"github.com/longtk26/travel-planning/backend/app/modules/database"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery"
@@ -24,6 +25,7 @@ func coreOptions() fx.Option {
 		users.NewUserModule(),
 		discovery.NewDiscoveryModule(),
 		transport.NewTransportModule(),
+		accommodation.NewAccommodationModule(),
 		itinerary.NewItineraryModule(),
 		fx.NopLogger,
 	)

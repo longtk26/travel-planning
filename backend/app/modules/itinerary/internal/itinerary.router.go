@@ -40,5 +40,8 @@ func (r *ItineraryRouter) Register(router *gin.Engine) {
 		// Epic 3: the trip's transport page and choice.
 		trips.GET("/:id/transport", middlewares.ValidateQueryParams[dto.LangQueryDto](), p.GetTripTransport)
 		trips.PUT("/:id/transport", middlewares.ValidateRequestBody[dto.SaveTransportDto](), p.SaveTripTransport)
+		// Epic 4: the trip's place to stay.
+		trips.GET("/:id/stay", middlewares.ValidateQueryParams[dto.StayFilterDto](), p.GetTripStay)
+		trips.PUT("/:id/stay", middlewares.ValidateRequestBody[dto.SaveStayDto](), p.SaveTripStay)
 	}
 }

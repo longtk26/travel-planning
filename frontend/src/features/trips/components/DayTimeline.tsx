@@ -21,7 +21,7 @@ import { formatDistance, formatDuration, formatVndShort } from "@/lib/format";
 import { formatDate } from "../format";
 import { itemTitle, violationMessage, type TTripStrings } from "../strings";
 import type { TItineraryDay, TItineraryItem, TTravelLeg, TViolation } from "../types";
-import { ItineraryItemRow, type TItemActions } from "./ItineraryItemRow";
+import { ItineraryItemRow, type TItemActions, type TStayBlock } from "./ItineraryItemRow";
 
 const embedKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY;
 const minGapToShow = 45;
@@ -39,6 +39,7 @@ type DayTimelineProps = {
   /** Ride-hailing apps to book legs with (when the trip gets around by ride-hailing or taxi). */
   rideApps: TProvider[];
   transportHref: string;
+  stay?: TStayBlock;
   strings: TTripStrings;
 };
 
@@ -137,6 +138,7 @@ export function DayTimeline({
   onRegenerateDay,
   rideApps,
   transportHref,
+  stay,
   strings: s,
 }: DayTimelineProps) {
   const sensors = useSensors(
@@ -211,6 +213,7 @@ export function DayTimeline({
                     actions={itemActions}
                     disabled={disabled}
                     transportHref={transportHref}
+                    stay={stay}
                     strings={s}
                   />
                   {item.travel_to_next && (

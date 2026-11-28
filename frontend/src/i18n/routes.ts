@@ -1,4 +1,4 @@
-import { defaultLocale, placesSegment, planSegment, transportSegment, tripsSegment, type TLocale } from "./config";
+import { defaultLocale, placesSegment, planSegment, staySegment, transportSegment, tripsSegment, type TLocale } from "./config";
 
 function prefix(lang: TLocale): string {
   return lang === defaultLocale ? "" : `/${lang}`;
@@ -17,6 +17,9 @@ export const routes = {
   transport: (lang: TLocale, slug: string, query = "") =>
     `${prefix(lang)}/${slug}/${transportSegment[lang]}${query ? `?${query}` : ""}`,
   tripTransport: (lang: TLocale, tripId: string) => `${prefix(lang)}/${tripsSegment[lang]}/${tripId}/${transportSegment[lang]}`,
+  stays: (lang: TLocale, slug: string, query = "") =>
+    `${prefix(lang)}/${slug}/${staySegment[lang]}${query ? `?${query}` : ""}`,
+  tripStay: (lang: TLocale, tripId: string) => `${prefix(lang)}/${tripsSegment[lang]}/${tripId}/${staySegment[lang]}`,
   trips: (lang: TLocale) => `${prefix(lang)}/${tripsSegment[lang]}`,
   trip: (lang: TLocale, tripId: string, query = "") =>
     `${prefix(lang)}/${tripsSegment[lang]}/${tripId}${query ? `?${query}` : ""}`,
@@ -34,7 +37,9 @@ export function switchLocalePath(pathname: string, target: TLocale): string {
   if (segments[1] === placesSegment[current]) segments[1] = placesSegment[target];
   if (segments[1] === planSegment[current]) segments[1] = planSegment[target];
   if (segments[1] === transportSegment[current]) segments[1] = transportSegment[target];
+  if (segments[1] === staySegment[current]) segments[1] = staySegment[target];
   if (segments[0] === tripsSegment[target] && segments[2] === transportSegment[current]) segments[2] = transportSegment[target];
+  if (segments[0] === tripsSegment[target] && segments[2] === staySegment[current]) segments[2] = staySegment[target];
   const path = segments.join("/");
   if (target === defaultLocale) return `/${path}`;
   return path ? `/${target}/${path}` : `/${target}`;

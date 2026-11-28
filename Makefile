@@ -9,7 +9,7 @@ PG_CONTAINER ?= postgres
 PSQL = docker exec $(PG_CONTAINER) psql -U $(DB_USER) -tAc
 
 .DEFAULT_GOAL := help
-.PHONY: help be fe setup db-create migrate seed discover templates transport providers import usage test check-env
+.PHONY: help be fe setup db-create migrate seed discover templates transport providers stays import usage test check-env
 
 help: ## Show available targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' Makefile | awk 'BEGIN {FS = ":.*## "} {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -20,7 +20,7 @@ be: setup ## Prepare the database and run the Go API on :8080
 fe: frontend/node_modules ## Run the Next.js dev server on :3000 (talks to the API on :8080)
 	cd frontend && pnpm dev
 
-setup: check-env db-create migrate seed discover templates transport providers ## Create DB, migrate, seed destinations, discover places, seed templates and transport, discover rentals
+setup: check-env db-create migrate seed discover templates transport providers stays ## Create DB, migrate, seed destinations, discover places, seed templates and transport, discover rentals and stays
 
 check-env:
 	@test -f backend/.env || { echo "backend/.env is missing: cp backend/.env.example backend/.env"; exit 1; }
@@ -47,6 +47,10 @@ transport: ## Upsert curated transport (routes, arrival transfers, local prices,
 
 providers: ## Find rental providers on Google for destinations not refreshed in 25 days (3 calls each; force=1 redoes all)
 	cd backend && go run ./cmd/cli discover-providers $(if $(force),--force) $(if $(destination),--destination $(destination))
+
+stays: ## Upsert curated stay areas (backend/seeds/accommodation.json), then find places to stay on Google (6 calls per stale destination; force=1 redoes all)
+	cd backend && go run ./cmd/cli seed-areas --file seeds/accommodation.json
+	cd backend && go run ./cmd/cli discover-stays $(if $(force),--force) $(if $(destination),--destination $(destination))
 
 import: ## Optional curated layer from a CSV (destination=da-lat file=seeds/places/da-lat.csv)
 	cd backend && go run ./cmd/cli import-places --destination $(or $(destination),da-lat) --file $(or $(file),seeds/places/da-lat.csv)

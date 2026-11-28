@@ -81,6 +81,7 @@ type TripDto struct {
 	GeneratedSource   *string            `json:"generated_source"`
 	Notices           []NoticeDto        `json:"notices"`
 	Transport         TransportChoiceDto `json:"transport"`
+	Stay              StayChoiceDto      `json:"stay"`
 	CreatedAt         time.Time          `json:"created_at"`
 	UpdatedAt         time.Time          `json:"updated_at"`
 }
@@ -152,6 +153,7 @@ type ItemDto struct {
 	TravelToNext *TravelLegDto     `json:"travel_to_next"`
 	NavigateURL  string            `json:"navigate_url,omitempty"` // Google Maps directions deep link
 	Transport    *ItemTransportDto `json:"transport"`              // arrival/departure with the chosen intercity transport
+	Stay         *ItemStayDto      `json:"stay"`                   // check-in/out at the chosen stay
 }
 
 type DayDto struct {
@@ -177,6 +179,7 @@ type TripDetailDto struct {
 	Attribution *AttributionDto      `json:"attribution"`
 	Constraints ConstraintsDto       `json:"constraints"`
 	Transport   TripTransportInfoDto `json:"transport"`
+	Stay        TripStayInfoDto      `json:"stay"`
 }
 
 type MealWindowDto struct {

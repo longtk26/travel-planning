@@ -1,0 +1,876 @@
+{
+  "destinations": [
+    {
+      "destination": "ha-noi",
+      "areas": [
+        {
+          "code": "old-quarter",
+          "name": {"vi": "Phố cổ", "en": "Old Quarter"},
+          "description": {"vi": "Ở giữa 36 phố phường, đi bộ tới hồ Hoàn Kiếm, chợ đêm và quán ăn đường phố. Sôi động đến khuya.", "en": "Right among the 36 guild streets, a short walk to Hoan Kiem Lake, the night market and street food. Busy until late."},
+          "lat": 21.034, "lng": 105.85,
+          "radius_km": 1,
+          "pros": ["walkable", "near_sights", "local_food", "nightlife"],
+          "cons": ["noisy", "touristy"],
+          "types": ["hotel", "hostel", "homestay"],
+          "price_per_night": {"budget": [350000, 650000], "mid": [800000, 1600000], "premium": [2000000, 4500000]}
+        },
+        {
+          "code": "french-quarter",
+          "name": {"vi": "Hoàn Kiếm & Khu phố Pháp", "en": "Hoan Kiem & French Quarter"},
+          "description": {"vi": "Phố rợp cây, gần Nhà hát Lớn và phía nam hồ Hoàn Kiếm. Yên hơn phố cổ, nhiều khách sạn cao cấp.", "en": "Leafy boulevards near the Opera House and the south end of Hoan Kiem Lake. Calmer than the Old Quarter, with many upscale hotels."},
+          "lat": 21.0235, "lng": 105.856,
+          "radius_km": 1.2,
+          "pros": ["walkable", "near_sights", "luxury", "romantic"],
+          "cons": ["pricey"],
+          "types": ["hotel"],
+          "price_per_night": {"budget": [450000, 800000], "mid": [1200000, 2400000], "premium": [3000000, 8000000]}
+        },
+        {
+          "code": "tay-ho",
+          "name": {"vi": "Tây Hồ", "en": "Tay Ho (West Lake)"},
+          "description": {"vi": "Ven Hồ Tây thoáng đãng, nhiều quán cà phê và nhà hàng quốc tế. Cần đi xe khoảng 15 phút vào phố cổ.", "en": "Airy streets around West Lake with cafés and international restaurants. About 15 minutes by car to the Old Quarter."},
+          "lat": 21.065, "lng": 105.822,
+          "radius_km": 2.5,
+          "pros": ["quiet", "views", "romantic", "local_food"],
+          "cons": ["needs_transport", "far_from_center"],
+          "types": ["hotel", "homestay", "villa"],
+          "price_per_night": {"budget": [400000, 700000], "mid": [900000, 1800000], "premium": [2200000, 5500000]}
+        },
+        {
+          "code": "ba-dinh",
+          "name": {"vi": "Ba Đình", "en": "Ba Dinh"},
+          "description": {"vi": "Gần Lăng Bác, Văn Miếu và Hoàng thành Thăng Long. Khu dân cư yên tĩnh, hợp gia đình.", "en": "Close to the Ho Chi Minh Mausoleum, Temple of Literature and Imperial Citadel. A quiet residential area that suits families."},
+          "lat": 21.035, "lng": 105.833,
+          "radius_km": 1.8,
+          "pros": ["near_sights", "quiet", "family_friendly"],
+          "cons": ["needs_transport"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [350000, 600000], "mid": [800000, 1500000], "premium": [1800000, 4000000]}
+        },
+        {
+          "code": "cau-giay-my-dinh",
+          "name": {"vi": "Cầu Giấy – Mỹ Đình", "en": "Cau Giay – My Dinh"},
+          "description": {"vi": "Khu đô thị phía tây, giá mềm, gần bến xe Mỹ Đình và Bảo tàng Dân tộc học. Xa phố cổ khoảng 30 phút đi xe.", "en": "Western new town with lower prices, near My Dinh bus station and the Museum of Ethnology. About 30 minutes by car to the Old Quarter."},
+          "lat": 21.03, "lng": 105.78,
+          "radius_km": 3,
+          "pros": ["cheap", "family_friendly", "local_food"],
+          "cons": ["far_from_center", "needs_transport"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [300000, 500000], "mid": [650000, 1200000], "premium": [1500000, 3500000]}
+        }
+      ]
+    },
+    {
+      "destination": "ha-long",
+      "areas": [
+        {
+          "code": "bai-chay",
+          "name": {"vi": "Bãi Cháy", "en": "Bai Chay"},
+          "description": {"vi": "Khu du lịch chính với bãi tắm, Sun World, chợ đêm và cảng tàu quốc tế. Đông vui nhưng khá thương mại.", "en": "The main tourist strip with the beach, Sun World, night market and the international cruise port. Lively but commercial."},
+          "lat": 20.955, "lng": 107.045,
+          "radius_km": 2.5,
+          "pros": ["near_sights", "nightlife", "family_friendly", "views"],
+          "cons": ["touristy", "noisy"],
+          "types": ["hotel", "resort", "homestay"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1400000], "premium": [1800000, 4500000]}
+        },
+        {
+          "code": "hon-gai",
+          "name": {"vi": "Hòn Gai", "en": "Hon Gai"},
+          "description": {"vi": "Phía thành phố bên kia cầu Bãi Cháy, chợ Hạ Long và quán hải sản địa phương. Giá rẻ hơn, ít khách du lịch.", "en": "The city side across Bai Chay Bridge, with Ha Long market and local seafood spots. Cheaper and less touristy."},
+          "lat": 20.951, "lng": 107.083,
+          "radius_km": 2,
+          "pros": ["local_food", "cheap"],
+          "cons": ["needs_transport"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [550000, 1000000], "premium": [1200000, 2800000]}
+        },
+        {
+          "code": "tuan-chau",
+          "name": {"vi": "Đảo Tuần Châu", "en": "Tuan Chau Island"},
+          "description": {"vi": "Đảo nối đất liền, nơi phần lớn du thuyền vịnh Hạ Long xuất bến. Nhiều resort, yên tĩnh nhưng ít quán ăn.", "en": "A causeway-linked island where most Ha Long Bay cruises depart. Resort-heavy and quiet, with few places to eat."},
+          "lat": 20.93, "lng": 106.99,
+          "radius_km": 2,
+          "pros": ["near_sights", "beach", "family_friendly"],
+          "cons": ["far_from_center", "few_restaurants"],
+          "types": ["resort", "hotel", "villa"],
+          "price_per_night": {"budget": [400000, 700000], "mid": [900000, 1800000], "premium": [2200000, 5000000]}
+        },
+        {
+          "code": "cat-ba",
+          "name": {"vi": "Thị trấn Cát Bà", "en": "Cat Ba Town"},
+          "description": {"vi": "Cửa ngõ vịnh Lan Hạ, có vườn quốc gia và bãi Cát Cò. Phải đi phà, đổi lại giá rẻ và không khí trẻ trung.", "en": "Gateway to Lan Ha Bay, with the national park and Cat Co beaches. Reached by ferry, but cheap with a young crowd."},
+          "lat": 20.727, "lng": 107.048,
+          "radius_km": 2,
+          "pros": ["beach", "nature", "nightlife", "cheap"],
+          "cons": ["needs_transport", "touristy"],
+          "types": ["hotel", "homestay", "hostel", "resort"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1200000], "premium": [1600000, 4000000]}
+        }
+      ]
+    },
+    {
+      "destination": "da-nang",
+      "areas": [
+        {
+          "code": "my-khe",
+          "name": {"vi": "Biển Mỹ Khê (Phước Mỹ)", "en": "My Khe Beach (Phuoc My)"},
+          "description": {"vi": "Dãy khách sạn sát biển Mỹ Khê, tắm biển buổi sáng, hải sản buổi tối. Gần cầu Rồng và trung tâm.", "en": "Hotels lining My Khe beach: morning swims, seafood at night. Close to the Dragon Bridge and city centre."},
+          "lat": 16.07, "lng": 108.246,
+          "radius_km": 2,
+          "pros": ["beach", "local_food", "nightlife", "walkable"],
+          "cons": ["touristy", "noisy"],
+          "types": ["hotel", "homestay", "hostel"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1400000], "premium": [1800000, 4500000]}
+        },
+        {
+          "code": "an-thuong",
+          "name": {"vi": "Khu An Thượng", "en": "An Thuong"},
+          "description": {"vi": "Khu phố Tây gần biển, nhiều quán bar, cà phê và nhà hàng quốc tế. Đi bộ vài phút ra biển.", "en": "The expat-friendly pocket near the beach, packed with bars, cafés and international food. A few minutes' walk to the sand."},
+          "lat": 16.048, "lng": 108.245,
+          "radius_km": 1,
+          "pros": ["walkable", "nightlife", "local_food", "beach", "cheap"],
+          "cons": ["noisy", "touristy"],
+          "types": ["hotel", "hostel", "homestay"],
+          "price_per_night": {"budget": [280000, 500000], "mid": [650000, 1200000], "premium": [1500000, 3500000]}
+        },
+        {
+          "code": "han-river",
+          "name": {"vi": "Ven sông Hàn (Hải Châu)", "en": "Han River (Hai Chau)"},
+          "description": {"vi": "Trung tâm thành phố bên sông Hàn, gần chợ Hàn, chợ Cồn và cầu Rồng phun lửa cuối tuần. Cách biển 10 phút đi xe.", "en": "The city centre along the Han River, near Han and Con markets and the weekend Dragon Bridge show. Ten minutes by car to the beach."},
+          "lat": 16.068, "lng": 108.223,
+          "radius_km": 1.8,
+          "pros": ["near_sights", "local_food", "nightlife", "views"],
+          "cons": ["noisy"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1300000], "premium": [1600000, 4000000]}
+        },
+        {
+          "code": "non-nuoc",
+          "name": {"vi": "Non Nước – Ngũ Hành Sơn", "en": "Non Nuoc – Marble Mountains"},
+          "description": {"vi": "Dải resort ven biển phía nam, gần Ngũ Hành Sơn và trên đường đi Hội An. Yên tĩnh, ít hàng quán.", "en": "The southern beach resort strip near the Marble Mountains, on the way to Hoi An. Quiet, with few places to eat outside the resorts."},
+          "lat": 15.995, "lng": 108.265,
+          "radius_km": 3,
+          "pros": ["beach", "luxury", "quiet", "family_friendly"],
+          "cons": ["far_from_center", "few_restaurants", "pricey"],
+          "types": ["resort", "villa", "hotel"],
+          "price_per_night": {"budget": [500000, 900000], "mid": [1200000, 2500000], "premium": [3000000, 9000000]}
+        },
+        {
+          "code": "son-tra",
+          "name": {"vi": "Bán đảo Sơn Trà", "en": "Son Tra Peninsula"},
+          "description": {"vi": "Rừng núi sát biển, chùa Linh Ứng và voọc chà vá. Chủ yếu resort cao cấp, cần xe để vào phố.", "en": "Forested hills dropping into the sea, Linh Ung pagoda and rare langurs. Mostly high-end resorts; you need a car to reach town."},
+          "lat": 16.105, "lng": 108.28,
+          "radius_km": 4,
+          "pros": ["nature", "views", "quiet", "luxury"],
+          "cons": ["needs_transport", "pricey", "few_restaurants"],
+          "types": ["resort", "villa", "homestay"],
+          "price_per_night": {"budget": [450000, 800000], "mid": [1200000, 2500000], "premium": [4000000, 14000000]}
+        }
+      ]
+    },
+    {
+      "destination": "hoi-an",
+      "areas": [
+        {
+          "code": "old-town",
+          "name": {"vi": "Phố cổ Hội An", "en": "Hoi An Ancient Town"},
+          "description": {"vi": "Nhà cổ, đèn lồng và quán ăn ngay trước cửa. Rất đông buổi tối và có thể ngập khi mưa lũ tháng 10–11.", "en": "Old houses, lanterns and food at the doorstep. Very crowded in the evening and can flood in the October–November rains."},
+          "lat": 15.8775, "lng": 108.328,
+          "radius_km": 0.8,
+          "pros": ["walkable", "near_sights", "local_food", "romantic"],
+          "cons": ["touristy", "noisy", "flood_prone"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [350000, 600000], "mid": [700000, 1400000], "premium": [1800000, 4000000]}
+        },
+        {
+          "code": "an-hoi",
+          "name": {"vi": "Cồn An Hội", "en": "An Hoi Islet"},
+          "description": {"vi": "Bên kia sông Hoài, có chợ đêm và thả đèn hoa đăng. Nhiều khách sạn bình dân, đi bộ sang phố cổ.", "en": "Across the Hoai River, home to the night market and lantern boats. Lots of budget hotels, a short walk to the old town."},
+          "lat": 15.876, "lng": 108.325,
+          "radius_km": 0.6,
+          "pros": ["walkable", "near_sights", "nightlife", "cheap"],
+          "cons": ["noisy", "flood_prone", "touristy"],
+          "types": ["hotel", "homestay", "hostel"],
+          "price_per_night": {"budget": [300000, 500000], "mid": [600000, 1200000], "premium": [1500000, 3000000]}
+        },
+        {
+          "code": "countryside",
+          "name": {"vi": "Đồng lúa Cẩm Hà – Trà Quế", "en": "Rice fields (Cam Ha – Tra Que)"},
+          "description": {"vi": "Homestay và villa có hồ bơi giữa đồng lúa, đạp xe 10 phút vào phố cổ hoặc ra biển An Bàng.", "en": "Homestays and pool villas among the rice paddies, a 10-minute bike ride to the old town or An Bang beach."},
+          "lat": 15.895, "lng": 108.335,
+          "radius_km": 2.5,
+          "pros": ["quiet", "nature", "romantic", "cheap"],
+          "cons": ["needs_transport", "few_restaurants"],
+          "types": ["homestay", "villa"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [650000, 1200000], "premium": [1500000, 3500000]}
+        },
+        {
+          "code": "an-bang",
+          "name": {"vi": "Biển An Bàng", "en": "An Bang Beach"},
+          "description": {"vi": "Bãi biển thư thả với quán ven biển và villa nhỏ. Cách phố cổ khoảng 4 km.", "en": "A laid-back beach with seafront cafés and small villas. About 4 km from the old town."},
+          "lat": 15.915, "lng": 108.34,
+          "radius_km": 1,
+          "pros": ["beach", "romantic", "local_food", "quiet"],
+          "cons": ["needs_transport", "pricey"],
+          "types": ["villa", "homestay", "hotel"],
+          "price_per_night": {"budget": [400000, 700000], "mid": [900000, 1800000], "premium": [2200000, 5000000]}
+        },
+        {
+          "code": "cua-dai",
+          "name": {"vi": "Biển Cửa Đại", "en": "Cua Dai Beach"},
+          "description": {"vi": "Dải resort lớn hướng biển, hợp gia đình. Bờ biển bị xói lở một phần; cần xe vào phố cổ.", "en": "Large beachfront resorts that suit families. Parts of the shore are eroded; you need transport to the old town."},
+          "lat": 15.895, "lng": 108.37,
+          "radius_km": 2,
+          "pros": ["beach", "luxury", "family_friendly"],
+          "cons": ["needs_transport", "few_restaurants"],
+          "types": ["resort", "hotel", "villa"],
+          "price_per_night": {"budget": [450000, 800000], "mid": [1100000, 2200000], "premium": [2800000, 8000000]}
+        }
+      ]
+    },
+    {
+      "destination": "da-lat",
+      "areas": [
+        {
+          "code": "center",
+          "name": {"vi": "Trung tâm & Hồ Xuân Hương", "en": "City centre & Xuan Huong Lake"},
+          "description": {"vi": "Đi bộ quanh hồ Xuân Hương, quảng trường Lâm Viên và chợ Đà Lạt. Tiện nhất cho lần đầu đến.", "en": "Walk around Xuan Huong Lake, Lam Vien square and Da Lat market. The easiest base for a first visit."},
+          "lat": 11.9404, "lng": 108.4383,
+          "radius_km": 1.5,
+          "pros": ["walkable", "near_sights", "local_food"],
+          "cons": ["noisy", "touristy"],
+          "types": ["hotel", "homestay", "hostel"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1400000], "premium": [1800000, 3800000]}
+        },
+        {
+          "code": "market",
+          "name": {"vi": "Khu chợ Đà Lạt", "en": "Da Lat market area"},
+          "description": {"vi": "Ngay sát chợ đêm, đồ nướng và sữa đậu nóng. Nhiều khách sạn mini giá rẻ, đường dốc và ồn đến khuya.", "en": "Next to the night market, grilled snacks and hot soy milk. Plenty of cheap mini-hotels; hilly streets and noise until late."},
+          "lat": 11.9435, "lng": 108.435,
+          "radius_km": 0.8,
+          "pros": ["walkable", "local_food", "nightlife", "cheap"],
+          "cons": ["noisy", "touristy", "steep_roads"],
+          "types": ["hotel", "hostel", "homestay"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [550000, 1100000], "premium": [1400000, 3000000]}
+        },
+        {
+          "code": "tuyen-lam",
+          "name": {"vi": "Hồ Tuyền Lâm", "en": "Tuyen Lam Lake"},
+          "description": {"vi": "Resort và glamping giữa rừng thông, gần Thiền viện Trúc Lâm và thác Datanla. Yên tĩnh, cách trung tâm 15–20 phút.", "en": "Resorts and glamping in the pine forest near Truc Lam monastery and Datanla falls. Peaceful, 15–20 minutes from the centre."},
+          "lat": 11.899, "lng": 108.428,
+          "radius_km": 3,
+          "pros": ["nature", "quiet", "views", "romantic", "luxury"],
+          "cons": ["needs_transport", "far_from_center", "few_restaurants"],
+          "types": ["resort", "villa", "glamping"],
+          "price_per_night": {"budget": [500000, 900000], "mid": [1200000, 2500000], "premium": [3000000, 7000000]}
+        },
+        {
+          "code": "trai-mat",
+          "name": {"vi": "Trại Mát & ven đô", "en": "Trai Mat & outskirts"},
+          "description": {"vi": "Villa và homestay trên đồi, view thung lũng và vườn hoa. Hợp nhóm đông thuê nguyên căn, cần xe máy hoặc ô tô.", "en": "Hillside villas and homestays with valley and garden views. Good for groups renting a whole house; you need a motorbike or car."},
+          "lat": 11.942, "lng": 108.49,
+          "radius_km": 3,
+          "pros": ["views", "quiet", "nature", "family_friendly"],
+          "cons": ["needs_transport", "steep_roads"],
+          "types": ["villa", "homestay"],
+          "price_per_night": {"budget": [350000, 600000], "mid": [800000, 1600000], "premium": [2000000, 5000000]}
+        },
+        {
+          "code": "cau-dat",
+          "name": {"vi": "Cầu Đất", "en": "Cau Dat"},
+          "description": {"vi": "Đồi chè và săn mây lúc bình minh. Homestay mộc mạc, xa trung tâm khoảng 40 phút.", "en": "Tea hills and sunrise cloud-hunting. Rustic homestays, about 40 minutes from the centre."},
+          "lat": 11.837, "lng": 108.56,
+          "radius_km": 4,
+          "pros": ["views", "nature", "quiet"],
+          "cons": ["far_from_center", "needs_transport", "basic_facilities"],
+          "types": ["homestay", "glamping"],
+          "price_per_night": {"budget": [300000, 600000], "mid": [700000, 1400000], "premium": [1600000, 3000000]}
+        },
+        {
+          "code": "lac-duong",
+          "name": {"vi": "Lạc Dương", "en": "Lac Duong"},
+          "description": {"vi": "Dưới chân núi Langbiang, tiện trekking và cắm trại. Giá rẻ, ít quán ăn.", "en": "At the foot of Lang Biang mountain, handy for trekking and camping. Cheap, with few places to eat."},
+          "lat": 12.0, "lng": 108.425,
+          "radius_km": 3,
+          "pros": ["nature", "views", "quiet", "cheap"],
+          "cons": ["far_from_center", "needs_transport", "few_restaurants"],
+          "types": ["homestay", "glamping", "resort"],
+          "price_per_night": {"budget": [250000, 500000], "mid": [600000, 1200000], "premium": [1500000, 3500000]}
+        }
+      ]
+    },
+    {
+      "destination": "phu-quoc",
+      "areas": [
+        {
+          "code": "duong-dong",
+          "name": {"vi": "Thị trấn Dương Đông", "en": "Duong Dong Town"},
+          "description": {"vi": "Trung tâm đảo với chợ đêm, Dinh Cậu và quán hải sản. Giá mềm, gần đầu Bãi Trường.", "en": "The island's town centre with the night market, Dinh Cau shrine and seafood spots. Good value, at the top of Long Beach."},
+          "lat": 10.217, "lng": 103.96,
+          "radius_km": 2,
+          "pros": ["local_food", "nightlife", "cheap", "walkable"],
+          "cons": ["noisy", "touristy"],
+          "types": ["hotel", "homestay", "hostel"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1300000], "premium": [1600000, 3500000]}
+        },
+        {
+          "code": "long-beach",
+          "name": {"vi": "Bãi Trường", "en": "Long Beach"},
+          "description": {"vi": "Bãi biển dài nhất đảo, ngắm hoàng hôn, nhiều resort từ bình dân đến cao cấp. Gần sân bay.", "en": "The island's longest beach with sunset views and resorts at every price. Close to the airport."},
+          "lat": 10.17, "lng": 103.97,
+          "radius_km": 4,
+          "pros": ["beach", "views", "romantic", "family_friendly"],
+          "cons": ["touristy", "needs_transport"],
+          "types": ["resort", "hotel", "homestay"],
+          "price_per_night": {"budget": [400000, 700000], "mid": [900000, 2000000], "premium": [2500000, 7000000]}
+        },
+        {
+          "code": "ong-lang",
+          "name": {"vi": "Ông Lang", "en": "Ong Lang"},
+          "description": {"vi": "Bãi biển yên tĩnh phía bắc Dương Đông, bungalow giữa vườn và rừng. Hợp cặp đôi muốn nghỉ ngơi.", "en": "Quiet beaches north of Duong Dong with bungalows among gardens and forest. Suits couples who want to unwind."},
+          "lat": 10.27, "lng": 103.92,
+          "radius_km": 2.5,
+          "pros": ["quiet", "beach", "nature", "romantic"],
+          "cons": ["needs_transport", "few_restaurants"],
+          "types": ["resort", "homestay", "villa"],
+          "price_per_night": {"budget": [400000, 700000], "mid": [900000, 1800000], "premium": [2200000, 6000000]}
+        },
+        {
+          "code": "south",
+          "name": {"vi": "Nam đảo: An Thới, Bãi Sao, Bãi Kem", "en": "South: An Thoi, Sao Beach, Kem Beach"},
+          "description": {"vi": "Cáp treo Hòn Thơm, Sunset Town và những bãi cát trắng đẹp nhất đảo. Nhiều resort cao cấp, xa Dương Đông khoảng 30 phút.", "en": "Hon Thom cable car, Sunset Town and the island's best white-sand beaches. Many high-end resorts, about 30 minutes from Duong Dong."},
+          "lat": 10.05, "lng": 104.03,
+          "radius_km": 5,
+          "pros": ["beach", "near_sights", "luxury", "family_friendly"],
+          "cons": ["far_from_center", "pricey"],
+          "types": ["resort", "hotel", "homestay"],
+          "price_per_night": {"budget": [400000, 750000], "mid": [1000000, 2200000], "premium": [3000000, 12000000]}
+        },
+        {
+          "code": "north",
+          "name": {"vi": "Bắc đảo: Bãi Dài & Gành Dầu", "en": "North: Bai Dai & Ganh Dau"},
+          "description": {"vi": "Quần thể VinWonders, Safari và Grand World cùng các resort lớn. Hợp gia đình, cách xa trung tâm.", "en": "Home to VinWonders, the Safari and Grand World plus big resorts. Family-friendly, far from town."},
+          "lat": 10.35, "lng": 103.87,
+          "radius_km": 5,
+          "pros": ["beach", "family_friendly", "luxury", "near_sights"],
+          "cons": ["far_from_center", "needs_transport", "pricey"],
+          "types": ["resort", "hotel", "villa"],
+          "price_per_night": {"budget": [450000, 800000], "mid": [1000000, 2200000], "premium": [2800000, 9000000]}
+        }
+      ]
+    },
+    {
+      "destination": "tp-ho-chi-minh",
+      "areas": [
+        {
+          "code": "district-1",
+          "name": {"vi": "Quận 1 – Trung tâm", "en": "District 1 – City centre"},
+          "description": {"vi": "Phố đi bộ Nguyễn Huệ, chợ Bến Thành, Nhà thờ Đức Bà. Đi bộ tới hầu hết điểm tham quan, nhiều khách sạn cao cấp.", "en": "Nguyen Hue walking street, Ben Thanh market, Notre-Dame Cathedral. Most sights are walkable, with plenty of upscale hotels."},
+          "lat": 10.774, "lng": 106.702,
+          "radius_km": 1.5,
+          "pros": ["walkable", "near_sights", "local_food", "nightlife", "luxury"],
+          "cons": ["noisy", "pricey"],
+          "types": ["hotel"],
+          "price_per_night": {"budget": [400000, 700000], "mid": [1000000, 2000000], "premium": [2500000, 7000000]}
+        },
+        {
+          "code": "pham-ngu-lao",
+          "name": {"vi": "Phạm Ngũ Lão – Bùi Viện", "en": "Pham Ngu Lao – Bui Vien"},
+          "description": {"vi": "Khu phố Tây với hostel, quán bar và đồ ăn giá rẻ. Ồn ào đến sáng, đi bộ tới chợ Bến Thành.", "en": "The backpacker quarter with hostels, bars and cheap eats. Loud until dawn, a walk from Ben Thanh market."},
+          "lat": 10.767, "lng": 106.693,
+          "radius_km": 0.7,
+          "pros": ["nightlife", "cheap", "local_food", "walkable"],
+          "cons": ["noisy", "touristy"],
+          "types": ["hostel", "hotel", "homestay"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1100000], "premium": [1300000, 2800000]}
+        },
+        {
+          "code": "district-3",
+          "name": {"vi": "Quận 3", "en": "District 3"},
+          "description": {"vi": "Phố cũ rợp cây, nhiều quán ăn địa phương, gần nhà thờ Tân Định và Bảo tàng Chứng tích Chiến tranh. Sát Quận 1 nhưng yên hơn.", "en": "Old tree-lined streets full of local eateries, near Tan Dinh church and the War Remnants Museum. Next to District 1 but calmer."},
+          "lat": 10.783, "lng": 106.686,
+          "radius_km": 1.5,
+          "pros": ["local_food", "quiet", "near_sights"],
+          "cons": ["needs_transport"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1400000], "premium": [1600000, 3500000]}
+        },
+        {
+          "code": "thao-dien",
+          "name": {"vi": "Thảo Điền", "en": "Thao Dien"},
+          "description": {"vi": "Khu người nước ngoài ở TP. Thủ Đức, nhiều cà phê, nhà hàng và căn hộ dịch vụ. Cách Q1 khoảng 20 phút đi xe.", "en": "The expat enclave in Thu Duc City with cafés, restaurants and serviced apartments. About 20 minutes by car to District 1."},
+          "lat": 10.804, "lng": 106.737,
+          "radius_km": 1.5,
+          "pros": ["quiet", "local_food", "nightlife", "family_friendly"],
+          "cons": ["far_from_center", "pricey"],
+          "types": ["hotel", "homestay", "villa"],
+          "price_per_night": {"budget": [400000, 700000], "mid": [900000, 1800000], "premium": [2200000, 5000000]}
+        },
+        {
+          "code": "phu-my-hung",
+          "name": {"vi": "Phú Mỹ Hưng (Quận 7)", "en": "Phu My Hung (District 7)"},
+          "description": {"vi": "Khu đô thị mới sạch sẽ, rộng rãi, có trung tâm thương mại và công viên. Hợp gia đình, xa trung tâm.", "en": "A clean, spacious new town with malls and parks. Family-friendly but far from the centre."},
+          "lat": 10.729, "lng": 106.72,
+          "radius_km": 2.5,
+          "pros": ["family_friendly", "quiet"],
+          "cons": ["far_from_center", "needs_transport"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [350000, 600000], "mid": [800000, 1500000], "premium": [1800000, 4000000]}
+        },
+        {
+          "code": "tan-binh",
+          "name": {"vi": "Tân Bình – gần sân bay", "en": "Tan Binh – near the airport"},
+          "description": {"vi": "Gần sân bay Tân Sơn Nhất, tiện cho chuyến bay sớm hoặc quá cảnh. Giá rẻ, ít điểm tham quan.", "en": "Near Tan Son Nhat airport, handy for early flights or a stopover. Cheap, with few sights."},
+          "lat": 10.8, "lng": 106.665,
+          "radius_km": 2,
+          "pros": ["cheap", "local_food"],
+          "cons": ["far_from_center", "needs_transport", "noisy"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [300000, 500000], "mid": [600000, 1100000], "premium": [1300000, 3000000]}
+        }
+      ]
+    },
+    {
+      "destination": "sa-pa",
+      "areas": [
+        {
+          "code": "town-center",
+          "name": {"vi": "Trung tâm thị xã Sa Pa", "en": "Sa Pa town centre"},
+          "description": {"vi": "Quanh hồ Sa Pa, nhà thờ đá và chợ đêm. Đi bộ được, nhiều quán ăn nhưng đường dốc và đông vào cuối tuần.", "en": "Around Sa Pa lake, the stone church and night market. Walkable with lots of food, but hilly and crowded at weekends."},
+          "lat": 22.336, "lng": 103.843,
+          "radius_km": 1,
+          "pros": ["walkable", "local_food", "nightlife", "near_sights"],
+          "cons": ["noisy", "touristy", "steep_roads"],
+          "types": ["hotel", "homestay", "hostel"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1200000], "premium": [1600000, 4500000]}
+        },
+        {
+          "code": "cat-cat",
+          "name": {"vi": "Cát Cát – đường Fansipan", "en": "Cat Cat – Fansipan road"},
+          "description": {"vi": "Sườn đồi phía tây thị xã, view thung lũng và ruộng bậc thang, gần bản Cát Cát và ga cáp treo Fansipan.", "en": "The hillside west of town with valley and terrace views, near Cat Cat village and the Fansipan cable car."},
+          "lat": 22.329, "lng": 103.832,
+          "radius_km": 1.5,
+          "pros": ["views", "nature", "quiet"],
+          "cons": ["steep_roads", "few_restaurants"],
+          "types": ["homestay", "hotel", "villa"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1400000], "premium": [1800000, 4000000]}
+        },
+        {
+          "code": "muong-hoa",
+          "name": {"vi": "Thung lũng Mường Hoa (Lao Chải – Tả Van)", "en": "Muong Hoa Valley (Lao Chai – Ta Van)"},
+          "description": {"vi": "Homestay trong bản giữa ruộng bậc thang, điểm dừng của tuyến trekking phổ biến nhất. Tiện nghi cơ bản, cách thị xã 10 km.", "en": "Village homestays among the rice terraces on the most popular trekking route. Basic comforts, 10 km from town."},
+          "lat": 22.3, "lng": 103.88,
+          "radius_km": 3,
+          "pros": ["nature", "views", "quiet", "romantic"],
+          "cons": ["needs_transport", "basic_facilities", "steep_roads"],
+          "types": ["homestay", "villa", "resort"],
+          "price_per_night": {"budget": [200000, 400000], "mid": [600000, 1200000], "premium": [1600000, 4000000]}
+        },
+        {
+          "code": "ta-phin",
+          "name": {"vi": "Tả Phìn", "en": "Ta Phin"},
+          "description": {"vi": "Bản người Dao đỏ với tắm lá thuốc và đồi cỏ. Rất yên tĩnh, giá rẻ, ít dịch vụ.", "en": "A Red Dao village known for herbal baths and grassy hills. Very quiet and cheap, with few services."},
+          "lat": 22.39, "lng": 103.825,
+          "radius_km": 2,
+          "pros": ["nature", "quiet", "cheap"],
+          "cons": ["far_from_center", "needs_transport", "basic_facilities"],
+          "types": ["homestay"],
+          "price_per_night": {"budget": [200000, 400000], "mid": [500000, 900000], "premium": [1100000, 2200000]}
+        }
+      ]
+    },
+    {
+      "destination": "ninh-binh",
+      "areas": [
+        {
+          "code": "tam-coc",
+          "name": {"vi": "Tam Cốc", "en": "Tam Coc"},
+          "description": {"vi": "Làng giữa núi đá vôi và đồng lúa, bến thuyền Tam Cốc và hang Múa gần kề. Nhiều homestay, quán ăn và xe đạp thuê.", "en": "A village among karsts and rice fields, next to the Tam Coc boat pier and Mua Cave. Lots of homestays, eateries and bike rental."},
+          "lat": 20.216, "lng": 105.936,
+          "radius_km": 1.5,
+          "pros": ["nature", "views", "near_sights", "local_food", "walkable"],
+          "cons": ["touristy"],
+          "types": ["homestay", "hotel", "hostel"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1200000], "premium": [1500000, 3500000]}
+        },
+        {
+          "code": "trang-an",
+          "name": {"vi": "Tràng An – Hoa Lư", "en": "Trang An – Hoa Lu"},
+          "description": {"vi": "Gần bến thuyền Tràng An và cố đô Hoa Lư. Homestay, resort giữa núi, yên tĩnh hơn Tam Cốc.", "en": "Near the Trang An boat pier and the Hoa Lu ancient capital. Homestays and resorts among the karsts, quieter than Tam Coc."},
+          "lat": 20.253, "lng": 105.9,
+          "radius_km": 3,
+          "pros": ["nature", "views", "quiet", "near_sights"],
+          "cons": ["needs_transport", "few_restaurants"],
+          "types": ["homestay", "resort", "villa"],
+          "price_per_night": {"budget": [300000, 500000], "mid": [700000, 1500000], "premium": [1800000, 5000000]}
+        },
+        {
+          "code": "city",
+          "name": {"vi": "Thành phố Ninh Bình", "en": "Ninh Binh city"},
+          "description": {"vi": "Gần ga tàu và bến xe, khách sạn giá rẻ, quán dê núi. Cách các điểm tham quan 10–15 phút đi xe.", "en": "Near the train and bus stations, with cheap hotels and goat-meat restaurants. 10–15 minutes by car to the sights."},
+          "lat": 20.252, "lng": 105.975,
+          "radius_km": 2,
+          "pros": ["cheap", "local_food"],
+          "cons": ["needs_transport", "noisy"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [550000, 1000000], "premium": [1200000, 2500000]}
+        },
+        {
+          "code": "van-long",
+          "name": {"vi": "Vân Long – Gia Viễn", "en": "Van Long – Gia Vien"},
+          "description": {"vi": "Đầm nước và khu bảo tồn Vân Long, vài resort lớn và homestay. Yên bình nhưng xa các điểm chính.", "en": "Van Long wetland reserve with a few large resorts and homestays. Peaceful but far from the main sights."},
+          "lat": 20.36, "lng": 105.86,
+          "radius_km": 3,
+          "pros": ["nature", "quiet", "luxury", "family_friendly"],
+          "cons": ["far_from_center", "needs_transport", "pricey"],
+          "types": ["resort", "homestay"],
+          "price_per_night": {"budget": [350000, 600000], "mid": [900000, 1800000], "premium": [2200000, 5000000]}
+        }
+      ]
+    },
+    {
+      "destination": "hue",
+      "areas": [
+        {
+          "code": "south-bank",
+          "name": {"vi": "Bờ nam sông Hương", "en": "South bank of the Perfume River"},
+          "description": {"vi": "Khu Lê Lợi – Phạm Ngũ Lão với phố đi bộ, quán ăn và bar. Đi bộ qua cầu Trường Tiền sang Đại Nội.", "en": "The Le Loi – Pham Ngu Lao area with a walking street, food and bars. Walk across Truong Tien bridge to the Imperial City."},
+          "lat": 16.466, "lng": 107.596,
+          "radius_km": 1.2,
+          "pros": ["walkable", "nightlife", "local_food", "near_sights"],
+          "cons": ["noisy", "touristy"],
+          "types": ["hotel", "hostel", "homestay"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1200000], "premium": [1500000, 4000000]}
+        },
+        {
+          "code": "citadel",
+          "name": {"vi": "Trong Kinh thành", "en": "Inside the Citadel"},
+          "description": {"vi": "Ngõ nhỏ yên tĩnh quanh Đại Nội, homestay nhà vườn và quán bún bò địa phương. Dễ ngập khi mưa lũ.", "en": "Quiet lanes around the Imperial City, garden-house homestays and local bun bo spots. Floods easily in the rainy season."},
+          "lat": 16.47, "lng": 107.577,
+          "radius_km": 1.5,
+          "pros": ["near_sights", "quiet", "local_food", "cheap"],
+          "cons": ["flood_prone"],
+          "types": ["homestay", "hotel"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [550000, 1000000], "premium": [1200000, 2500000]}
+        },
+        {
+          "code": "kim-long",
+          "name": {"vi": "Kim Long – chùa Thiên Mụ", "en": "Kim Long – Thien Mu Pagoda"},
+          "description": {"vi": "Nhà vườn ven sông Hương phía thượng nguồn, gần chùa Thiên Mụ. Thơ mộng, cần xe vào trung tâm.", "en": "Riverside garden houses upstream near Thien Mu Pagoda. Romantic, but you need transport to the centre."},
+          "lat": 16.462, "lng": 107.56,
+          "radius_km": 1.5,
+          "pros": ["quiet", "romantic", "nature", "views"],
+          "cons": ["needs_transport", "few_restaurants"],
+          "types": ["homestay", "villa", "hotel"],
+          "price_per_night": {"budget": [300000, 500000], "mid": [700000, 1400000], "premium": [1600000, 3500000]}
+        },
+        {
+          "code": "tombs",
+          "name": {"vi": "Vùng lăng tẩm & đồi thông", "en": "Royal tombs & pine hills"},
+          "description": {"vi": "Resort và villa giữa đồi thông phía nam, gần lăng Tự Đức, Minh Mạng, Khải Định. Yên tĩnh, xa phố.", "en": "Resorts and villas in the southern pine hills near the Tu Duc, Minh Mang and Khai Dinh tombs. Quiet, away from town."},
+          "lat": 16.43, "lng": 107.57,
+          "radius_km": 4,
+          "pros": ["nature", "quiet", "luxury", "near_sights"],
+          "cons": ["far_from_center", "needs_transport"],
+          "types": ["resort", "villa", "homestay"],
+          "price_per_night": {"budget": [350000, 600000], "mid": [900000, 1800000], "premium": [2200000, 5000000]}
+        },
+        {
+          "code": "thuan-an",
+          "name": {"vi": "Biển Thuận An", "en": "Thuan An Beach"},
+          "description": {"vi": "Bãi biển gần Huế nhất, vài resort và nhà nghỉ. Đẹp vào mùa hè, khá vắng mùa mưa.", "en": "The closest beach to Hue, with a few resorts and guesthouses. Nice in summer, sleepy in the rainy season."},
+          "lat": 16.56, "lng": 107.64,
+          "radius_km": 3,
+          "pros": ["beach", "quiet"],
+          "cons": ["far_from_center", "few_restaurants", "basic_facilities"],
+          "types": ["resort", "homestay", "hotel"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1400000], "premium": [1600000, 4000000]}
+        }
+      ]
+    },
+    {
+      "destination": "nha-trang",
+      "areas": [
+        {
+          "code": "tran-phu",
+          "name": {"vi": "Trung tâm & đường Trần Phú", "en": "City centre & Tran Phu beachfront"},
+          "description": {"vi": "Khách sạn san sát dọc bãi biển trung tâm, nhiều nhà hàng, chợ đêm và bar. Rất đông khách đoàn.", "en": "Hotels packed along the central beach, with restaurants, the night market and bars. Busy with tour groups."},
+          "lat": 12.242, "lng": 109.196,
+          "radius_km": 1.5,
+          "pros": ["beach", "walkable", "nightlife", "local_food"],
+          "cons": ["noisy", "touristy"],
+          "types": ["hotel", "hostel", "homestay"],
+          "price_per_night": {"budget": [300000, 500000], "mid": [700000, 1400000], "premium": [1800000, 4500000]}
+        },
+        {
+          "code": "north",
+          "name": {"vi": "Bắc Nha Trang – Hòn Chồng", "en": "North Nha Trang – Hon Chong"},
+          "description": {"vi": "Phía bắc sông Cái, gần Tháp Bà Ponagar và Hòn Chồng. Hải sản địa phương, giá mềm, yên hơn trung tâm.", "en": "North of the Cai River near Po Nagar towers and Hon Chong. Local seafood, lower prices, calmer than the centre."},
+          "lat": 12.28, "lng": 109.2,
+          "radius_km": 2,
+          "pros": ["beach", "local_food", "cheap", "near_sights"],
+          "cons": ["needs_transport"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1200000], "premium": [1500000, 3500000]}
+        },
+        {
+          "code": "hon-tre",
+          "name": {"vi": "Đảo Hòn Tre", "en": "Hon Tre Island"},
+          "description": {"vi": "Đảo có VinWonders, đi bằng cáp treo hoặc tàu. Chỉ có resort khép kín, hợp gia đình có trẻ nhỏ.", "en": "The VinWonders island, reached by cable car or boat. Self-contained resorts only, good for families with kids."},
+          "lat": 12.215, "lng": 109.24,
+          "radius_km": 2,
+          "pros": ["family_friendly", "beach", "luxury"],
+          "cons": ["pricey", "needs_transport", "few_restaurants"],
+          "types": ["resort", "villa"],
+          "price_per_night": {"budget": [900000, 1400000], "mid": [1600000, 3000000], "premium": [3500000, 9000000]}
+        },
+        {
+          "code": "bai-dai",
+          "name": {"vi": "Bãi Dài – Cam Ranh", "en": "Bai Dai – Cam Ranh"},
+          "description": {"vi": "Dải resort biển hoang sơ gần sân bay Cam Ranh. Rất yên tĩnh, cách trung tâm Nha Trang 30–40 phút.", "en": "A strip of beach resorts near Cam Ranh airport. Very quiet, 30–40 minutes from central Nha Trang."},
+          "lat": 12.06, "lng": 109.2,
+          "radius_km": 6,
+          "pros": ["beach", "luxury", "quiet", "family_friendly"],
+          "cons": ["far_from_center", "needs_transport", "few_restaurants"],
+          "types": ["resort", "villa", "hotel"],
+          "price_per_night": {"budget": [500000, 900000], "mid": [1300000, 2600000], "premium": [3000000, 10000000]}
+        }
+      ]
+    },
+    {
+      "destination": "quy-nhon",
+      "areas": [
+        {
+          "code": "city-beach",
+          "name": {"vi": "Bãi biển trung tâm", "en": "City beach"},
+          "description": {"vi": "Dọc An Dương Vương – Xuân Diệu, bãi biển ngay trong phố, hải sản và quán ăn vặt. Giá dễ chịu.", "en": "Along An Duong Vuong and Xuan Dieu, a beach right in town with seafood and street snacks. Good value."},
+          "lat": 13.765, "lng": 109.225,
+          "radius_km": 2,
+          "pros": ["beach", "local_food", "walkable", "cheap"],
+          "cons": ["touristy"],
+          "types": ["hotel", "homestay", "hostel"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1200000], "premium": [1500000, 3500000]}
+        },
+        {
+          "code": "ghenh-rang",
+          "name": {"vi": "Ghềnh Ráng", "en": "Ghenh Rang"},
+          "description": {"vi": "Đồi ven biển phía nam thành phố, gần mộ Hàn Mặc Tử và bãi Tiên Sa. Yên tĩnh, vài resort view biển.", "en": "Seaside hills south of the city near Han Mac Tu's tomb and Tien Sa cove. Quiet, with a few sea-view resorts."},
+          "lat": 13.745, "lng": 109.217,
+          "radius_km": 1.5,
+          "pros": ["views", "quiet", "near_sights", "romantic"],
+          "cons": ["needs_transport", "few_restaurants"],
+          "types": ["resort", "hotel", "homestay"],
+          "price_per_night": {"budget": [350000, 600000], "mid": [800000, 1600000], "premium": [2000000, 6000000]}
+        },
+        {
+          "code": "bai-xep",
+          "name": {"vi": "Bãi Xép", "en": "Bai Xep"},
+          "description": {"vi": "Làng chài nhỏ với homestay sát biển, không khí bình dị. Ít dịch vụ, cách thành phố khoảng 15 phút.", "en": "A small fishing village with beachfront homestays and a laid-back feel. Few services, about 15 minutes from the city."},
+          "lat": 13.702, "lng": 109.22,
+          "radius_km": 1,
+          "pros": ["beach", "quiet", "cheap", "nature"],
+          "cons": ["needs_transport", "basic_facilities", "few_restaurants"],
+          "types": ["homestay", "hostel", "resort"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1100000], "premium": [1400000, 3500000]}
+        },
+        {
+          "code": "phuong-mai",
+          "name": {"vi": "Bán đảo Phương Mai (Nhơn Hội – Nhơn Lý)", "en": "Phuong Mai Peninsula (Nhon Hoi – Nhon Ly)"},
+          "description": {"vi": "Gần Kỳ Co, Eo Gió và các resort lớn bên kia cầu Thị Nại. Cảnh đẹp nhưng xa trung tâm, ít hàng quán.", "en": "Near Ky Co, Eo Gio and big resorts across Thi Nai bridge. Beautiful, but far from town with few eateries."},
+          "lat": 13.86, "lng": 109.285,
+          "radius_km": 6,
+          "pros": ["beach", "nature", "views", "family_friendly"],
+          "cons": ["far_from_center", "needs_transport", "few_restaurants"],
+          "types": ["resort", "homestay", "hotel"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [800000, 1600000], "premium": [2000000, 5000000]}
+        }
+      ]
+    },
+    {
+      "destination": "mui-ne",
+      "areas": [
+        {
+          "code": "resort-strip",
+          "name": {"vi": "Dải resort Hàm Tiến – Mũi Né", "en": "Ham Tien – Mui Ne resort strip"},
+          "description": {"vi": "Đường Nguyễn Đình Chiểu dọc biển, resort, nhà hàng và điểm lướt ván diều. Cần xe để đi đồi cát.", "en": "Nguyen Dinh Chieu road along the sea, with resorts, restaurants and kitesurfing spots. You need transport to the dunes."},
+          "lat": 10.948, "lng": 108.235,
+          "radius_km": 4,
+          "pros": ["beach", "nightlife", "local_food", "family_friendly"],
+          "cons": ["touristy", "needs_transport"],
+          "types": ["resort", "hotel", "homestay"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1500000], "premium": [1800000, 5000000]}
+        },
+        {
+          "code": "fishing-village",
+          "name": {"vi": "Làng chài Mũi Né", "en": "Mui Ne fishing village"},
+          "description": {"vi": "Gần cảng cá, Suối Tiên và đồi cát đỏ. Nhà nghỉ, homestay giá rẻ, hải sản tươi nhưng tiện nghi cơ bản.", "en": "Near the fishing harbour, Fairy Stream and the red dunes. Cheap guesthouses and fresh seafood, but basic facilities."},
+          "lat": 10.941, "lng": 108.283,
+          "radius_km": 1.5,
+          "pros": ["local_food", "cheap", "near_sights"],
+          "cons": ["basic_facilities", "noisy"],
+          "types": ["homestay", "hotel", "hostel"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [550000, 1000000], "premium": [1200000, 2500000]}
+        },
+        {
+          "code": "phan-thiet",
+          "name": {"vi": "Phan Thiết – Đồi Dương", "en": "Phan Thiet – Doi Duong"},
+          "description": {"vi": "Trung tâm thành phố với bãi Đồi Dương, chợ và ga tàu. Giá rẻ, sinh hoạt địa phương, cách Mũi Né 20 phút.", "en": "The city centre with Doi Duong beach, the market and train station. Cheap and local, 20 minutes from Mui Ne."},
+          "lat": 10.93, "lng": 108.11,
+          "radius_km": 2,
+          "pros": ["local_food", "cheap", "walkable"],
+          "cons": ["far_from_center"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1100000], "premium": [1400000, 3000000]}
+        },
+        {
+          "code": "hon-rom",
+          "name": {"vi": "Hòn Rơm", "en": "Hon Rom"},
+          "description": {"vi": "Bãi biển hoang sơ phía bắc làng chài, bungalow và glamping giá mềm. Rất yên, ít quán ăn.", "en": "Unspoilt beaches north of the fishing village with cheap bungalows and glamping. Very quiet, few places to eat."},
+          "lat": 10.98, "lng": 108.325,
+          "radius_km": 2,
+          "pros": ["quiet", "nature", "beach", "cheap"],
+          "cons": ["far_from_center", "basic_facilities", "few_restaurants"],
+          "types": ["homestay", "glamping", "resort"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [550000, 1000000], "premium": [1200000, 2500000]}
+        }
+      ]
+    },
+    {
+      "destination": "phong-nha",
+      "areas": [
+        {
+          "code": "town",
+          "name": {"vi": "Thị trấn Phong Nha", "en": "Phong Nha town"},
+          "description": {"vi": "Cạnh bến thuyền động Phong Nha và văn phòng tour hang động. Nhiều hostel, homestay, quán ăn và bar nhỏ.", "en": "Next to the Phong Nha Cave boat pier and cave-tour offices. Plenty of hostels, homestays, eateries and small bars."},
+          "lat": 17.605, "lng": 106.307,
+          "radius_km": 1.5,
+          "pros": ["near_sights", "local_food", "nightlife", "cheap"],
+          "cons": ["basic_facilities", "touristy"],
+          "types": ["homestay", "hostel", "hotel"],
+          "price_per_night": {"budget": [200000, 400000], "mid": [500000, 1000000], "premium": [1200000, 2500000]}
+        },
+        {
+          "code": "bong-lai",
+          "name": {"vi": "Thung lũng Bồng Lai", "en": "Bong Lai Valley"},
+          "description": {"vi": "Farmstay giữa đồng lúa và núi đá vôi, đạp xe vài km tới thị trấn. Rất yên, cơ sở vật chất đơn giản.", "en": "Farmstays among rice fields and karsts, a few kilometres' bike ride to town. Very peaceful, simple facilities."},
+          "lat": 17.585, "lng": 106.345,
+          "radius_km": 3,
+          "pros": ["nature", "quiet", "views", "romantic"],
+          "cons": ["needs_transport", "few_restaurants", "basic_facilities"],
+          "types": ["homestay", "glamping", "villa"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1100000], "premium": [1300000, 2800000]}
+        },
+        {
+          "code": "chay-lap",
+          "name": {"vi": "Chày Lập – Phúc Trạch", "en": "Chay Lap – Phuc Trach"},
+          "description": {"vi": "Ven sông Chày phía tây thị trấn, gần hang Tối và Sông Chày. Homestay và resort nhỏ hợp gia đình.", "en": "Along the Chay River west of town, near Dark Cave. Homestays and small resorts that suit families."},
+          "lat": 17.615, "lng": 106.24,
+          "radius_km": 3,
+          "pros": ["nature", "quiet", "family_friendly"],
+          "cons": ["needs_transport", "few_restaurants"],
+          "types": ["homestay", "resort"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [600000, 1200000], "premium": [1500000, 3500000]}
+        }
+      ]
+    },
+    {
+      "destination": "can-tho",
+      "areas": [
+        {
+          "code": "ninh-kieu",
+          "name": {"vi": "Bến Ninh Kiều & trung tâm", "en": "Ninh Kieu wharf & centre"},
+          "description": {"vi": "Ven sông Hậu, cầu đi bộ và chợ đêm. Điểm đón tour chợ nổi Cái Răng sáng sớm.", "en": "On the Hau River with the pedestrian bridge and night market. Pick-up point for early Cai Rang floating market tours."},
+          "lat": 10.034, "lng": 105.788,
+          "radius_km": 1.2,
+          "pros": ["walkable", "near_sights", "local_food", "nightlife", "views"],
+          "cons": ["noisy", "touristy"],
+          "types": ["hotel", "homestay", "hostel"],
+          "price_per_night": {"budget": [250000, 450000], "mid": [550000, 1100000], "premium": [1400000, 3500000]}
+        },
+        {
+          "code": "cai-khe",
+          "name": {"vi": "Cái Khế", "en": "Cai Khe"},
+          "description": {"vi": "Khu dân cư phía bắc trung tâm, khách sạn giá rẻ và quán ăn địa phương. Đi xe 5 phút tới bến Ninh Kiều.", "en": "A residential area north of the centre with cheap hotels and local food. Five minutes by car to Ninh Kieu."},
+          "lat": 10.048, "lng": 105.782,
+          "radius_km": 1.5,
+          "pros": ["cheap", "local_food", "quiet"],
+          "cons": ["needs_transport"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [220000, 400000], "mid": [500000, 900000], "premium": [1100000, 2500000]}
+        },
+        {
+          "code": "river-islets",
+          "name": {"vi": "Cồn trên sông Hậu", "en": "Hau River islets"},
+          "description": {"vi": "Resort và nhà vườn trên cồn giữa sông, đi thuyền vào phố. Yên tĩnh, lãng mạn, ít lựa chọn ăn uống.", "en": "Resorts and garden houses on river islets, reached by boat. Quiet and romantic, with few food options."},
+          "lat": 10.028, "lng": 105.802,
+          "radius_km": 2,
+          "pros": ["quiet", "nature", "romantic", "luxury"],
+          "cons": ["needs_transport", "few_restaurants", "pricey"],
+          "types": ["resort", "homestay"],
+          "price_per_night": {"budget": [300000, 500000], "mid": [800000, 1600000], "premium": [3000000, 7000000]}
+        },
+        {
+          "code": "phong-dien",
+          "name": {"vi": "Phong Điền – miệt vườn", "en": "Phong Dien orchards"},
+          "description": {"vi": "Homestay trong vườn trái cây, gần chợ nổi Phong Điền. Trải nghiệm miệt vườn, cách trung tâm khoảng 30 phút.", "en": "Homestays in fruit orchards near Phong Dien floating market. Real countryside life, about 30 minutes from the centre."},
+          "lat": 9.998, "lng": 105.67,
+          "radius_km": 3,
+          "pros": ["nature", "quiet", "cheap", "near_sights"],
+          "cons": ["far_from_center", "needs_transport", "basic_facilities"],
+          "types": ["homestay"],
+          "price_per_night": {"budget": [200000, 400000], "mid": [500000, 900000], "premium": [1100000, 2200000]}
+        }
+      ]
+    },
+    {
+      "destination": "vung-tau",
+      "areas": [
+        {
+          "code": "bai-sau",
+          "name": {"vi": "Bãi Sau (Thùy Vân)", "en": "Back Beach (Thuy Van)"},
+          "description": {"vi": "Bãi tắm chính, khách sạn và quán hải sản dọc đường Thùy Vân. Rất đông và tăng giá vào cuối tuần, lễ Tết.", "en": "The main swimming beach, with hotels and seafood places along Thuy Van road. Crowded and pricier at weekends and holidays."},
+          "lat": 10.342, "lng": 107.095,
+          "radius_km": 2,
+          "pros": ["beach", "local_food", "nightlife", "family_friendly"],
+          "cons": ["touristy", "noisy"],
+          "types": ["hotel", "homestay", "villa"],
+          "price_per_night": {"budget": [300000, 550000], "mid": [700000, 1400000], "premium": [1800000, 4500000]}
+        },
+        {
+          "code": "bai-truoc",
+          "name": {"vi": "Bãi Trước – trung tâm", "en": "Front Beach – city centre"},
+          "description": {"vi": "Ven vịnh ngắm hoàng hôn, gần tượng Chúa Kitô và Hải đăng. Nhiều quán ăn, biển không hợp để tắm.", "en": "On the bay with sunset views, near the Christ statue and the lighthouse. Lots of food, but the water is not great for swimming."},
+          "lat": 10.347, "lng": 107.073,
+          "radius_km": 1.2,
+          "pros": ["walkable", "local_food", "views", "near_sights"],
+          "cons": ["noisy"],
+          "types": ["hotel", "homestay"],
+          "price_per_night": {"budget": [280000, 500000], "mid": [650000, 1300000], "premium": [1600000, 4000000]}
+        },
+        {
+          "code": "bai-dau",
+          "name": {"vi": "Bãi Dâu", "en": "Bai Dau"},
+          "description": {"vi": "Vịnh nhỏ yên tĩnh dưới chân Núi Lớn, villa và khách sạn view biển. Cần xe để vào trung tâm.", "en": "A quiet cove below Big Mountain with sea-view villas and hotels. You need transport to the centre."},
+          "lat": 10.37, "lng": 107.065,
+          "radius_km": 1,
+          "pros": ["quiet", "views", "romantic"],
+          "cons": ["needs_transport", "few_restaurants"],
+          "types": ["villa", "hotel", "homestay"],
+          "price_per_night": {"budget": [350000, 600000], "mid": [800000, 1600000], "premium": [2000000, 4500000]}
+        },
+        {
+          "code": "chi-linh",
+          "name": {"vi": "Chí Linh – cuối Bãi Sau", "en": "Chi Linh – north Back Beach"},
+          "description": {"vi": "Villa nguyên căn có hồ bơi, hợp nhóm đông thuê chung. Yên hơn, ít quán, cách trung tâm 10–15 phút.", "en": "Whole-house villas with pools, popular with groups. Quieter, fewer eateries, 10–15 minutes from the centre."},
+          "lat": 10.375, "lng": 107.115,
+          "radius_km": 2,
+          "pros": ["family_friendly", "quiet", "beach", "cheap"],
+          "cons": ["far_from_center", "few_restaurants"],
+          "types": ["villa", "homestay", "hotel"],
+          "price_per_night": {"budget": [300000, 500000], "mid": [700000, 1300000], "premium": [1600000, 4000000]}
+        }
+      ]
+    }
+  ]
+}

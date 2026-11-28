@@ -53,6 +53,8 @@ type ScheduleInput struct {
 	MealNote    func(p *entity.PlaceFacts, kind string) entity.LocalizedText // optional
 	// MaxActivities stops backups once the day has this many activities (0 = no backups used).
 	MaxActivities int
+	// StayLocation places check-in/out items at the chosen stay (Epic 4); nil = no stay chosen.
+	StayLocation *entity.GeoPoint
 }
 
 const (
@@ -158,15 +160,16 @@ func (s *scheduler) run() {
 		// Check out right after breakfast on the last day.
 		if s.checkOut && !s.mealPending(entity.KindBreakfast) {
 			s.checkOut = false
-			if end := s.t + CheckOutBlockMin; end <= min(c.CheckOutMin, limit) {
-				s.emitAtStay(entity.KindCheckOut, s.t, end)
+			start := s.stayStart()
+			if end := start + CheckOutBlockMin; end <= min(c.CheckOutMin, limit) {
+				s.emitAtStay(entity.KindCheckOut, start, end)
 			}
 			continue
 		}
 		// Check in at the first free moment after the check-in time.
-		if s.checkIn && s.t >= c.CheckInMin && s.t+CheckInBlockMin <= limit {
+		if start := s.stayStart(); s.checkIn && s.t >= c.CheckInMin && start+CheckInBlockMin <= limit {
 			s.checkIn = false
-			s.emitAtStay(entity.KindCheckIn, s.t, s.t+CheckInBlockMin)
+			s.emitAtStay(entity.KindCheckIn, start, start+CheckInBlockMin)
 			continue
 		}
 
@@ -181,6 +184,12 @@ func (s *scheduler) run() {
 			if s.t < dueAt && s.placeActivity(min(limit, latestStart-mealTravelMin)) {
 				continue
 			}
+			// Nothing fits before the meal: check in first if the stay is open by then, rather than wait hours for an
+			// evening stop and check in late.
+			if s.checkIn && s.t < c.CheckInMin && c.CheckInMin+CheckInBlockMin <= min(limit, m.Start) {
+				s.t = c.CheckInMin
+				continue
+			}
 			// The afternoon would sit empty for 2 hours or more: wait for a place that opens later, or let an evening
 			// stop come early, rather than drop them.
 			if !s.relaxed && m.Start-s.t >= 120 {
@@ -190,11 +199,6 @@ func (s *scheduler) run() {
 				if placed {
 					continue
 				}
-			}
-			// Nothing fits before the meal: check in first if the stay is open by then.
-			if s.checkIn && s.t < c.CheckInMin && c.CheckInMin+CheckInBlockMin <= min(limit, m.Start) {
-				s.t = c.CheckInMin
-				continue
 			}
 			if !s.placeMeal(m, limit) {
 				s.mealDone[m.Kind] = true
@@ -227,7 +231,7 @@ func (s *scheduler) finish() {
 		s.emitFixed()
 	}
 	if s.checkIn {
-		if start := max(s.t, c.CheckInMin); start+CheckInBlockMin <= f.ActivityEnd() {
+		if start := max(s.stayStart(), c.CheckInMin); start+CheckInBlockMin <= f.ActivityEnd() {
 			s.emitAtStay(entity.KindCheckIn, start, start+CheckInBlockMin)
 		}
 	}
@@ -275,6 +279,15 @@ func (s *scheduler) earliestFrom(loc *entity.GeoPoint) int {
 	}
 	need, _ := gapNeeded(s.in.Travel, s.prevLoc, loc, s.in.Constraints.BufferMin)
 	return s.t + need
+}
+
+// stayStart is when the group can be at the stay: after the ride from the previous stop when the stay is chosen,
+// right away otherwise (its location is unknown, Epic 2 behaviour).
+func (s *scheduler) stayStart() int {
+	if s.in.StayLocation == nil {
+		return s.t
+	}
+	return s.earliestFrom(s.in.StayLocation)
 }
 
 // fitsBeforeFixed checks there is time to reach the next locked item after ending at loc.
@@ -406,7 +419,7 @@ func (s *scheduler) placeMeal(m MealWindow, limit int) bool {
 }
 
 func (s *scheduler) emitAtStay(kind string, start, end int) {
-	s.emit(entity.Item{Type: entity.ItemAccommodation, Kind: kind, StartMin: start, EndMin: end})
+	s.emit(entity.Item{Type: entity.ItemAccommodation, Kind: kind, StartMin: start, EndMin: end, Location: s.in.StayLocation})
 }
 
 func (s *scheduler) emitFixed() {

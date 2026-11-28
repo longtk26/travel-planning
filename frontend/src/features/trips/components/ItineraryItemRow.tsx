@@ -36,6 +36,8 @@ import { formatDuration, formatNumber, formatVndShort } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { TLocale } from "@/i18n/config";
 import Link from "next/link";
+import { StayPicks } from "@/features/stays/components/StayPicks";
+import type { TStay } from "@/features/stays/types";
 import { TransportIcon } from "@/features/transport/components/TransportIcon";
 import { formatClock } from "../format";
 import { itemTitle, violationMessage, type TTripStrings } from "../strings";
@@ -62,8 +64,12 @@ type ItineraryItemRowProps = {
   disabled: boolean;
   /** Link to the trip's transport page, shown on arrival/departure items without a chosen transport. */
   transportHref?: string;
+  /** The stay block (Epic 4): link to the stay page, and the top picks to choose from on check-in. */
+  stay?: TStayBlock;
   strings: TTripStrings;
 };
+
+export type TStayBlock = { href: string; top: TStay[]; choose: (stayId: string) => void; choosing: boolean };
 
 /** Arrival / departure with the chosen intercity transport and the transfer (E3-S1/S5). */
 function TransportDetails({ item, href, strings: s }: { item: TItineraryItem; href?: string; strings: TTripStrings }) {
@@ -135,6 +141,7 @@ export function ItineraryItemRow({
   actions,
   disabled,
   transportHref,
+  stay,
   strings: s,
 }: ItineraryItemRowProps) {
   const isSystem = item.type === "transport";
@@ -148,7 +155,7 @@ export function ItineraryItemRow({
   const canSwap = (item.type === "activity" || item.type === "meal") && Boolean(item.place);
   const hasError = violations.some((v) => v.severity === "error");
   const subtitle =
-    item.type === "accommodation"
+    item.type === "accommodation" && !item.stay && !stay
       ? s.items.stayTbd
       : item.place && !item.place.available
           ? s.items.unavailable
@@ -189,6 +196,25 @@ export function ItineraryItemRow({
             </p>
             {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
             {isSystem && <TransportDetails item={item} href={transportHref} strings={s} />}
+            {item.type === "accommodation" && item.stay && (
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+                <span className="font-medium text-foreground">{item.stay.name}</span>
+                {item.stay.area && <span>{item.stay.area.name}</span>}
+                {stay && (
+                  <Link href={stay.href} className="font-semibold text-primary hover:text-primary/80">
+                    {s.stay.trip.change}
+                  </Link>
+                )}
+              </p>
+            )}
+            {item.type === "accommodation" && !item.stay && stay && item.kind === "check_in" && stay.top.length > 0 && (
+              <StayPicks stays={stay.top} lang={lang} href={stay.href} disabled={stay.choosing || disabled} onChoose={stay.choose} strings={s.stay} />
+            )}
+            {item.type === "accommodation" && !item.stay && stay && (item.kind !== "check_in" || stay.top.length === 0) && (
+              <Link href={stay.href} className="text-xs font-semibold text-primary hover:text-primary/80">
+                {s.stay.trip.summaryChoose} →
+              </Link>
+            )}
             {item.note && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.note}</p>}
           </div>
 

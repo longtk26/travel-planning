@@ -47,6 +47,7 @@ func (uc *ItineraryUseCases) SaveItinerary(ctx context.Context, tripID, token st
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
+	days = pc.withStay(days)
 	for d := range days {
 		if slices.Contains(in.ReflowDays, d) {
 			days[d].Items = rules.Reflow(days[d].Items, pc.places, pc.constraints, pc.travel)

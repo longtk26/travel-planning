@@ -39,7 +39,7 @@ func (uc *ItineraryUseCases) tripTransport(ctx context.Context, trip *entity.Tri
 	return dto.TripTransportDto{
 		Trip:    uc.tripDto(trip, pc, lang),
 		Guide:   *g,
-		Local:   pc.recommendLocal(itinerary.Days),
+		Local:   pc.recommendLocal(pc.withStay(itinerary.Days)),
 		HasPlan: trip.ItineraryVersion > 0,
 	}, nil
 }
@@ -132,7 +132,7 @@ func (uc *ItineraryUseCases) refitItinerary(ctx context.Context, trip *entity.Tr
 	if err != nil {
 		return err
 	}
-	days := itinerary.Days
+	days := pc.withStay(itinerary.Days)
 	for _, d := range []int{0, len(days) - 1} {
 		if d < 0 || d >= len(pc.frames) {
 			continue

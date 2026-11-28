@@ -3,6 +3,7 @@ package usecases
 import (
 	"context"
 
+	stayin "github.com/longtk26/travel-planning/backend/app/modules/accommodation/ports/in"
 	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/rules"
@@ -21,6 +22,7 @@ type planningContext struct {
 	travel      rules.TravelFunc
 	local       transportin.ILocalModel // nil when the transport catalog failed: built-in ride-hailing estimate
 	localMode   string                  // the trip's local mode, or the default (ride-hailing, else taxi)
+	stay        *stayin.Stay            // the chosen stay (Epic 4), nil when none or no longer available
 }
 
 // loadPlanningContext reads the destination's whole catalog (generation and swaps).
@@ -34,6 +36,7 @@ func (uc *ItineraryUseCases) loadPlanningContext(ctx context.Context, trip *enti
 		return nil, exceptions.ErrInternalServerError("Failed to load places", err)
 	}
 	pc := newContext(trip, dest, uc.localModel(ctx, dest.ID))
+	pc.stay = uc.chosenStay(ctx, trip, "vi")
 	for i := range list {
 		f := toFacts(&list[i])
 		pc.places[f.ID] = f
@@ -49,6 +52,7 @@ func (uc *ItineraryUseCases) loadReferencedContext(ctx context.Context, trip *en
 		return nil, err
 	}
 	pc := newContext(trip, dest, uc.localModel(ctx, dest.ID))
+	pc.stay = uc.chosenStay(ctx, trip, "vi")
 	if err := uc.addPlaces(ctx, pc, placeIDs); err != nil {
 		return nil, err
 	}

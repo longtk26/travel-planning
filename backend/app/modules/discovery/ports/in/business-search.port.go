@@ -13,7 +13,8 @@ var (
 )
 
 // IBusinessSearch lets other modules find businesses on Google (Epic 3: motorbike/car rental providers) through
-// the discovery module, so every call goes through the same reservation against the free-tier caps.
+// the discovery module (Epic 4: places to stay), so every call goes through the same reservation against the
+// free-tier caps.
 // Implemented by DiscoveryUseCases. Results are Google content: store them at most 30 days.
 type IBusinessSearch interface {
 	// ListPlanningDestinations returns the published destinations.
@@ -33,4 +34,7 @@ type Business struct {
 	UserRatingCount  *int
 	ClosedPermanent  bool
 	PrimaryType      string
+	Types            []string
+	Location         *GeoPoint
+	PriceLevel       *string // PRICE_LEVEL_INEXPENSIVE … PRICE_LEVEL_VERY_EXPENSIVE
 }

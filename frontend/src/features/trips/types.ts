@@ -1,5 +1,6 @@
 // Mirrors the Go API DTOs (snake_case JSON) in backend/app/modules/itinerary/dto.
 import type { TAttribution, TGeoPoint, TPlaceCategory } from "@/features/places/types";
+import type { TRoomOption, TStay } from "@/features/stays/types";
 import type { TGuide, TIntercityMode, TLocalEstimate, TLocalMode, TProvider, TTransfer, TTransferMode } from "@/features/transport/types";
 
 export type TBudgetLevel = "budget" | "mid" | "premium";
@@ -41,6 +42,7 @@ export type TTrip = {
   generated_source: TGenerationSource | null;
   notices: TNotice[];
   transport: TTransportChoice;
+  stay: { accommodation_id: string | null; room_option: string; booked: boolean; actual_total_vnd: number | null };
   created_at: string;
   updated_at: string;
 };
@@ -131,6 +133,7 @@ export type TItineraryItem = {
   travel_to_next: TTravelLeg | null;
   navigate_url?: string;
   transport: TItemTransport | null;
+  stay: { id: string; name: string; type: string; area: { code: string; name: string } | null } | null;
 };
 
 export type TItineraryDay = {
@@ -177,6 +180,14 @@ export type TTripDetail = {
     buffer_min: number;
   };
   transport: TTripTransportInfo;
+  stay: {
+    available: boolean;
+    selected: TStay | null;
+    option: TRoomOption | null;
+    booked: boolean;
+    actual_total_vnd: number | null;
+    top: TStay[];
+  };
 };
 
 export type TTripCard = {

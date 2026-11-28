@@ -8,35 +8,39 @@ import (
 )
 
 type Trip struct {
-	ID                string `gorm:"type:uuid;primaryKey"`
-	DestinationID     string `gorm:"type:uuid"`
-	OwnerID           *string
-	EditTokenHash     string
-	StartDate         time.Time `gorm:"type:date"`
-	Days              int
-	Nights            int
-	OriginCity        string
-	PartySize         int
-	BudgetLevel       string
-	Pace              string
-	Interests         jsonb.JSONB[[]string]
-	MustVisitPlaceIDs jsonb.JSONB[[]string] `gorm:"column:must_visit_place_ids"`
-	ArriveMin         int
-	DepartMin         int
-	ArriveBlockMin    int
-	DepartBlockMin    int
-	OutboundRouteID   *string `gorm:"type:uuid"`
-	OutboundDepartMin *int
-	ReturnRouteID     *string `gorm:"type:uuid"`
-	ReturnDepartMin   *int
-	ArrivalTransfer   string
-	LocalMode         string
-	Status            string
-	ItineraryVersion  int
-	GeneratedSource   *string
-	Notices           jsonb.JSONB[[]entity.Notice]
-	CreatedAt         time.Time `gorm:"autoCreateTime"`
-	UpdatedAt         time.Time `gorm:"autoUpdateTime"`
+	ID                  string `gorm:"type:uuid;primaryKey"`
+	DestinationID       string `gorm:"type:uuid"`
+	OwnerID             *string
+	EditTokenHash       string
+	StartDate           time.Time `gorm:"type:date"`
+	Days                int
+	Nights              int
+	OriginCity          string
+	PartySize           int
+	BudgetLevel         string
+	Pace                string
+	Interests           jsonb.JSONB[[]string]
+	MustVisitPlaceIDs   jsonb.JSONB[[]string] `gorm:"column:must_visit_place_ids"`
+	ArriveMin           int
+	DepartMin           int
+	ArriveBlockMin      int
+	DepartBlockMin      int
+	OutboundRouteID     *string `gorm:"type:uuid"`
+	OutboundDepartMin   *int
+	ReturnRouteID       *string `gorm:"type:uuid"`
+	ReturnDepartMin     *int
+	ArrivalTransfer     string
+	LocalMode           string
+	StayAccommodationID *string `gorm:"type:uuid"`
+	StayRoomOption      string
+	StayBooked          bool
+	StayActualTotalVnd  *int64
+	Status              string
+	ItineraryVersion    int
+	GeneratedSource     *string
+	Notices             jsonb.JSONB[[]entity.Notice]
+	CreatedAt           time.Time `gorm:"autoCreateTime"`
+	UpdatedAt           time.Time `gorm:"autoUpdateTime"`
 }
 
 func (Trip) TableName() string { return "trips" }

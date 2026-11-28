@@ -63,12 +63,19 @@ type ItineraryConfig struct {
 	CookieSecure      bool          // Secure flag on cookies (on outside development)
 }
 
+// AccommodationConfig: affiliate ids appended to booking links when we have partner accounts (E4-S4).
+type AccommodationConfig struct {
+	AgodaCID   string
+	BookingAID string
+}
+
 type Config struct {
-	Server       ServerConfig
-	Database     DatabaseConfig
-	GooglePlaces GooglePlacesConfig
-	Ranking      RankingConfig
-	Sync         SyncConfig
-	Discovery    DiscoveryConfig
-	Itinerary    ItineraryConfig
+	Server        ServerConfig
+	Database      DatabaseConfig
+	GooglePlaces  GooglePlacesConfig
+	Ranking       RankingConfig
+	Sync          SyncConfig
+	Discovery     DiscoveryConfig
+	Itinerary     ItineraryConfig
+	Accommodation AccommodationConfig
 }

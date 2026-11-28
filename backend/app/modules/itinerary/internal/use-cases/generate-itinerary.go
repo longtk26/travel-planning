@@ -40,7 +40,7 @@ func (uc *ItineraryUseCases) GenerateItinerary(ctx context.Context, tripID, toke
 	if err := uc.addPlaces(ctx, pc, placeIDs(current.Days)); err != nil {
 		return dto.TripDetailDto{}, err
 	}
-	locked := lockedItems(current.Days, trip.Days)
+	locked := lockedItems(pc.withStay(current.Days), trip.Days)
 
 	if in.DayIndex != nil {
 		if *in.DayIndex >= trip.Days {
@@ -98,7 +98,7 @@ func (uc *ItineraryUseCases) schedule(pc *planningContext, prop rules.Proposal, 
 		items, dropped := rules.ScheduleDay(rules.ScheduleInput{
 			Frame: f, Day: day, Fixed: locked[i], MealPool: pool, Places: pc.places, Used: used,
 			Constraints: pc.constraints, Travel: pc.travel, NewID: uc.newID, MealNote: rules.MealNote,
-			MaxActivities: capacity[i],
+			MaxActivities: capacity[i], StayLocation: pc.stayLocation(),
 		})
 		out.days[i] = entity.Day{Index: i, Items: items}
 		out.dropped = append(out.dropped, dropped...)
@@ -201,6 +201,7 @@ func (uc *ItineraryUseCases) regenerateDay(ctx context.Context, pc *planningCont
 		Frame: frame, Day: prop.Days[0], Fixed: locked[d], MealPool: pool, Places: pc.places, Used: used,
 		Constraints: pc.constraints, Travel: pc.travel, NewID: uc.newID, MealNote: rules.MealNote,
 		MaxActivities: rules.DayCapacities([]rules.DayFrame{frame}, pc.trip.Pace, [][]entity.Item{locked[d]})[0],
+		StayLocation:  pc.stayLocation(),
 	})
 	next := slices.Clone(days)
 	next[d] = entity.Day{Index: d, Items: items}

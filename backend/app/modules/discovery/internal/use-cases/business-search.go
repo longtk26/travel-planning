@@ -60,7 +60,12 @@ func (uc *DiscoveryUseCases) SearchBusinesses(ctx context.Context, destinationID
 			UserRatingCount:  b.UserRatingCount,
 			ClosedPermanent:  b.BusinessStatus != nil && *b.BusinessStatus == entity.BusinessStatusClosedPermanently,
 			PrimaryType:      b.PrimaryType,
+			Types:            b.Types,
+			PriceLevel:       b.PriceLevel,
 		})
+		if b.Location != nil {
+			out[len(out)-1].Location = &discoveryin.GeoPoint{Lat: b.Location.Lat, Lng: b.Location.Lng}
+		}
 	}
 	return out, nil
 }

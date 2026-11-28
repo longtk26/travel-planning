@@ -9,6 +9,8 @@
 //	go run ./cmd/cli seed-templates --file seeds/itinerary-templates.json
 //	go run ./cmd/cli seed-transport --file seeds/transport.json
 //	go run ./cmd/cli discover-providers [--destination da-lat] [--force]
+//	go run ./cmd/cli seed-areas --file seeds/accommodation.json
+//	go run ./cmd/cli discover-stays [--destination da-lat] [--force]
 package main
 
 import (
@@ -24,6 +26,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/longtk26/travel-planning/backend/app"
+	accommodationdto "github.com/longtk26/travel-planning/backend/app/modules/accommodation/dto"
+	stayin "github.com/longtk26/travel-planning/backend/app/modules/accommodation/ports/in"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
 	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
@@ -46,6 +50,8 @@ commands:
   seed-templates     --file seeds/itinerary-templates.json   curated itinerary templates (needs discovered places)
   seed-transport     --file seeds/transport.json   curated routes, arrival transfers, local prices, operators
   discover-providers [--destination <slug>] [--force]   rental providers on Google (~3 calls per destination)
+  seed-areas         --file seeds/accommodation.json   curated areas to stay in, with typical prices
+  discover-stays     [--destination <slug>] [--force]   places to stay on Google (~6 calls per destination)
 `
 
 func main() {
@@ -74,7 +80,8 @@ func run(command string, args []string) error {
 	var jobs discoveryin.IDiscoveryJobs
 	var itineraryJobs itineraryin.IItineraryJobs
 	var transportJobs transportin.ITransportJobs
-	fxApp := app.BuildCLIContainer(fx.Populate(&jobs, &itineraryJobs, &transportJobs))
+	var stayJobs stayin.IAccommodationJobs
+	fxApp := app.BuildCLIContainer(fx.Populate(&jobs, &itineraryJobs, &transportJobs, &stayJobs))
 	if err := fxApp.Start(ctx); err != nil {
 		return err
 	}
@@ -95,7 +102,7 @@ func run(command string, args []string) error {
 		}
 		return printJSON(result)
 	case "sync-places":
-		return syncPlaces(ctx, jobs, transportJobs, *every)
+		return syncPlaces(ctx, jobs, transportJobs, stayJobs, *every)
 	case "recompute-scores":
 		if err := jobs.RecomputeScores(ctx, *destination); err != nil {
 			return err
@@ -119,6 +126,17 @@ func run(command string, args []string) error {
 		}
 		if !result.Enabled {
 			fmt.Fprintln(os.Stderr, "GOOGLE_PLACES_API_KEY is not set: skipping rental provider discovery")
+		}
+		return printJSON(result)
+	case "seed-areas":
+		return seedAreas(ctx, stayJobs, orDefault(*file, "seeds/accommodation.json"))
+	case "discover-stays":
+		result, err := stayJobs.DiscoverStays(ctx, *destination, *force)
+		if err != nil {
+			return err
+		}
+		if !result.Enabled {
+			fmt.Fprintln(os.Stderr, "GOOGLE_PLACES_API_KEY is not set: skipping stay discovery")
 		}
 		return printJSON(result)
 	default:
@@ -221,7 +239,27 @@ func seedTransport(ctx context.Context, jobs transportin.ITransportJobs, path st
 	return printJSON(result)
 }
 
-func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, transportJobs transportin.ITransportJobs, every time.Duration) error {
+func seedAreas(ctx context.Context, jobs stayin.IAccommodationJobs, path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	var seed accommodationdto.AccommodationSeedDto
+	dec := json.NewDecoder(f)
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&seed); err != nil {
+		return fmt.Errorf("parse %s: %w", path, err)
+	}
+	result, err := jobs.SeedAreas(ctx, seed)
+	if err != nil {
+		return err
+	}
+	return printJSON(result)
+}
+
+func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, transportJobs transportin.ITransportJobs, stayJobs stayin.IAccommodationJobs, every time.Duration) error {
 	runOnce := func() error {
 		discovered, err := jobs.DiscoverPlaces(ctx, "", false)
 		switch {
@@ -247,7 +285,17 @@ func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, transportJ
 			return err
 		}
 		if providers.Enabled {
-			return printJSON(providers)
+			if err := printJSON(providers); err != nil {
+				return err
+			}
+		}
+		// Places to stay (Epic 4): same refresh window.
+		stays, err := stayJobs.DiscoverStays(ctx, "", false)
+		if err != nil {
+			return err
+		}
+		if stays.Enabled {
+			return printJSON(stays)
 		}
 		return nil
 	}

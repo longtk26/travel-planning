@@ -27,11 +27,11 @@ const (
 	searchFieldMask  = "places.id,places.displayName,places.formattedAddress,places.rating,places.userRatingCount," +
 		"places.regularOpeningHours,places.location,places.priceLevel,places.photos,places.businessStatus," +
 		"places.primaryType,places.types"
-	// Businesses (Epic 3 rental providers): contact fields instead of hours/photos; still the Text Search
-	// Enterprise SKU (phone, website and rating all sit in that tier).
+	// Businesses (Epic 3 rental providers, Epic 4 stays): contact fields instead of hours/photos; still the Text
+	// Search Enterprise SKU (phone, website, rating and price level all sit in that tier).
 	businessFieldMask = "places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber," +
 		"places.internationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.rating,places.userRatingCount," +
-		"places.businessStatus,places.primaryType"
+		"places.businessStatus,places.primaryType,places.types,places.location,places.priceLevel"
 	maxResponseBytes = 4 << 20
 )
 
@@ -344,9 +344,14 @@ func (p place) toBusiness() out.BusinessDetails {
 		UserRatingCount:    p.UserRatingCount,
 		BusinessStatus:     p.BusinessStatus,
 		PrimaryType:        p.PrimaryType,
+		Types:              p.Types,
+		PriceLevel:         p.PriceLevel,
 	}
 	if p.DisplayName != nil {
 		b.DisplayName = p.DisplayName.Text
+	}
+	if p.Location != nil {
+		b.Location = &entity.GeoPoint{Lat: p.Location.Latitude, Lng: p.Location.Longitude}
 	}
 	return b
 }

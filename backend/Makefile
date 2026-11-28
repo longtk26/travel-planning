@@ -41,4 +41,10 @@ transport:
 providers:
 	go run ./cmd/cli discover-providers $(if $(force),--force) $(if $(destination),--destination $(destination))
 
-.PHONY: run test db gorm-gen newmg up upto down downto seed import sync worker recompute usage templates transport providers
+# Accommodation (Epic 4): curated areas, then places to stay from Google
+areas:
+	go run ./cmd/cli seed-areas --file seeds/accommodation.json
+stays:
+	go run ./cmd/cli discover-stays $(if $(force),--force) $(if $(destination),--destination $(destination))
+
+.PHONY: run test db gorm-gen newmg up upto down downto seed import sync worker recompute usage templates transport providers areas stays

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	stayin "github.com/longtk26/travel-planning/backend/app/modules/accommodation/ports/in"
 	"github.com/longtk26/travel-planning/backend/app/modules/database"
 	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain"
@@ -39,6 +40,8 @@ type IItineraryUseCases interface {
 	SuggestAlternatives(ctx context.Context, tripID, token, itemID, lang string) (dto.SuggestionListDto, error)
 	GetTripTransport(ctx context.Context, tripID, token, lang string) (dto.TripTransportDto, error)
 	SaveTripTransport(ctx context.Context, tripID, token string, in dto.SaveTransportDto) (dto.TripTransportDto, error)
+	GetTripStay(ctx context.Context, tripID, token string, in dto.StayFilterDto) (dto.TripStayDto, error)
+	SaveTripStay(ctx context.Context, tripID, token string, in dto.SaveStayDto) (dto.TripStayDto, error)
 }
 
 var (
@@ -65,6 +68,7 @@ type ItineraryUseCases struct {
 	logs      domain.IGenerationLogRepository
 	catalog   discoveryin.IPlaceCatalog
 	transport transportin.ITransportCatalog
+	stays     stayin.IStayCatalog
 	proposer  itineraryout.IItineraryProposer
 	tx        transactor
 	mapper    *mapper.ItineraryMapper
@@ -80,6 +84,7 @@ func NewItineraryUseCases(
 	logs domain.IGenerationLogRepository,
 	catalog discoveryin.IPlaceCatalog,
 	transport transportin.ITransportCatalog,
+	stays stayin.IStayCatalog,
 	proposer itineraryout.IItineraryProposer,
 	tx *database.TransactionStruct,
 	m *mapper.ItineraryMapper,
@@ -92,6 +97,7 @@ func NewItineraryUseCases(
 		logs:      logs,
 		catalog:   catalog,
 		transport: transport,
+		stays:     stays,
 		proposer:  proposer,
 		tx:        tx,
 		mapper:    m,
@@ -157,6 +163,7 @@ func (uc *ItineraryUseCases) destination(ctx context.Context, id string) (discov
 // saveItinerary stores a new version in a transaction, translating a stale base version into 409.
 func (uc *ItineraryUseCases) saveItinerary(ctx context.Context, in domain.SaveItineraryInput) error {
 	in.KeepVersions = uc.settings.KeepVersions
+	in.Days = withoutStayLocation(in.Days)
 	err := uc.tx.Execute(ctx, func(txCtx context.Context) error {
 		_, err := uc.trips.SaveItinerary(txCtx, in)
 		return err

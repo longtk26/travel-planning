@@ -36,6 +36,8 @@ Without `GOOGLE_PLACES_API_KEY`, discovery is skipped.
 | `make usage` | This month's Google calls per SKU vs. caps |
 | `make newmg name=add_x` | New SQL migration pair |
 | `make transport` | Upsert curated transport from `seeds/transport.json` (validates the whole file first) |
+| `make areas` | Upsert curated stay areas from `seeds/accommodation.json` (validates the whole file first) |
+| `make stays destination=da-lat force=1` | Find places to stay on Google (6 Text Search calls per destination, refreshed every 25 days; the worker also runs it) |
 | `make providers destination=da-lat force=1` | Find rental providers on Google (3 Text Search calls per destination, refreshed every 25 days; the worker also runs it) |
 
 The CLI behind these is `go run ./cmd/cli <command>`; it shares the API's Fx container without starting HTTP.
@@ -70,6 +72,22 @@ Rental shops are discovered on Google (Text Search with a contact field mask, sa
 places). Their name, phone and rating live in `transport_provider_snapshots` (≤ 30 days, DB check); a shop without
 an unexpired snapshot is not listed. Shops without a phone, hotels, dealers and garages are skipped.
 
+## Accommodation API (Epic 4)
+
+| Endpoint | Notes |
+|---|---|
+| `GET /api/v1/destinations/:slug/stays?budget=&party=&type=&area=&lang=` | Public: curated areas with typical double-room prices, stays ranked (Bayesian rating + boost, fit to budget/group), top 3 flagged, priced per night and per room split |
+| `GET /api/v1/stays/:id/book?channel=agoda\|booking\|traveloka&checkin=&checkout=&adults=&rooms=&trip=` | Records the click (`accommodation_clicks`) and 302s to the partner's search with name, dates and guests; `AGODA_AFFILIATE_CID` / `BOOKING_AFFILIATE_AID` are appended when set |
+| `GET /api/v1/trips/:id/stay?type=&area=&lang=` | Trip page (cookie): areas ranked by km/day to the itinerary's first/last stops, stays ranked for the trip, the current choice |
+| `PUT /api/v1/trips/:id/stay` | `accommodation_id` (null clears), `room_option`, `booked`, `actual_total_vnd`. Days with a check-in/out are pushed later where the ride to/from the stay no longer fits; `overfull_days` lists days that now break hard constraints (regenerate them) |
+
+Places to stay are discovered on Google (one Text Search per type: hotel, homestay, villa, resort, hostel, glamping),
+classified by a type word in the name, then Google's primary type, then the query. Google gives no room prices, so
+prices are **estimates** from the area's curated typical price for the trip's budget (or Google's price level when
+present), scaled per unit type; the UI labels them. Lists show no photos (each photo is a billable call); cards link
+to the place on Google Maps. The chosen stay's location is used for check-in/out legs and validation **in memory
+only**: it is stripped before the itinerary is saved and never sent to the browser.
+
 ## Google Places rules baked into the code
 
 - Only `google_place_id` is stored permanently. Other Google content lives in `place_google_snapshots` with
@@ -98,3 +116,7 @@ placeholder content** — review before launch. Ticket prices are left blank on 
 placeholder content**: every option ships with `verified_at: null`, so the UI shows it as indicative until an admin
 verifies it (Epic 8). Local per-day/per-km prices default to national averages in
 `app/modules/transport/domain/rules/local.go` unless a destination overrides them in the seed.
+
+`seeds/accommodation.json` (areas, typical room prices per budget) is **approximate placeholder content** as well;
+unit price factors and capacities (family room, dorm bed, whole villa) are in
+`app/modules/accommodation/domain/rules/price.go`.

@@ -159,6 +159,10 @@ type CostInput struct {
 	Intercity  *PriceRange
 	LocalFixed PriceRange
 	Transfers  PriceRange
+	// Epic 4: the chosen stay's total for all nights (the booked price when known) and its units; nil = estimate
+	// rooms of two at the budget's default price.
+	Accommodation *PriceRange
+	StayUnits     int
 }
 
 type CostLine struct {
@@ -203,7 +207,10 @@ func EstimateCost(in CostInput) CostBreakdown {
 	local.Min += in.LocalFixed.Min + in.Transfers.Min
 	local.Max += in.LocalFixed.Max + in.Transfers.Max
 	totals[CostLocal] = local
-	if in.Nights > 0 {
+	if in.Accommodation != nil && in.Nights > 0 {
+		totals[CostAccommodation] = *in.Accommodation
+		rooms = max(in.StayUnits, 1)
+	} else if in.Nights > 0 {
 		totals[CostAccommodation] = PriceRange{
 			Min: prices.RoomPerNight.Min * int64(rooms*in.Nights),
 			Max: prices.RoomPerNight.Max * int64(rooms*in.Nights),

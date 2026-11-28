@@ -12,7 +12,7 @@ import (
 
 // NewItineraryModule wires Epic 2 (Itinerary Planning): trips, generation, editing, versions and templates.
 // It reads places through the discovery module's IPlaceCatalog port and transport through the transport module's
-// ITransportCatalog port (Epic 3).
+// ITransportCatalog port (Epic 3) and stays through the accommodation module's IStayCatalog port (Epic 4).
 func NewItineraryModule() fx.Option {
 	return fx.Options(
 		fx.Provide(

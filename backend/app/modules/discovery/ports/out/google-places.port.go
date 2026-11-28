@@ -52,6 +52,9 @@ type BusinessDetails struct {
 	UserRatingCount    *int
 	BusinessStatus     *string
 	PrimaryType        string
+	Types              []string
+	Location           *entity.GeoPoint
+	PriceLevel         *string
 }
 
 type IGooglePlacesProvider interface {

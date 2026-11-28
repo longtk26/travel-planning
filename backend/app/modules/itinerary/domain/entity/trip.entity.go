@@ -71,6 +71,7 @@ type Trip struct {
 	ArriveBlockMin    int // length of the day-1 arrival item: transfer from the arrival point (0 = default)
 	DepartBlockMin    int // length of the last-day departure item: transfer + boarding (0 = default)
 	Transport         TransportChoice
+	Stay              StayChoice
 	Status            TripStatus
 	ItineraryVersion  int // 0 = no itinerary yet
 	GeneratedSource   *GenerationSource
@@ -112,4 +113,13 @@ type TransportChoice struct {
 
 func (c TransportChoice) IsEmpty() bool {
 	return c.OutboundRouteID == nil && c.ReturnRouteID == nil && c.LocalMode == "" && c.ArrivalTransfer == ""
+}
+
+// StayChoice is the traveller's place to stay (Epic 4): an accommodation id in the catalog, how the group is split
+// into rooms, and the real price once booked.
+type StayChoice struct {
+	AccommodationID *string
+	RoomOption      string // room option code; "" = the recommended split
+	Booked          bool
+	ActualTotalVnd  *int64 // all nights, all units, as paid
 }

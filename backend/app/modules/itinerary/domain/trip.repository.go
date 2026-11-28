@@ -30,7 +30,7 @@ type ITripRepository interface {
 	FindByID(ctx context.Context, id string) (*entity.Trip, error)
 	FindByIDs(ctx context.Context, ids []string) ([]entity.Trip, error)
 	// UpdateSettings saves the wizard fields (party size, budget, pace, interests, must-visit, dates, times) and the
-	// transport choice (Epic 3).
+	// transport choice (Epic 3) and the stay (Epic 4).
 	UpdateSettings(ctx context.Context, trip *entity.Trip) error
 	// GetItinerary returns the current items grouped by day (trip.Days entries, empty days included).
 	GetItinerary(ctx context.Context, trip *entity.Trip) (*entity.Itinerary, error)

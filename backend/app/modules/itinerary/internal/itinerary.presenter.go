@@ -128,3 +128,15 @@ func (p *ItineraryPresenter) SaveTripTransport(c *gin.Context) {
 	data, err := p.uc.SaveTripTransport(c.Request.Context(), c.Param("id"), tripToken(c), body)
 	respond(c, http.StatusOK, data, err)
 }
+
+func (p *ItineraryPresenter) GetTripStay(c *gin.Context) {
+	query, _ := pkg.GetQuery[dto.StayFilterDto](c)
+	data, err := p.uc.GetTripStay(c.Request.Context(), c.Param("id"), tripToken(c), query)
+	respond(c, http.StatusOK, data, err)
+}
+
+func (p *ItineraryPresenter) SaveTripStay(c *gin.Context) {
+	body := pkg.MustGetBody[dto.SaveStayDto](c)
+	data, err := p.uc.SaveTripStay(c.Request.Context(), c.Param("id"), tripToken(c), body)
+	respond(c, http.StatusOK, data, err)
+}

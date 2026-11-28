@@ -52,6 +52,10 @@ func LoadConfig() *Config {
 			RefreshAfter:    time.Duration(min(getEnvInt("GOOGLE_DISCOVERY_REFRESH_DAYS", 25), maxSnapshotTTLDays-1)) * day,
 			ResultsPerQuery: min(getEnvInt("GOOGLE_DISCOVERY_RESULTS_PER_QUERY", 10), 20),
 		},
+		Accommodation: AccommodationConfig{
+			AgodaCID:   getEnv("AGODA_AFFILIATE_CID", ""),
+			BookingAID: getEnv("BOOKING_AFFILIATE_AID", ""),
+		},
 		Itinerary: ItineraryConfig{
 			AnthropicAPIKey:   getEnv("ANTHROPIC_API_KEY", ""),
 			LLMModel:          getEnv("ITINERARY_LLM_MODEL", "claude-opus-5-5"),

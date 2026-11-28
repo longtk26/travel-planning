@@ -39,3 +39,29 @@ func Reflow(items []entity.Item, places map[string]*entity.PlaceFacts, c Constra
 	}
 	return out
 }
+
+// MakeRoomForTravel pushes items later only where the gap before them is shorter than the travel time + buffer,
+// keeping their order and length; free time absorbs the delay and nothing moves earlier. Used when a stop's location
+// changes under an existing plan (the chosen stay, Epic 4). Locked items and the arrival/departure never move; an
+// overlap with them is left for the validator to report.
+func MakeRoomForTravel(items []entity.Item, places map[string]*entity.PlaceFacts, c Constraints, travel TravelFunc) []entity.Item {
+	out := make([]entity.Item, len(items))
+	copy(out, items)
+	var prev *entity.Item
+	var prevLoc *entity.GeoPoint
+	for i := range out {
+		it := &out[i]
+		loc := ItemLocation(it, places)
+		fixed := it.Locked || it.Type == entity.ItemTransport
+		if prev != nil && !fixed {
+			need, _ := gapNeeded(travel, prevLoc, loc, c.BufferMin)
+			if earliest := prev.EndMin + need; it.StartMin < earliest {
+				dur := max(it.DurationMin(), 1)
+				it.StartMin = min(earliest, MinutesPerDay-1)
+				it.EndMin = min(it.StartMin+dur, MinutesPerDay)
+			}
+		}
+		prev, prevLoc = it, loc
+	}
+	return out
+}

@@ -255,3 +255,64 @@ func TestFitTransportItemsAddsMissingDeparture(t *testing.T) {
 		t.Fatalf("departure = %+v", out)
 	}
 }
+
+func TestMakeRoomForTravelOnlyPushesWhatIsTooTight(t *testing.T) {
+	c := DefaultConstraints(entity.PaceBalanced)
+	here, far := &entity.GeoPoint{Lat: 11.94, Lng: 108.44}, &entity.GeoPoint{Lat: 11.98, Lng: 108.44} // ~6 km
+	items := []entity.Item{
+		{ID: "a", Type: entity.ItemCustom, Title: "a", Location: here, StartMin: 13 * 60, EndMin: 14 * 60},
+		{ID: "stay", Type: entity.ItemAccommodation, Kind: entity.KindCheckIn, Location: far, StartMin: 14 * 60, EndMin: 14*60 + 30},
+		{ID: "b", Type: entity.ItemCustom, Title: "b", Location: far, StartMin: 14*60 + 40, EndMin: 15*60 + 40},
+		{ID: "c", Type: entity.ItemCustom, Title: "c", Location: far, StartMin: 18 * 60, EndMin: 19 * 60},
+	}
+	out := MakeRoomForTravel(items, nil, c, EstimateTravel(2))
+	if out[1].StartMin <= 14*60 || out[1].DurationMin() != 30 {
+		t.Fatalf("check-in must wait for the ride: %+v", out[1])
+	}
+	if out[2].StartMin < out[1].EndMin {
+		t.Fatalf("the next stop follows the check-in: %+v", out[2])
+	}
+	if out[3].StartMin != 18*60 {
+		t.Fatalf("an item after free time does not move: %+v", out[3])
+	}
+	if out[0].StartMin != 13*60 {
+		t.Fatal("nothing moves earlier")
+	}
+}
+
+func TestScheduleLeavesTimeToReachTheStay(t *testing.T) {
+	tr := trip(3, 2, monday, entity.PaceBalanced)
+	c := DefaultConstraints(tr.Pace)
+	frames := BuildFrames(tr, c)
+	list := fixtureList()
+	places := map[string]*entity.PlaceFacts{}
+	for _, p := range list {
+		places[p.ID] = p
+	}
+	stay := near(0, 5) // the chosen stay, ~5 km from the centre of the fixture places
+	prop, pool := HeuristicProposal(PlanRequest{Frames: frames, Places: list, Pace: tr.Pace, Note: PlaceNote})
+	used := map[string]bool{}
+	var days []entity.Day
+	stays := 0
+	for i, f := range frames {
+		items, _ := ScheduleDay(ScheduleInput{Frame: f, Day: prop.Days[i], MealPool: pool, Places: places, Used: used,
+			Constraints: c, Travel: EstimateTravel(tr.PartySize), NewID: idGen(), MealNote: MealNote,
+			MaxActivities: DayCapacities(frames, tr.Pace, nil)[i], StayLocation: stay})
+		for _, it := range items {
+			if it.Type == entity.ItemAccommodation {
+				stays++
+				if it.Location == nil || *it.Location != *stay {
+					t.Fatalf("check-in/out must be placed at the stay: %+v", it)
+				}
+			}
+		}
+		days = append(days, entity.Day{Index: i, Items: items})
+	}
+	if stays != 2 {
+		t.Fatalf("want a check-in and a check-out, got %d", stays)
+	}
+	vs := Validate(ValidationInput{Frames: frames, Days: days, Places: places, Constraints: c, Travel: EstimateTravel(tr.PartySize)})
+	if HasErrors(vs) {
+		t.Fatalf("a plan around a chosen stay must be valid, got %+v", vs)
+	}
+}

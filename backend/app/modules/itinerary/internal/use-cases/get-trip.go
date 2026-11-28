@@ -43,7 +43,10 @@ func (uc *ItineraryUseCases) tripDetail(ctx context.Context, trip *entity.Trip, 
 		return dto.TripDetailDto{}, err
 	}
 	lang = normLang(lang)
-	return uc.buildDetail(pc, itinerary.Days, lang, uc.guide(ctx, trip, lang)), nil
+	days := pc.withStay(itinerary.Days)
+	out := uc.buildDetail(pc, days, lang, uc.guide(ctx, trip, lang))
+	out.Stay = uc.stayInfo(ctx, pc, days, lang)
+	return out, nil
 }
 
 // buildDetail is the trip page. guide may be nil (transport catalog unavailable): transport details are left out.
@@ -93,16 +96,26 @@ func (uc *ItineraryUseCases) buildDetail(pc *planningContext, days []entity.Day,
 					Category: string(category), Exact: exact,
 				},
 			}
-			if it.Location != nil {
+			// A stay item's location is the stay's Google location (in memory only): never sent to the client.
+			if it.Location != nil && it.Type != entity.ItemAccommodation {
 				item.Location = &dto.GeoPointDto{Lat: it.Location.Lat, Lng: it.Location.Lng}
 			}
 			if it.PlaceID != nil {
 				item.Place = placeDto(*it.PlaceID, place)
 				showsGoogle = showsGoogle || (place != nil && (place.Rating != nil || place.Location != nil))
 			}
-			item.NavigateURL = navigateURL(it, place)
+			if it.Type == entity.ItemAccommodation {
+				if pc.stay != nil {
+					item.NavigateURL = pc.stay.MapsURL // Google's own link to the stay
+				}
+			} else {
+				item.NavigateURL = navigateURL(it, place)
+			}
 			if it.Type == entity.ItemTransport {
 				item.Transport = rt.itemTransport(it.Kind)
+			}
+			if it.Type == entity.ItemAccommodation && pc.stay != nil {
+				item.Stay = &dto.ItemStayDto{ID: pc.stay.ID, Name: pc.stay.Name, Type: pc.stay.Type, Area: pc.stay.Area}
 			}
 
 			// Leg to the next located stop of the same day.
@@ -133,10 +146,14 @@ func (uc *ItineraryUseCases) buildDetail(pc *planningContext, days []entity.Day,
 	if effective != nil && !perLeg(pc.localMode) {
 		localFixed = rules.PriceRange{Min: effective.Total.Min, Max: effective.Total.Max}
 	}
-	out.Cost = rules.EstimateCost(rules.CostInput{
+	costIn := rules.CostInput{
 		PartySize: trip.PartySize, Nights: trip.Nights, Budget: trip.BudgetLevel, Items: costItems, Legs: legs,
 		Intercity: rt.intercityCost(trip.PartySize), LocalFixed: localFixed, Transfers: rt.transferCost(pc.local, trip.PartySize),
-	})
+	}
+	if total, units, ok := stayCost(trip, pc.stay); ok {
+		costIn.Accommodation, costIn.StayUnits = &total, units
+	}
+	out.Cost = rules.EstimateCost(costIn)
 	if (rt.outbound == nil) != (rt.ret == nil) {
 		out.Cost.Notes = append(out.Cost.Notes, "intercity_one_way")
 	}
@@ -173,6 +190,7 @@ func (uc *ItineraryUseCases) tripDto(trip *entity.Trip, pc *planningContext, lan
 		ItineraryVersion:  trip.ItineraryVersion,
 		Notices:           []dto.NoticeDto{},
 		Transport:         transportChoiceDto(trip, pc.localMode),
+		Stay:              stayChoiceDto(trip.Stay),
 		CreatedAt:         trip.CreatedAt,
 		UpdatedAt:         trip.UpdatedAt,
 	}
