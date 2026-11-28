@@ -18,10 +18,14 @@ export function RatingLine({ lang, rating, count, provider, reviewsLabel, classN
   if (rating === null || provider === null) return null;
   return (
     <p className={cn("flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground", className)}>
-      <Star className="size-4 fill-primary text-primary" aria-hidden />
-      <span className="font-semibold tabular-nums text-foreground">{formatNumber(lang, rating, 1)}</span>
-      {count !== null && <span className="tabular-nums">({t(reviewsLabel, { count: formatNumber(lang, count) })})</span>}
-      <span className="text-xs">{provider}</span>
+      <Star className="size-3.5 fill-ochre text-ochre" aria-hidden />
+      <span className="font-mono text-xs font-semibold tabular-nums text-foreground sm:text-sm">
+        {formatNumber(lang, rating, 1)}
+      </span>
+      {count !== null && (
+        <span className="text-xs tabular-nums">({t(reviewsLabel, { count: formatNumber(lang, count) })})</span>
+      )}
+      <span className="font-mono text-[0.68rem] text-muted-foreground/80">· {provider}</span>
     </p>
   );
 }

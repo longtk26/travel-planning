@@ -16,6 +16,7 @@ import { getDictionary, type TDictionary } from "@/i18n/get-dictionary";
 import { routes } from "@/i18n/routes";
 import { t, tagLabel } from "@/i18n/translate";
 import { formatDuration, formatVnd } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 type Props = PageProps<"/[lang]/[destination]/places/[placeId]">;
 
@@ -47,106 +48,163 @@ async function PlaceDetail({ params }: Props) {
     permanentRedirect(routes.place(lang, place.destination.slug, place.id));
   }
 
+  const openNow = place.opening_hours?.open_now;
+
   return (
-    <Container className="flex flex-col gap-10 pt-10 sm:pt-14">
+    <Container className="flex flex-col gap-8 pt-8 sm:pt-12">
+      {/* Breadcrumb */}
       <Link
         href={routes.places(lang, destination)}
-        className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+        className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" aria-hidden />
         {t(dict.place.back, { name: place.destination.name })}
       </Link>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
-        <PlacePhotos
-          name={place.name}
-          category={place.category}
-          photos={place.photos}
-          strings={{
-            morePhotos: dict.place.morePhotos,
-            photoBy: dict.place.photoBy,
-            noPhoto: dict.place.noPhoto,
-            photoUnavailable: dict.place.photoUnavailable,
-          }}
-        />
-
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-3">
-            <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <CategoryIcon category={place.category} className="size-4" />
-              {dict.categories[place.category]}
-              {place.area && (
-                <>
-                  <span aria-hidden>·</span>
-                  <span>{place.area}</span>
-                </>
+      {/* Editorial header */}
+      <header className="flex flex-col gap-3 border-b border-border pb-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground">
+            <CategoryIcon category={place.category} className="size-3.5 text-primary" />
+            {dict.categories[place.category]}
+          </span>
+          {place.area && (
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+              <MapPin className="size-3.5" aria-hidden />
+              {place.area}
+            </span>
+          )}
+          {typeof openNow === "boolean" && (
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold",
+                openNow ? "bg-pine-soft text-pine-foreground" : "bg-muted text-muted-foreground",
               )}
-            </p>
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{place.name}</h1>
-            <RatingLine
-              lang={lang}
-              rating={place.rating}
-              count={place.user_rating_count}
-              provider={place.attribution?.provider ?? null}
-              reviewsLabel={dict.places.reviews}
-              className="text-base"
-            />
-          </div>
+            >
+              <span
+                aria-hidden
+                className={cn("size-1.5 rounded-full", openNow ? "bg-pine" : "bg-muted-foreground/50")}
+              />
+              {openNow ? dict.place.openNow : dict.place.closedNow}
+            </span>
+          )}
+        </div>
+
+        <h1 className="font-display text-4xl leading-[1.08] font-semibold tracking-tight text-foreground sm:text-5xl">
+          {place.name}
+        </h1>
+
+        <RatingLine
+          lang={lang}
+          rating={place.rating}
+          count={place.user_rating_count}
+          provider={place.attribution?.provider ?? null}
+          reviewsLabel={dict.places.reviews}
+          className="text-sm sm:text-base"
+        />
+      </header>
+
+      {/* Main editorial column + sticky ticket-stub dossier */}
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.9fr)] lg:items-start lg:gap-12">
+        <div className="flex flex-col gap-8">
+          <PlacePhotos
+            name={place.name}
+            category={place.category}
+            photos={place.photos}
+            strings={{
+              morePhotos: dict.place.morePhotos,
+              photoBy: dict.place.photoBy,
+              noPhoto: dict.place.noPhoto,
+              photoUnavailable: dict.place.photoUnavailable,
+            }}
+          />
 
           {place.editorial_note && (
-            <figure className="rounded-2xl bg-secondary px-5 py-4 text-secondary-foreground">
-              <figcaption className="mb-1 text-sm font-semibold">{dict.place.editorNote}</figcaption>
-              <blockquote className="leading-relaxed">{place.editorial_note}</blockquote>
+            <figure className="rounded-2xl border border-border border-l-4 border-l-primary bg-card p-5 sm:p-6">
+              <figcaption className="mb-2 font-mono text-xs font-medium tracking-wider uppercase text-primary">
+                {dict.place.editorNote}
+              </figcaption>
+              <blockquote className="text-base leading-relaxed text-foreground sm:text-lg">
+                {place.editorial_note}
+              </blockquote>
             </figure>
           )}
-
-          <Facts place={place} dict={dict} />
 
           {place.tags.length > 0 && (
             <ul className="flex flex-wrap gap-2">
               {place.tags.map((tag) => (
-                <li key={tag} className="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground">
+                <li
+                  key={tag}
+                  className="rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
+                >
                   {tagLabel(dict.tags, tag)}
                 </li>
               ))}
             </ul>
           )}
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          <OpeningHours place={place} dict={dict} />
+
+          {place.google_place_id && (
+            <section className="flex flex-col gap-3">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+                {dict.place.map}
+              </h2>
+              {place.address && (
+                <p className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                  {place.address}
+                </p>
+              )}
+              <MapEmbed googlePlaceId={place.google_place_id} title={`${dict.place.map}: ${place.name}`} lang={lang} />
+            </section>
+          )}
+        </div>
+
+        {/* Sticky Quick Dossier ticket card */}
+        <aside className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-2xs lg:sticky lg:top-24">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-mono text-xs font-semibold tracking-[0.14em] uppercase text-muted-foreground">
+              {dict.place.quickFacts}
+            </h2>
+            <CategoryIcon category={place.category} className="size-4 text-primary" />
+          </div>
+
+          <Facts place={place} dict={dict} />
+
+          {place.address && (
+            <div className="ticket-divider flex flex-col gap-1 pt-4">
+              <span className="text-xs font-medium text-muted-foreground">{dict.place.address}</span>
+              <p className="text-sm leading-relaxed text-foreground">{place.address}</p>
+            </div>
+          )}
+
+          <div className="ticket-divider flex flex-col gap-2.5 pt-4">
             {place.google_maps_url && (
-              <Button asChild variant="outline" size="lg" className="h-11 rounded-full px-5">
+              <Button asChild size="lg" className="h-11 w-full rounded-xl font-semibold">
                 <a href={place.google_maps_url} target="_blank" rel="noopener noreferrer">
                   <ExternalLink data-icon="inline-start" />
                   {dict.place.openInMaps}
                 </a>
               </Button>
             )}
-            <Button size="lg" className="h-11 rounded-full px-5" disabled>
-              <Plus data-icon="inline-start" />
-              {dict.place.addToTrip}
-              <span className="rounded-full bg-primary-foreground/15 px-2 py-0.5 text-xs">{dict.place.soon}</span>
-            </Button>
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-border bg-muted/45 px-4 py-3 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                <Plus className="size-3.5 text-primary" aria-hidden />
+                {dict.place.addToTrip}
+              </span>
+              <span className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[0.68rem] font-semibold uppercase text-secondary-foreground">
+                {dict.place.soon}
+              </span>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
-        <OpeningHours place={place} dict={dict} />
-        {place.google_place_id && (
-          <section className="flex flex-col gap-3">
-            {place.address && (
-              <p className="flex gap-2 text-muted-foreground">
-                <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
-                {place.address}
-              </p>
-            )}
-            <MapEmbed googlePlaceId={place.google_place_id} title={`${dict.place.map}: ${place.name}`} lang={lang} />
-          </section>
-        )}
+        </aside>
       </div>
 
       {place.attribution && (
-        <p className="text-xs text-muted-foreground">{t(dict.attribution.source, { provider: place.attribution.provider })}</p>
+        <p className="ticket-divider pt-6 text-xs text-muted-foreground">
+          {t(dict.attribution.source, { provider: place.attribution.provider })}
+        </p>
       )}
     </Container>
   );
@@ -155,36 +213,52 @@ async function PlaceDetail({ params }: Props) {
 function Facts({ place, dict }: { place: TPlaceDetail; dict: TDictionary }) {
   const facts: { icon: ReactNode; label: string; value: string }[] = [];
   if (place.suggested_duration_min !== null) {
-    facts.push({ icon: <Clock className="size-4" />, label: dict.place.duration, value: formatDuration(dict.units, place.suggested_duration_min) });
+    facts.push({
+      icon: <Clock className="size-4 text-primary" />,
+      label: dict.place.duration,
+      value: formatDuration(dict.units, place.suggested_duration_min),
+    });
   }
   if (place.best_time_of_day) {
     const key = place.best_time_of_day as keyof TDictionary["timeOfDay"];
-    facts.push({ icon: <Sun className="size-4" />, label: dict.place.bestTimeOfDay, value: dict.timeOfDay[key] ?? place.best_time_of_day });
+    facts.push({
+      icon: <Sun className="size-4 text-ochre" />,
+      label: dict.place.bestTimeOfDay,
+      value: dict.timeOfDay[key] ?? place.best_time_of_day,
+    });
   }
   if (place.ticket_price_vnd !== null) {
     facts.push({
-      icon: <Ticket className="size-4" />,
+      icon: <Ticket className="size-4 text-primary" />,
       label: dict.place.ticket,
       value: place.ticket_price_vnd === 0 ? dict.places.free : formatVnd(place.ticket_price_vnd),
     });
   }
   if (place.avg_spend_vnd !== null) {
-    facts.push({ icon: <Wallet className="size-4" />, label: dict.place.avgSpend, value: formatVnd(place.avg_spend_vnd) });
+    facts.push({
+      icon: <Wallet className="size-4 text-pine" />,
+      label: dict.place.avgSpend,
+      value: formatVnd(place.avg_spend_vnd),
+    });
   } else if (place.price_level) {
     const key = place.price_level as keyof TDictionary["priceLevels"];
-    facts.push({ icon: <Wallet className="size-4" />, label: dict.place.priceLevel, value: dict.priceLevels[key] ?? place.price_level });
+    facts.push({
+      icon: <Wallet className="size-4 text-pine" />,
+      label: dict.place.priceLevel,
+      value: dict.priceLevels[key] ?? place.price_level,
+    });
   }
   if (facts.length === 0) return null;
 
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-5">
+    <dl className="ticket-divider grid grid-cols-2 gap-x-4 gap-y-5 pt-4">
       {facts.map((fact) => (
         <div key={fact.label} className="flex flex-col gap-1">
-          <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <span aria-hidden>{fact.icon}</span>
             {fact.label}
           </dt>
-          <dd className="font-semibold tabular-nums text-foreground">{fact.value}</dd>
+          <dd className="font-mono text-sm font-semibold tabular-nums text-foreground">{fact.value}</dd>
         </div>
       ))}
     </dl>
@@ -193,24 +267,63 @@ function Facts({ place, dict }: { place: TPlaceDetail; dict: TDictionary }) {
 
 function OpeningHours({ place, dict }: { place: TPlaceDetail; dict: TDictionary }) {
   const hours = place.opening_hours;
+  // Google Places weekday_descriptions starts on Monday (index 0 = Monday .. 6 = Sunday).
+  const todayIndex = (new Date().getDay() + 6) % 7;
+
   return (
-    <section className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-2xl font-bold tracking-tight text-foreground">{dict.place.openingHours}</h2>
+    <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+          {dict.place.openingHours}
+        </h2>
         {typeof hours?.open_now === "boolean" && (
-          <span className={hours.open_now ? "rounded-full bg-secondary px-2.5 py-0.5 text-sm font-medium text-secondary-foreground" : "rounded-full bg-muted px-2.5 py-0.5 text-sm font-medium text-muted-foreground"}>
+          <span
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold",
+              hours.open_now ? "bg-pine-soft text-pine-foreground" : "bg-muted text-muted-foreground",
+            )}
+          >
+            <span
+              aria-hidden
+              className={cn("size-1.5 rounded-full", hours.open_now ? "bg-pine" : "bg-muted-foreground/50")}
+            />
             {hours.open_now ? dict.place.openNow : dict.place.closedNow}
           </span>
         )}
       </div>
+
       {hours && hours.weekday_descriptions.length > 0 ? (
-        <ul className="flex flex-col gap-1.5 text-foreground tabular-nums">
-          {hours.weekday_descriptions.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
+        <ul className="divide-y divide-dashed divide-border text-sm tabular-nums">
+          {hours.weekday_descriptions.map((line, index) => {
+            const isToday = index === todayIndex;
+            const sep = line.indexOf(":");
+            const day = sep > -1 ? line.slice(0, sep) : line;
+            const time = sep > -1 ? line.slice(sep + 1).trim() : "";
+
+            return (
+              <li
+                key={line}
+                className={cn(
+                  "flex items-center justify-between gap-4 py-2.5",
+                  isToday ? "font-semibold text-foreground" : "text-muted-foreground",
+                )}
+              >
+                <span className="flex items-center gap-2">
+                  {isToday && <span className="size-1.5 rounded-full bg-primary" aria-hidden />}
+                  {day}
+                  {isToday && (
+                    <span className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.65rem] font-medium text-secondary-foreground">
+                      {dict.place.today}
+                    </span>
+                  )}
+                </span>
+                {time && <span className="font-mono text-xs sm:text-sm">{time}</span>}
+              </li>
+            );
+          })}
         </ul>
       ) : (
-        <p className="text-muted-foreground">{dict.place.unknown}</p>
+        <p className="text-sm text-muted-foreground">{dict.place.unknown}</p>
       )}
     </section>
   );
@@ -218,13 +331,16 @@ function OpeningHours({ place, dict }: { place: TPlaceDetail; dict: TDictionary 
 
 function DetailSkeleton() {
   return (
-    <Container className="grid gap-10 pt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14" aria-hidden>
-      <div className="aspect-4/3 animate-pulse rounded-2xl bg-muted" />
-      <div className="flex flex-col gap-4 pt-4">
-        <div className="h-4 w-32 animate-pulse rounded-full bg-muted" />
-        <div className="h-12 w-3/4 animate-pulse rounded-2xl bg-muted" />
-        <div className="h-5 w-40 animate-pulse rounded-full bg-muted" />
-        <div className="mt-4 h-24 animate-pulse rounded-2xl bg-muted" />
+    <Container className="flex flex-col gap-8 pt-8 sm:pt-12" aria-hidden>
+      <div className="h-4 w-36 animate-pulse rounded-md bg-muted" />
+      <div className="flex flex-col gap-3 border-b border-border pb-6">
+        <div className="h-6 w-40 animate-pulse rounded-lg bg-muted" />
+        <div className="h-12 w-2/3 animate-pulse rounded-xl bg-muted" />
+        <div className="h-5 w-48 animate-pulse rounded-md bg-muted" />
+      </div>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.9fr)] lg:gap-12">
+        <div className="aspect-16/10 animate-pulse rounded-2xl bg-muted" />
+        <div className="h-80 animate-pulse rounded-2xl bg-muted" />
       </div>
     </Container>
   );

@@ -37,27 +37,29 @@ export function PlaceBrowser({ lang, destinationSlug, initialFilters, initialPag
   const browser = usePlaceBrowser(destinationSlug, lang, initialFilters, initialPage);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       <PlaceFilters
         filters={browser.filters}
+        total={browser.total}
         strings={strings.filters}
         onChange={browser.update}
         onToggleTag={browser.toggleTag}
         onSort={browser.setSort}
+        onClear={browser.clear}
       />
 
-      <div className="flex min-h-6 flex-wrap items-center justify-between gap-3 border-t border-border pt-6" aria-live="polite">
-        <p className="text-sm text-muted-foreground tabular-nums">
+      <div className="flex min-h-6 flex-wrap items-center justify-between gap-3" aria-live="polite">
+        <p className="font-mono text-xs font-medium tracking-wide uppercase text-muted-foreground tabular-nums">
           {browser.isLoading ? strings.loading : t(strings.count, { count: formatNumber(lang, browser.total) })}
         </p>
-        {browser.locationState === "locating" && <p className="text-sm text-muted-foreground">{strings.locating}</p>}
-        {browser.locationState === "denied" && <p className="text-sm text-destructive">{strings.locationDenied}</p>}
+        {browser.locationState === "locating" && <p className="text-xs text-muted-foreground">{strings.locating}</p>}
+        {browser.locationState === "denied" && <p className="text-xs text-destructive">{strings.locationDenied}</p>}
       </div>
 
       {browser.isError ? (
-        <div className="flex flex-col items-start gap-4 rounded-2xl border border-border px-6 py-10">
+        <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card px-6 py-10">
           <p className="font-medium text-foreground">{strings.error}</p>
-          <Button variant="outline" className="rounded-full" onClick={browser.retry}>
+          <Button variant="outline" className="rounded-xl" onClick={browser.retry}>
             <RotateCcw data-icon="inline-start" />
             {strings.retry}
           </Button>
@@ -71,10 +73,10 @@ export function PlaceBrowser({ lang, destinationSlug, initialFilters, initialPag
           ))}
         </ul>
       ) : browser.places.length === 0 ? (
-        <div className="flex flex-col items-start gap-4 rounded-2xl border border-dashed border-input px-6 py-10">
-          <p className="font-medium text-foreground">{strings.empty}</p>
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-input bg-card/60 px-6 py-14 text-center">
+          <p className="font-display text-xl font-semibold text-foreground">{strings.empty}</p>
           {browser.hasActiveFilters && (
-            <Button variant="outline" className="rounded-full" onClick={browser.clear}>
+            <Button variant="outline" className="rounded-xl" onClick={browser.clear}>
               {strings.clearFilters}
             </Button>
           )}
@@ -94,11 +96,11 @@ export function PlaceBrowser({ lang, destinationSlug, initialFilters, initialPag
             ))}
           </ul>
           {browser.hasNextPage && (
-            <div className="flex justify-center">
+            <div className="flex justify-center pt-4">
               <Button
                 variant="outline"
                 size="lg"
-                className="h-11 rounded-full px-6"
+                className="h-11 rounded-xl border-border bg-card px-6 font-semibold hover:border-primary/40"
                 onClick={browser.fetchNextPage}
                 disabled={browser.isFetchingNextPage}
               >

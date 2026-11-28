@@ -2,14 +2,16 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Theme follows the visitor's system setting (light by day in the highlands, dark at night). */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* Supports both OS preference and explicit manual theme override via ThemeToggle. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-heading: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-mono);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -28,68 +30,151 @@
   --color-card: var(--card);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
+  --color-pine: var(--pine);
+  --color-pine-soft: var(--pine-soft);
+  --color-pine-foreground: var(--pine-foreground);
+  --color-monsoon: var(--monsoon);
+  --color-monsoon-soft: var(--monsoon-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-soft: var(--ochre-soft);
+  --color-poster-terracotta: var(--poster-terracotta);
+  --color-poster-pine: var(--poster-pine);
+  --color-poster-bay: var(--poster-bay);
+  --color-poster-ochre: var(--poster-ochre);
+  --color-poster-imperial: var(--poster-imperial);
+  --color-poster-espresso: var(--poster-espresso);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.4);
 }
 
 /*
- * "Terracotta & slate": cool slate neutrals with a single burnt-terracotta accent, taken from the red tile
- * roofs of Da Lat's old villas. All text/background pairs pass WCAG AA (lowest: 5.26:1).
- * Shape rule: surfaces (cards, panels, images) use rounded-2xl (16px); interactive controls are pills.
+ * "Sổ Tay Hành Trình" — Giấy Dó & Ngói Đỏ (Warm sunlit paper, kiln terracotta, highland pine,
+ * monsoon blue & lantern ochre). Designed for both editorial destination discovery and
+ * crisp operational itinerary / VND group-fund screens.
  */
 :root {
-  --background: oklch(0.985 0.003 250);
-  --foreground: oklch(0.22 0.02 255);
-  --card: oklch(0.997 0.002 250);
-  --card-foreground: oklch(0.22 0.02 255);
-  --popover: oklch(0.997 0.002 250);
-  --popover-foreground: oklch(0.22 0.02 255);
-  --primary: oklch(0.535 0.15 45);
-  --primary-foreground: oklch(0.985 0.01 60);
-  --secondary: oklch(0.955 0.028 50);
-  --secondary-foreground: oklch(0.4 0.11 42);
-  --muted: oklch(0.962 0.005 250);
-  --muted-foreground: oklch(0.47 0.02 255);
-  --accent: oklch(0.945 0.032 50);
-  --accent-foreground: oklch(0.38 0.1 42);
-  --destructive: oklch(0.52 0.2 22);
-  --border: oklch(0.91 0.008 250);
-  --input: oklch(0.86 0.012 250);
-  --ring: oklch(0.535 0.15 45);
-  /* Deep slate panel used for photo fallbacks. */
-  --surface: oklch(0.3 0.03 255);
-  --surface-foreground: oklch(0.96 0.01 250);
+  --background: oklch(0.976 0.008 78);
+  --foreground: oklch(0.21 0.018 165);
+  --card: oklch(0.996 0.003 78);
+  --card-foreground: oklch(0.21 0.018 165);
+  --popover: oklch(0.996 0.003 78);
+  --popover-foreground: oklch(0.21 0.018 165);
+  --primary: oklch(0.545 0.16 38);
+  --primary-foreground: oklch(0.985 0.008 75);
+  --secondary: oklch(0.946 0.025 58);
+  --secondary-foreground: oklch(0.39 0.115 38);
+  --muted: oklch(0.942 0.012 75);
+  --muted-foreground: oklch(0.47 0.018 165);
+  --accent: oklch(0.935 0.024 62);
+  --accent-foreground: oklch(0.36 0.1 38);
+  --destructive: oklch(0.53 0.195 24);
+  --border: oklch(0.888 0.014 75);
+  --input: oklch(0.835 0.016 75);
+  --ring: oklch(0.545 0.16 38);
+  --surface: oklch(0.26 0.024 165);
+  --surface-foreground: oklch(0.965 0.008 78);
+
+  /* Semantic accents */
+  --pine: oklch(0.45 0.095 162);
+  --pine-soft: oklch(0.935 0.032 160);
+  --pine-foreground: oklch(0.31 0.075 162);
+  --monsoon: oklch(0.49 0.088 238);
+  --monsoon-soft: oklch(0.935 0.025 235);
+  --ochre: oklch(0.65 0.14 72);
+  --ochre-soft: oklch(0.95 0.042 78);
+
+  /* Regional field-guide poster tones (used when hero photos are absent) */
+  --poster-terracotta: oklch(0.47 0.125 36);
+  --poster-pine: oklch(0.37 0.072 162);
+  --poster-bay: oklch(0.39 0.075 220);
+  --poster-ochre: oklch(0.52 0.11 68);
+  --poster-imperial: oklch(0.38 0.082 14);
+  --poster-espresso: oklch(0.33 0.038 52);
+
   --radius: 0.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.18 0.012 255);
-    --foreground: oklch(0.95 0.008 250);
-    --card: oklch(0.215 0.014 255);
-    --card-foreground: oklch(0.95 0.008 250);
-    --popover: oklch(0.225 0.014 255);
-    --popover-foreground: oklch(0.95 0.008 250);
-    --primary: oklch(0.75 0.13 50);
-    --primary-foreground: oklch(0.2 0.03 40);
-    --secondary: oklch(0.29 0.045 45);
-    --secondary-foreground: oklch(0.93 0.03 55);
-    --muted: oklch(0.245 0.012 255);
-    --muted-foreground: oklch(0.73 0.015 250);
-    --accent: oklch(0.3 0.05 45);
-    --accent-foreground: oklch(0.95 0.008 250);
-    --destructive: oklch(0.7 0.17 22);
-    --border: oklch(0.31 0.014 255);
-    --input: oklch(0.37 0.016 255);
-    --ring: oklch(0.75 0.13 50);
-    --surface: oklch(0.26 0.025 255);
-    --surface-foreground: oklch(0.95 0.01 250);
+  :root:not([data-theme="light"]) {
+    --background: oklch(0.165 0.01 155);
+    --foreground: oklch(0.945 0.009 78);
+    --card: oklch(0.205 0.012 155);
+    --card-foreground: oklch(0.945 0.009 78);
+    --popover: oklch(0.215 0.012 155);
+    --popover-foreground: oklch(0.945 0.009 78);
+    --primary: oklch(0.71 0.145 42);
+    --primary-foreground: oklch(0.18 0.025 36);
+    --secondary: oklch(0.275 0.042 42);
+    --secondary-foreground: oklch(0.92 0.032 58);
+    --muted: oklch(0.235 0.012 155);
+    --muted-foreground: oklch(0.72 0.014 78);
+    --accent: oklch(0.285 0.045 42);
+    --accent-foreground: oklch(0.945 0.012 75);
+    --destructive: oklch(0.68 0.175 24);
+    --border: oklch(0.3 0.014 155);
+    --input: oklch(0.36 0.016 155);
+    --ring: oklch(0.71 0.145 42);
+    --surface: oklch(0.235 0.02 155);
+    --surface-foreground: oklch(0.95 0.01 78);
+
+    --pine: oklch(0.69 0.105 162);
+    --pine-soft: oklch(0.26 0.045 162);
+    --pine-foreground: oklch(0.88 0.065 162);
+    --monsoon: oklch(0.7 0.095 235);
+    --monsoon-soft: oklch(0.26 0.04 235);
+    --ochre: oklch(0.77 0.135 76);
+    --ochre-soft: oklch(0.28 0.05 74);
+
+    --poster-terracotta: oklch(0.42 0.11 36);
+    --poster-pine: oklch(0.31 0.06 162);
+    --poster-bay: oklch(0.33 0.065 220);
+    --poster-ochre: oklch(0.43 0.095 68);
+    --poster-imperial: oklch(0.33 0.072 14);
+    --poster-espresso: oklch(0.28 0.032 52);
   }
+}
+
+:root[data-theme="dark"] {
+  --background: oklch(0.165 0.01 155);
+  --foreground: oklch(0.945 0.009 78);
+  --card: oklch(0.205 0.012 155);
+  --card-foreground: oklch(0.945 0.009 78);
+  --popover: oklch(0.215 0.012 155);
+  --popover-foreground: oklch(0.945 0.009 78);
+  --primary: oklch(0.71 0.145 42);
+  --primary-foreground: oklch(0.18 0.025 36);
+  --secondary: oklch(0.275 0.042 42);
+  --secondary-foreground: oklch(0.92 0.032 58);
+  --muted: oklch(0.235 0.012 155);
+  --muted-foreground: oklch(0.72 0.014 78);
+  --accent: oklch(0.285 0.045 42);
+  --accent-foreground: oklch(0.945 0.012 75);
+  --destructive: oklch(0.68 0.175 24);
+  --border: oklch(0.3 0.014 155);
+  --input: oklch(0.36 0.016 155);
+  --ring: oklch(0.71 0.145 42);
+  --surface: oklch(0.235 0.02 155);
+  --surface-foreground: oklch(0.95 0.01 78);
+
+  --pine: oklch(0.69 0.105 162);
+  --pine-soft: oklch(0.26 0.045 162);
+  --pine-foreground: oklch(0.88 0.065 162);
+  --monsoon: oklch(0.7 0.095 235);
+  --monsoon-soft: oklch(0.26 0.04 235);
+  --ochre: oklch(0.77 0.135 76);
+  --ochre-soft: oklch(0.28 0.05 74);
+
+  --poster-terracotta: oklch(0.42 0.11 36);
+  --poster-pine: oklch(0.31 0.06 162);
+  --poster-bay: oklch(0.33 0.065 220);
+  --poster-ochre: oklch(0.43 0.095 68);
+  --poster-imperial: oklch(0.33 0.072 14);
+  --poster-espresso: oklch(0.28 0.032 52);
 }
 
 @layer base {
@@ -100,6 +185,13 @@
     @apply font-sans;
     color-scheme: light dark;
     scrollbar-color: var(--input) transparent;
+    scroll-behavior: smooth;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground;
@@ -111,20 +203,27 @@
     color: var(--foreground);
   }
   a {
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
   }
   h1,
   h2,
   h3 {
     text-wrap: balance;
-    letter-spacing: -0.025em;
   }
   p {
     text-wrap: pretty;
   }
 }
 
+/* Signature ticket-stub dashed divider used across dossiers, filters, and upcoming itinerary/fund slips */
+.ticket-divider {
+  border-top: 1px dashed var(--border);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

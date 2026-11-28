@@ -15,14 +15,16 @@ export function MapEmbed({ googlePlaceId, title, lang }: MapEmbedProps) {
     region: "VN",
   })}`;
   return (
-    <iframe
-      title={title}
-      src={src}
-      loading="lazy"
-      referrerPolicy="strict-origin-when-cross-origin"
-      allowFullScreen
-      className="aspect-16/10 w-full rounded-2xl border border-border bg-muted"
-    />
+    <div className="overflow-hidden rounded-2xl border border-border bg-card p-2">
+      <iframe
+        title={title}
+        src={src}
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        className="aspect-16/10 w-full rounded-xl bg-muted"
+      />
+    </div>
   );
 }
 

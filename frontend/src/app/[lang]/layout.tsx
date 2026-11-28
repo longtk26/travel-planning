@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro } from "next/font/google";
+import { Be_Vietnam_Pro, Fraunces, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Providers } from "@/components/Providers";
@@ -9,11 +9,27 @@ import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { routes } from "@/i18n/routes";
 
+// Expressive display serif with native Vietnamese diacritics for destination titles & hero headings.
+const display = Fraunces({
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 // Designed for Vietnamese: every diacritic is drawn, not composed from fallbacks.
 const sans = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// Crisp tabular monospace for VND amounts, durations, coordinates, and future ticket/VietQR codes.
+const mono = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -33,18 +49,27 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
+const themeBootScript = `try{var t=localStorage.getItem("didau-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}`;
+
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang} className={`${sans.variable} h-full antialiased`}>
+    <html
+      lang={lang}
+      suppressHydrationWarning
+      className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <Providers>
           <SiteHeader lang={lang} dict={dict} />
           <main className="flex-1">{children}</main>
-          <SiteFooter dict={dict} />
+          <SiteFooter lang={lang} dict={dict} />
         </Providers>
       </body>
     </html>

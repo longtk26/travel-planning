@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { fetchDestinationOverview } from "@/features/destinations/api/destinations-api";
 import { fetchPlaces } from "@/features/places/api/places-api";
@@ -58,19 +58,28 @@ async function Browse({ params, searchParams }: Props) {
   const firstPage = await fetchPlaces(slug, filters, 1, lang);
 
   return (
-    <Container className="flex flex-col gap-8 pt-10 sm:pt-14">
-      <div className="flex flex-col gap-4">
-        <Link
-          href={routes.destination(lang, slug)}
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" aria-hidden />
-          {overview.name}
-        </Link>
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+    <Container className="flex flex-col gap-6 pt-8 sm:pt-12">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <Link
+            href={routes.destination(lang, slug)}
+            className="inline-flex w-fit items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="size-4" aria-hidden />
+            {overview.name}
+          </Link>
+          <span className="text-border" aria-hidden>/</span>
+          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+            <MapPin className="size-3.5 text-primary" aria-hidden />
+            {overview.province}
+          </span>
+        </div>
+
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
           {t(dict.places.title, { name: overview.name })}
         </h1>
       </div>
+
       <PlaceBrowser
         lang={lang}
         destinationSlug={slug}
@@ -88,6 +97,10 @@ async function Browse({ params, searchParams }: Props) {
           retry: dict.places.retry,
           card: placeCardStrings(dict),
           filters: {
+            moreFilters: dict.places.moreFilters,
+            applyFilters: dict.places.applyFilters,
+            resetAll: dict.places.resetAll,
+            activeFilters: dict.places.activeFilters,
             category: dict.places.category,
             allCategories: dict.places.allCategories,
             tags: dict.places.tags,
@@ -111,13 +124,10 @@ async function Browse({ params, searchParams }: Props) {
 
 function BrowseSkeleton() {
   return (
-    <Container className="flex flex-col gap-8 pt-10 sm:pt-14" aria-hidden>
-      <div className="h-12 w-2/3 animate-pulse rounded-2xl bg-muted" />
-      <div className="flex gap-2">
-        {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="h-9 w-24 animate-pulse rounded-full bg-muted" />
-        ))}
-      </div>
+    <Container className="flex flex-col gap-6 pt-8 sm:pt-12" aria-hidden>
+      <div className="h-4 w-32 animate-pulse rounded-md bg-muted" />
+      <div className="h-12 w-2/3 animate-pulse rounded-xl bg-muted" />
+      <div className="h-14 w-full animate-pulse rounded-2xl bg-muted" />
       <ul className="grid gap-4 md:grid-cols-2">
         {Array.from({ length: 6 }, (_, i) => (
           <li key={i}>

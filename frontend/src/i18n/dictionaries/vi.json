@@ -4,40 +4,68 @@
     "description": "Chọn điểm đến ở Việt Nam, xem những nơi đáng ghé, giờ mở cửa và chi phí tham khảo."
   },
   "brand": "Đi Đâu",
+  "brandTagline": "Sổ tay hành trình",
+  "theme": {
+    "label": "Giao diện màu",
+    "system": "Theo hệ thống",
+    "light": "Giao diện sáng",
+    "dark": "Giao diện tối"
+  },
   "nav": {
     "switchLanguage": "English",
     "switchLanguageLabel": "Xem bằng tiếng Anh",
-    "home": "Trang chủ"
+    "home": "Trang chủ",
+    "explore": "Khám phá",
+    "itinerarySoon": "Lịch trình · Sắp có"
   },
   "home": {
+    "eyebrow": "Sổ tay du lịch Việt Nam",
     "title": "Cuối tuần này đi đâu?",
-    "subtitle": "Chọn một điểm đến để xem những nơi đáng ghé, giờ mở cửa và chi phí tham khảo.",
+    "subtitle": "Chọn một điểm đến để xem những nơi đáng ghé, giờ mở cửa rõ ràng và chi phí tham khảo mỗi ngày.",
     "searchLabel": "Tìm điểm đến",
     "searchPlaceholder": "Ví dụ: Đà Nẵng, hoi an, sapa",
+    "clearSearch": "Xóa tìm kiếm",
     "available": "Đang có",
     "comingSoon": "Sắp ra mắt",
     "bestTime": "Đẹp nhất",
     "noResults": "Chưa có điểm đến nào khớp với \"{q}\".",
     "noResultsHint": "Thử gõ không dấu, ví dụ \"da lat\".",
-    "explore": "Khám phá",
+    "explore": "Mở sổ tay",
     "allDestinations": "Tất cả điểm đến",
     "placeCount": "{count} địa điểm",
-    "placesUpdating": "Đang cập nhật"
+    "placesUpdating": "Đang cập nhật",
+    "destinationCount": "{count} điểm đến",
+    "inSeasonNow": "Đẹp trong {month}",
+    "inSeasonBadge": "Đang mùa đẹp",
+    "filterAll": "Tất cả",
+    "filterSeason": "Đẹp tháng này",
+    "regionNorth": "Miền Bắc",
+    "regionCentral": "Miền Trung",
+    "regionSouth": "Miền Nam",
+    "featuredLabel": "Gợi ý nổi bật",
+    "seasonCardTitle": "Lý tưởng trong {month}",
+    "seasonCardSubtitle": "{count} điểm đến đang vào mùa thời tiết đẹp nhất lúc này."
   },
   "destination": {
+    "backHome": "Tất cả điểm đến",
+    "overview": "Tổng quan",
     "seePlaces": "Xem địa điểm",
     "planTrip": "Lên lịch trình",
+    "planTripHint": "Tự động tạo lịch trình 2N1Đ, 3N2Đ và quỹ nhóm SePay sắp ra mắt.",
     "soon": "Sắp có",
+    "inSeason": "Đang vào mùa đẹp",
     "bestTime": "Thời điểm đẹp",
-    "budget": "Chi phí mỗi người mỗi ngày",
+    "budget": "Chi phí / người / ngày",
     "budgetHint": "Ước tính, chưa gồm vé xe và khách sạn",
+    "thisMonthWeather": "Thời tiết {month}",
+    "tempRange": "Nhiệt độ",
     "weather": "Thời tiết theo tháng",
-    "weatherHint": "Nhiệt độ thấp nhất và cao nhất, lượng mưa trung bình",
+    "weatherHint": "Biên độ nhiệt độ và lượng mưa trung bình từng tháng",
     "rain": "mưa",
     "topPlaces": "Nổi bật nhất",
-    "topPlacesHint": "Xếp hạng theo đánh giá thật trên Google Maps, đa dạng loại hình",
+    "topPlacesHint": "Xếp hạng theo đánh giá đáng tin cậy trên Google Maps, đa dạng loại hình",
     "seeAll": "Xem tất cả địa điểm",
-    "areas": "Các khu vực",
+    "areas": "Các khu vực nên ghé",
     "noTopPlaces": "Chưa có đủ dữ liệu để xếp hạng địa điểm.",
     "placeCount": "{count} địa điểm"
   },
@@ -45,11 +73,15 @@
     "title": "Địa điểm ở {name}",
     "count": "{count} địa điểm",
     "filters": "Bộ lọc",
-    "category": "Loại",
+    "moreFilters": "Bộ lọc",
+    "applyFilters": "Xem {count} địa điểm",
+    "resetAll": "Đặt lại",
+    "activeFilters": "Đang lọc",
+    "category": "Loại hình",
     "allCategories": "Tất cả",
     "tags": "Phù hợp với",
     "openNow": "Đang mở cửa",
-    "price": "Giá",
+    "price": "Mức giá",
     "priceAny": "Mọi mức giá",
     "priceFree": "Miễn phí",
     "priceUpTo": "Đến {amount}",
@@ -69,11 +101,13 @@
     "reviews": "{count} đánh giá",
     "free": "Miễn phí",
     "openBadge": "Đang mở",
-    "closedBadge": "Đã đóng cửa",
+    "closedBadge": "Đã đóng",
     "away": "cách {distance}"
   },
   "place": {
     "back": "Tất cả địa điểm ở {name}",
+    "quickFacts": "Thông tin nhanh",
+    "today": "Hôm nay",
     "duration": "Thời gian gợi ý",
     "bestTimeOfDay": "Nên đến vào",
     "ticket": "Giá vé",
@@ -81,12 +115,12 @@
     "priceLevel": "Mức giá",
     "openingHours": "Giờ mở cửa",
     "openNow": "Đang mở cửa",
-    "closedNow": "Đang đóng cửa",
+    "closedNow": "Đã đóng cửa",
     "address": "Địa chỉ",
     "openInMaps": "Mở trong Google Maps",
     "addToTrip": "Thêm vào chuyến đi",
     "soon": "Sắp có",
-    "editorNote": "Ghi chú của biên tập viên",
+    "editorNote": "Ghi chú thực địa",
     "morePhotos": "Xem thêm {count} ảnh",
     "photoBy": "Ảnh:",
     "noPhoto": "Chưa có ảnh",
@@ -101,7 +135,7 @@
     "attraction": "Điểm tham quan",
     "food": "Ăn uống",
     "cafe": "Cà phê",
-    "viewpoint": "Điểm ngắm cảnh",
+    "viewpoint": "Ngắm cảnh",
     "market": "Chợ",
     "nightlife": "Về đêm",
     "nature": "Thiên nhiên"
@@ -148,9 +182,9 @@
     "hoursMinutes": "{h} giờ {m} phút"
   },
   "notFound": {
-    "title": "Không tìm thấy trang này",
+    "title": "Lạc đường rồi",
     "body": "Điểm đến hoặc địa điểm này không tồn tại hoặc chưa được mở.",
-    "home": "Về trang chủ"
+    "home": "Về danh sách điểm đến"
   },
   "error": {
     "title": "Có lỗi xảy ra",
@@ -158,6 +192,9 @@
     "retry": "Thử lại"
   },
   "footer": {
+    "tagline": "Địa điểm đáng ghé, giờ mở cửa rõ ràng và chi phí minh bạch khắp Việt Nam.",
+    "popularTitle": "Điểm đến phổ biến",
+    "regions": "Bắc · Trung · Nam Việt Nam",
     "data": "Dữ liệu địa điểm có sử dụng Google Maps."
   }
 }

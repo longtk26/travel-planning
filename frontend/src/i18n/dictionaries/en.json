@@ -4,40 +4,68 @@
     "description": "Pick a destination in Vietnam and see places worth visiting, opening hours and typical costs."
   },
   "brand": "Đi Đâu",
+  "brandTagline": "Vietnam Field Guide",
+  "theme": {
+    "label": "Color theme",
+    "system": "System theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
   "nav": {
     "switchLanguage": "Tiếng Việt",
     "switchLanguageLabel": "View in Vietnamese",
-    "home": "Home"
+    "home": "Home",
+    "explore": "Explore",
+    "itinerarySoon": "Itineraries · Soon"
   },
   "home": {
+    "eyebrow": "Vietnam Field Guide",
     "title": "Where to this weekend?",
-    "subtitle": "Pick a destination to see places worth visiting, opening hours and typical costs.",
+    "subtitle": "Pick a destination to see places worth visiting, honest opening hours and typical daily budgets.",
     "searchLabel": "Find a destination",
     "searchPlaceholder": "For example: Da Nang, Hội An, sapa",
+    "clearSearch": "Clear search",
     "available": "Available now",
     "comingSoon": "Coming soon",
     "bestTime": "Best in",
     "noResults": "No destination matches \"{q}\" yet.",
     "noResultsHint": "Accents are optional, for example \"da lat\".",
-    "explore": "Explore",
+    "explore": "Explore guide",
     "allDestinations": "All destinations",
     "placeCount": "{count} places",
-    "placesUpdating": "Updating"
+    "placesUpdating": "Updating",
+    "destinationCount": "{count} destinations",
+    "inSeasonNow": "Great in {month}",
+    "inSeasonBadge": "In season",
+    "filterAll": "All",
+    "filterSeason": "Best this month",
+    "regionNorth": "North",
+    "regionCentral": "Central",
+    "regionSouth": "South",
+    "featuredLabel": "Featured guide",
+    "seasonCardTitle": "Ideal in {month}",
+    "seasonCardSubtitle": "{count} destinations are in their best weather window right now."
   },
   "destination": {
+    "backHome": "All destinations",
+    "overview": "Overview",
     "seePlaces": "See places",
     "planTrip": "Plan my trip",
+    "planTripHint": "Auto 2D1N / 3D2N itineraries & shared group funds are coming soon.",
     "soon": "Soon",
+    "inSeason": "Ideal this month",
     "bestTime": "Best time to visit",
-    "budget": "Per person per day",
+    "budget": "Per person / day",
     "budgetHint": "Estimate, excluding transport and accommodation",
+    "thisMonthWeather": "{month} typical",
+    "tempRange": "Temperature",
     "weather": "Weather by month",
-    "weatherHint": "Low and high temperature, average rainfall",
+    "weatherHint": "Low–high temperature range and average monthly rainfall",
     "rain": "rain",
     "topPlaces": "Top places",
-    "topPlacesHint": "Ranked by trustworthy Google Maps ratings, across categories",
+    "topPlacesHint": "Ranked by trustworthy Google Maps ratings across categories",
     "seeAll": "See all places",
-    "areas": "Areas",
+    "areas": "Neighborhoods & areas",
     "noTopPlaces": "Not enough data to rank places yet.",
     "placeCount": "{count} places"
   },
@@ -45,6 +73,10 @@
     "title": "Places in {name}",
     "count": "{count} places",
     "filters": "Filters",
+    "moreFilters": "Filters",
+    "applyFilters": "Show {count} places",
+    "resetAll": "Reset",
+    "activeFilters": "Active filters",
     "category": "Type",
     "allCategories": "All",
     "tags": "Good for",
@@ -74,6 +106,8 @@
   },
   "place": {
     "back": "All places in {name}",
+    "quickFacts": "Quick dossier",
+    "today": "Today",
     "duration": "Suggested time",
     "bestTimeOfDay": "Best time",
     "ticket": "Ticket",
@@ -86,7 +120,7 @@
     "openInMaps": "Open in Google Maps",
     "addToTrip": "Add to my trip",
     "soon": "Soon",
-    "editorNote": "Editor's note",
+    "editorNote": "Field note",
     "morePhotos": "Show {count} more photos",
     "photoBy": "Photo:",
     "noPhoto": "No photo yet",
@@ -148,9 +182,9 @@
     "hoursMinutes": "{h} h {m} min"
   },
   "notFound": {
-    "title": "Page not found",
+    "title": "Off the map",
     "body": "This destination or place doesn't exist or isn't open yet.",
-    "home": "Back to home"
+    "home": "Back to all destinations"
   },
   "error": {
     "title": "Something went wrong",
@@ -158,6 +192,9 @@
     "retry": "Try again"
   },
   "footer": {
+    "tagline": "Curated places, honest opening hours and clear budgets across Vietnam.",
+    "popularTitle": "Popular guides",
+    "regions": "North · Central · South Vietnam",
     "data": "Place data includes content from Google Maps."
   }
 }

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowRight, CalendarDays, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, CloudRain, Compass, MapPin, Sparkles, Wallet } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
 import { fetchDestinationOverview } from "@/features/destinations/api/destinations-api";
+import { getDestinationArt } from "@/features/destinations/art";
 import { DestinationVisual } from "@/features/destinations/components/DestinationVisual";
 import { WeatherStrip } from "@/features/destinations/components/WeatherStrip";
 import type { TDestinationOverview } from "@/features/destinations/types";
@@ -15,8 +16,7 @@ import type { TLocale } from "@/i18n/config";
 import { getDictionary, type TDictionary } from "@/i18n/get-dictionary";
 import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
-import { formatMonthRange, formatNumber, formatVnd } from "@/lib/format";
-import { cn } from "@/lib/utils";
+import { formatMonthRange, formatNumber, formatVnd, monthName } from "@/lib/format";
 
 type Params = PageProps<"/[lang]/[destination]">["params"];
 
@@ -55,85 +55,203 @@ async function Overview({ params }: { params: Params }) {
   if (destination !== overview.seo.canonical_slug) {
     permanentRedirect(routes.destination(lang, overview.seo.canonical_slug));
   }
+
   const slug = overview.seo.canonical_slug;
+  const currentMonth = new Date().getMonth() + 1;
+  const inSeason = overview.best_months.includes(currentMonth);
+  const currentWeather = overview.typical_weather.find((w) => w.month === currentMonth) ?? null;
+  const art = getDestinationArt(overview.slug);
+
+  const facts: { icon: ReactNode; label: string; value: string; hint?: string }[] = [];
+  if (overview.best_months.length > 0) {
+    facts.push({
+      icon: <CalendarDays className="size-4 text-primary" />,
+      label: dict.destination.bestTime,
+      value: formatMonthRange(lang, overview.best_months),
+    });
+  }
+  if (overview.budget_per_person_per_day.max_vnd > 0) {
+    facts.push({
+      icon: <Wallet className="size-4 text-primary" />,
+      label: dict.destination.budget,
+      value: `${formatVnd(overview.budget_per_person_per_day.min_vnd)} – ${formatVnd(overview.budget_per_person_per_day.max_vnd)}`,
+      hint: dict.destination.budgetHint,
+    });
+  }
+  if (currentWeather) {
+    facts.push({
+      icon: <CloudRain className="size-4 text-monsoon" />,
+      label: t(dict.destination.thisMonthWeather, { month: monthName(lang, currentMonth, "long") }),
+      value: `${Math.round(currentWeather.temp_min_c)}–${Math.round(currentWeather.temp_max_c)}°C · ${formatNumber(lang, currentWeather.rainfall_mm)} mm`,
+    });
+  }
+  if (overview.place_count > 0) {
+    facts.push({
+      icon: <Compass className="size-4 text-pine" />,
+      label: dict.destination.seePlaces,
+      value: t(dict.destination.placeCount, { count: formatNumber(lang, overview.place_count) }),
+    });
+  }
+
+  const anchors: { href: string; label: string }[] = [
+    ...(overview.intro ? [{ href: "#overview", label: dict.destination.overview }] : []),
+    ...(overview.typical_weather.length > 0 ? [{ href: "#weather", label: dict.destination.weather }] : []),
+    { href: "#top-places", label: dict.destination.topPlaces },
+    ...(overview.top_areas.length > 0 ? [{ href: "#areas", label: dict.destination.areas }] : []),
+  ];
 
   return (
-    <div className="flex flex-col gap-20 pt-10 sm:pt-14">
-      <Container
-        className={cn(
-          "grid items-center gap-8",
-          overview.hero_image_url && "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14",
-        )}
-      >
-        <div className="flex max-w-3xl flex-col gap-5">
-          <p className="text-sm text-muted-foreground">
-            {overview.province}
-            {overview.place_count > 0 && (
-              <>
-                <span aria-hidden> · </span>
-                {t(dict.destination.placeCount, { count: formatNumber(lang, overview.place_count) })}
-              </>
-            )}
-          </p>
-          <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl">{overview.name}</h1>
-          <p className="text-xl text-muted-foreground">{overview.tagline}</p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Button asChild size="lg" className="h-11 rounded-full px-5 text-base">
-              <Link href={routes.places(lang, slug)}>
-                {dict.destination.seePlaces}
-                <ArrowRight data-icon="inline-end" />
-              </Link>
-            </Button>
-            <Button variant="outline" size="lg" className="h-11 rounded-full px-5 text-base" disabled>
-              {dict.destination.planTrip}
-              <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{dict.destination.soon}</span>
-            </Button>
+    <div className="flex flex-col gap-16 pt-8 sm:pt-12">
+      {/* Magazine cover hero */}
+      <Container className="flex flex-col gap-8">
+        <Link
+          href={routes.home(lang)}
+          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          {dict.destination.backHome}
+        </Link>
+
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)] lg:gap-12">
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                <MapPin className="size-3.5 text-primary" aria-hidden />
+                {overview.province}
+              </span>
+              <span className="font-mono text-xs tracking-wider uppercase text-muted-foreground/80">
+                {art.coords}
+              </span>
+              {inSeason && (
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-pine-soft px-2.5 py-1 text-xs font-semibold text-pine-foreground">
+                  <Sparkles className="size-3.5 text-pine" aria-hidden />
+                  {dict.destination.inSeason}
+                </span>
+              )}
+            </div>
+
+            <h1 className="font-display text-5xl leading-[1.04] font-semibold tracking-tight text-foreground sm:text-6xl">
+              {overview.name}
+            </h1>
+
+            <p className="max-w-[50ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              {overview.tagline}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button asChild size="lg" className="h-11 rounded-xl px-5 text-sm font-semibold">
+                <Link href={routes.places(lang, slug)}>
+                  {dict.destination.seePlaces}
+                  <ArrowRight data-icon="inline-end" />
+                </Link>
+              </Button>
+              <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-border bg-card/60 px-3.5 py-2.5 text-xs text-muted-foreground">
+                <span className="font-semibold text-foreground">{dict.destination.planTrip}</span>
+                <span className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[0.68rem] font-medium text-secondary-foreground">
+                  {dict.destination.soon}
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card p-2.5 shadow-2xs">
+            <DestinationVisual
+              name={overview.name}
+              slug={overview.slug}
+              imageUrl={overview.hero_image_url}
+              priority
+              className="aspect-4/3 lg:aspect-5/4"
+            />
           </div>
         </div>
-        {/* Without a curated hero image the header is text only (no placeholder panel repeating the name). */}
-        {overview.hero_image_url && (
-          <DestinationVisual name={overview.name} imageUrl={overview.hero_image_url} priority className="aspect-4/3 lg:aspect-5/4" />
+
+        {/* Ticket-stub At-a-Glance Dossier Strip */}
+        {facts.length > 0 && (
+          <dl className="grid divide-y divide-dashed divide-border rounded-2xl border border-border bg-card sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col gap-1.5 p-5">
+                <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                  <span aria-hidden>{fact.icon}</span>
+                  {fact.label}
+                </dt>
+                <dd className="font-mono text-sm font-semibold tabular-nums text-foreground sm:text-base">
+                  {fact.value}
+                </dd>
+                {fact.hint && <dd className="text-xs text-muted-foreground">{fact.hint}</dd>}
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {/* Section jump nav */}
+        {anchors.length > 1 && (
+          <nav aria-label={overview.name} className="-mx-4 flex gap-2 overflow-x-auto border-b border-border px-4 pb-4 sm:mx-0 sm:px-0">
+            {anchors.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="inline-flex h-8 shrink-0 items-center rounded-lg border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         )}
       </Container>
 
-      <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
-        {overview.intro && <p className="max-w-[65ch] text-lg leading-relaxed text-foreground">{overview.intro}</p>}
-        <dl className="flex flex-col gap-6">
-          {overview.best_months.length > 0 && (
-            <Fact icon={<CalendarDays className="size-5" />} label={dict.destination.bestTime}>
-              {formatMonthRange(lang, overview.best_months)}
-            </Fact>
-          )}
-          {overview.budget_per_person_per_day.max_vnd > 0 && (
-            <Fact icon={<Wallet className="size-5" />} label={dict.destination.budget} hint={dict.destination.budgetHint}>
-              {formatVnd(overview.budget_per_person_per_day.min_vnd)} - {formatVnd(overview.budget_per_person_per_day.max_vnd)}
-            </Fact>
-          )}
-        </dl>
-      </Container>
+      {/* Editorial overview + itinerary preview */}
+      {overview.intro && (
+        <Container id="overview" className="scroll-mt-24 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
+          <div className="flex flex-col gap-3">
+            <span className="font-mono text-xs font-medium tracking-wider uppercase text-primary">
+              {dict.destination.overview}
+            </span>
+            <p className="max-w-[64ch] text-base leading-relaxed text-foreground sm:text-lg">{overview.intro}</p>
+          </div>
 
+          <aside className="rounded-2xl border border-dashed border-border bg-muted/45 p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-lg font-semibold text-foreground">{dict.destination.planTrip}</span>
+              <span className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[0.68rem] font-semibold uppercase text-secondary-foreground">
+                {dict.destination.soon}
+              </span>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{dict.destination.planTripHint}</p>
+          </aside>
+        </Container>
+      )}
+
+      {/* Weather strip */}
       {overview.typical_weather.length > 0 && (
-        <Container className="flex flex-col gap-6">
+        <Container id="weather" className="scroll-mt-24 flex flex-col gap-6">
           <SectionHeading title={dict.destination.weather} hint={dict.destination.weatherHint} />
           <WeatherStrip
             lang={lang}
             weather={overview.typical_weather}
             bestMonths={overview.best_months}
             rainLabel={dict.destination.rain}
+            currentMonth={currentMonth}
           />
         </Container>
       )}
 
       <TopPlaces lang={lang} slug={slug} overview={overview} dict={dict} />
 
+      {/* Neighborhoods / Areas */}
       {overview.top_areas.length > 0 && (
-        <Container className="flex flex-col gap-6">
+        <Container id="areas" className="scroll-mt-24 flex flex-col gap-6">
           <SectionHeading title={dict.destination.areas} />
-          <dl className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
-            {overview.top_areas.map((area) => (
-              <div key={area.name} className="flex flex-col gap-1 border-t border-border pt-4">
-                <dt className="font-semibold text-foreground">{area.name}</dt>
-                <dd className="text-muted-foreground">{area.description}</dd>
+          <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {overview.top_areas.map((area, index) => (
+              <div
+                key={area.name}
+                className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-5"
+              >
+                <span className="font-mono text-xs font-medium text-primary tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <dt className="font-display text-xl font-semibold text-foreground">{area.name}</dt>
+                <dd className="text-sm leading-relaxed text-muted-foreground">{area.description}</dd>
               </div>
             ))}
           </dl>
@@ -146,17 +264,22 @@ async function Overview({ params }: { params: Params }) {
 function TopPlaces({ lang, slug, overview, dict }: { lang: TLocale; slug: string; overview: TDestinationOverview; dict: TDictionary }) {
   const strings = placeCardStrings(dict);
   return (
-    <section className="bg-muted/60 py-16">
+    <section id="top-places" className="scroll-mt-20 border-y border-border bg-muted/55 py-16">
       <Container className="flex flex-col gap-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading title={dict.destination.topPlaces} hint={dict.destination.topPlacesHint} />
-          <Link href={routes.places(lang, slug)} className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+          <Link
+            href={routes.places(lang, slug)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-secondary/40"
+          >
             {dict.destination.seeAll}
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
         {overview.top_places.length === 0 ? (
-          <p className="text-muted-foreground">{dict.destination.noTopPlaces}</p>
+          <p className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-sm text-muted-foreground">
+            {dict.destination.noTopPlaces}
+          </p>
         ) : (
           <ol className="grid gap-4 md:grid-cols-2">
             {overview.top_places.map((place, index) => (
@@ -174,37 +297,26 @@ function TopPlaces({ lang, slug, overview, dict }: { lang: TLocale; slug: string
 function SectionHeading({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{title}</h2>
-      {hint && <p className="text-muted-foreground">{hint}</p>}
-    </div>
-  );
-}
-
-function Fact({ icon, label, hint, children }: { icon: ReactNode; label: string; hint?: string; children: ReactNode }) {
-  return (
-    <div className="flex gap-4">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground" aria-hidden>
-        {icon}
-      </span>
-      <div className="flex flex-col gap-0.5">
-        <dt className="text-sm text-muted-foreground">{label}</dt>
-        <dd className="text-lg font-semibold tabular-nums text-foreground">{children}</dd>
-        {hint && <dd className="text-sm text-muted-foreground">{hint}</dd>}
-      </div>
+      <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{title}</h2>
+      {hint && <p className="text-sm text-muted-foreground sm:text-base">{hint}</p>}
     </div>
   );
 }
 
 function OverviewSkeleton() {
   return (
-    <Container className="grid gap-8 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14" aria-hidden>
-      <div className="flex flex-col gap-4 pt-6">
-        <div className="h-4 w-24 animate-pulse rounded-full bg-muted" />
-        <div className="h-14 w-2/3 animate-pulse rounded-2xl bg-muted" />
-        <div className="h-6 w-full animate-pulse rounded-full bg-muted" />
-        <div className="mt-2 h-11 w-48 animate-pulse rounded-full bg-muted" />
+    <Container className="flex flex-col gap-8 pt-8 sm:pt-12" aria-hidden>
+      <div className="h-4 w-32 animate-pulse rounded-md bg-muted" />
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)] lg:gap-12">
+        <div className="flex flex-col gap-4 pt-4">
+          <div className="h-6 w-36 animate-pulse rounded-lg bg-muted" />
+          <div className="h-14 w-2/3 animate-pulse rounded-xl bg-muted" />
+          <div className="h-6 w-full animate-pulse rounded-lg bg-muted" />
+          <div className="mt-2 h-11 w-44 animate-pulse rounded-xl bg-muted" />
+        </div>
+        <div className="aspect-4/3 animate-pulse rounded-2xl bg-muted lg:aspect-5/4" />
       </div>
-      <div className="aspect-4/3 animate-pulse rounded-2xl bg-muted lg:aspect-5/4" />
+      <div className="h-24 animate-pulse rounded-2xl bg-muted" />
     </Container>
   );
 }
