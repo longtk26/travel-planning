@@ -14,12 +14,12 @@ import (
 )
 
 // GetTrip returns the trip page: timeline with live place data, travel legs, violations and the cost estimate.
-func (uc *ItineraryUseCases) GetTrip(ctx context.Context, tripID, token, lang string) (dto.TripDetailDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) GetTrip(ctx context.Context, tripID string, caller Caller, lang string) (dto.TripDetailDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needView)
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
-	return uc.tripDetail(ctx, trip, lang)
+	return uc.detailFor(ctx, a, lang)
 }
 
 // tripDetail reloads the trip and builds the read model (used after every change).

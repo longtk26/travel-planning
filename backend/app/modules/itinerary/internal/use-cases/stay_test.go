@@ -20,7 +20,7 @@ func TestTripPageOffersTopStaysUntilOneIsChosen(t *testing.T) {
 	env := newEnv(nil)
 	withStays(env)
 	id, token := planned(t, env)
-	d, err := env.uc.GetTrip(context.Background(), id, token, "vi")
+	d, err := env.uc.GetTrip(context.Background(), id, Caller{Token: token}, "vi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -36,7 +36,7 @@ func TestChosenStayPricesTheTripAndLocatesCheckIn(t *testing.T) {
 	ctx := context.Background()
 	stay := stayHotel
 
-	got, err := env.uc.SaveTripStay(ctx, id, token, dto.SaveStayDto{AccommodationID: &stay, RoomOption: "families"})
+	got, err := env.uc.SaveTripStay(ctx, id, Caller{Token: token}, dto.SaveStayDto{AccommodationID: &stay, RoomOption: "families"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +46,7 @@ func TestChosenStayPricesTheTripAndLocatesCheckIn(t *testing.T) {
 	if got.Trip.ItineraryVersion != 2 {
 		t.Fatalf("a new stay re-times its days as a new version, got %d", got.Trip.ItineraryVersion)
 	}
-	d, err := env.uc.GetTrip(ctx, id, token, "vi")
+	d, err := env.uc.GetTrip(ctx, id, Caller{Token: token}, "vi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -73,16 +73,16 @@ func TestChosenStayPricesTheTripAndLocatesCheckIn(t *testing.T) {
 
 	// Booked at a real price: the estimate follows it.
 	paid := int64(1_200_000)
-	if _, err := env.uc.SaveTripStay(ctx, id, token, dto.SaveStayDto{AccommodationID: &stay, Booked: true, ActualTotalVnd: &paid}); err != nil {
+	if _, err := env.uc.SaveTripStay(ctx, id, Caller{Token: token}, dto.SaveStayDto{AccommodationID: &stay, Booked: true, ActualTotalVnd: &paid}); err != nil {
 		t.Fatal(err)
 	}
-	d, _ = env.uc.GetTrip(ctx, id, token, "vi")
+	d, _ = env.uc.GetTrip(ctx, id, Caller{Token: token}, "vi")
 	if line := costLine(d, rules.CostAccommodation); line.Total.Min != paid || line.Total.Max != paid || !d.Stay.Booked {
 		t.Fatalf("booked price = %+v", line)
 	}
 
 	// Regenerating with a stay places check-in at it in memory, but the stored itinerary never keeps the location.
-	if _, err := env.uc.GenerateItinerary(ctx, id, token, dto.GenerateDto{}); err != nil {
+	if _, err := env.uc.GenerateItinerary(ctx, id, Caller{Token: token}, dto.GenerateDto{}); err != nil {
 		t.Fatal(err)
 	}
 	for _, day := range env.trips.items[id] {
@@ -107,11 +107,11 @@ func TestSaveStayValidation(t *testing.T) {
 		{Booked: true, ActualTotalVnd: &paid},
 	}
 	for i, c := range cases {
-		if _, err := env.uc.SaveTripStay(ctx, id, token, c); status(err) != http.StatusBadRequest {
+		if _, err := env.uc.SaveTripStay(ctx, id, Caller{Token: token}, c); status(err) != http.StatusBadRequest {
 			t.Errorf("case %d: want 400, got %v", i, err)
 		}
 	}
-	if _, err := env.uc.SaveTripStay(ctx, id, token, dto.SaveStayDto{}); err != nil {
+	if _, err := env.uc.SaveTripStay(ctx, id, Caller{Token: token}, dto.SaveStayDto{}); err != nil {
 		t.Fatalf("clearing the stay is allowed: %v", err)
 	}
 }

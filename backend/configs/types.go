@@ -69,6 +69,16 @@ type AccommodationConfig struct {
 	BookingAID string
 }
 
+// AuthConfig: Google sign-in (the only account type) and sessions.
+type AuthConfig struct {
+	GoogleClientID     string        // empty = sign-in disabled (the API reports "not configured")
+	GoogleClientSecret string
+	AppBaseURL         string        // public site origin; the OAuth redirect URI is <AppBaseURL>/api/v1/auth/google/callback
+	SessionMaxAge      time.Duration // sliding: renewed when the session token rotates
+	SessionRotateAfter time.Duration // a session token older than this is replaced on the next request
+	CookieSecure       bool
+}
+
 type Config struct {
 	Server        ServerConfig
 	Database      DatabaseConfig
@@ -78,4 +88,5 @@ type Config struct {
 	Discovery     DiscoveryConfig
 	Itinerary     ItineraryConfig
 	Accommodation AccommodationConfig
+	Auth          AuthConfig
 }

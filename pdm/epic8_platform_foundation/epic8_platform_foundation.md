@@ -21,7 +21,7 @@ Next.js (SSR for SEO pages), background worker for sync/webhook processing, Redi
 **As a** user **I want** to create an account easily **so that** I can save trips and join groups.
 
 **Acceptance criteria**
-- Google sign-in and email magic link (MVP). Phone OTP and Zalo login evaluated as P1 (see README open question 4).
+- **Google sign-in only** (decided 2026-11-28, README open question 4). No email magic link, phone OTP or Zalo login.
 - Session handling with secure, httpOnly cookies; refresh token rotation.
 - Anonymous drafts (E2-S1) are attached to the account after login.
 

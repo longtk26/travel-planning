@@ -15,11 +15,12 @@ import (
 
 // SaveItinerary stores the traveller's edit as a new version (E2-S6): add, remove, reorder, retime, lock, custom
 // items. Violations are returned as warnings; the traveller may keep them.
-func (uc *ItineraryUseCases) SaveItinerary(ctx context.Context, tripID, token string, in dto.SaveItineraryDto) (dto.TripDetailDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) SaveItinerary(ctx context.Context, tripID string, caller Caller, in dto.SaveItineraryDto) (dto.TripDetailDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needEdit)
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
+	trip := a.trip
 	if len(in.Days) != trip.Days {
 		return dto.TripDetailDto{}, exceptions.ErrBadRequest("days must contain one entry per trip day", nil)
 	}
@@ -61,7 +62,7 @@ func (uc *ItineraryUseCases) SaveItinerary(ctx context.Context, tripID, token st
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
-	return uc.tripDetail(ctx, trip, in.Lang)
+	return uc.detailFor(ctx, a, in.Lang)
 }
 
 // checkItemPlaces accepts places of the trip's destination only (hidden ones may stay: they were added earlier).

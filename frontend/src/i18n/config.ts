@@ -39,6 +39,11 @@ export const staySegment: Record<TLocale, string> = {
   en: "stay",
 };
 
+/** Group trips (Epic 5): pages under a trip, and the top-level invite page. App folders: `group`, `costs`, `join`. */
+export const groupSegment: Record<TLocale, string> = { vi: "nhom", en: "group" };
+export const costsSegment: Record<TLocale, string> = { vi: "chi-phi", en: "costs" };
+export const joinSegment: Record<TLocale, string> = { vi: "tham-gia", en: "join" };
+
 export const intlLocale: Record<TLocale, string> = {
   vi: "vi-VN",
   en: "en-US",

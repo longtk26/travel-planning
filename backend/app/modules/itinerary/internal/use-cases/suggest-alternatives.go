@@ -14,12 +14,13 @@ const swapSuggestions = 3
 
 // SuggestAlternatives proposes places to swap an item with (E2-S7): same type, open during the item's slot,
 // not already in the trip, close to the previous stop.
-func (uc *ItineraryUseCases) SuggestAlternatives(ctx context.Context, tripID, token, itemID, lang string) (dto.SuggestionListDto, error) {
+func (uc *ItineraryUseCases) SuggestAlternatives(ctx context.Context, tripID string, caller Caller, itemID, lang string) (dto.SuggestionListDto, error) {
 	out := dto.SuggestionListDto{Items: []dto.PlaceSuggestionDto{}}
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+	a, err := uc.authorize(ctx, tripID, caller, needView)
 	if err != nil {
 		return out, err
 	}
+	trip := a.trip
 	current, err := uc.trips.GetItinerary(ctx, trip)
 	if err != nil {
 		return out, exceptions.ErrInternalServerError("Failed to load itinerary", err)

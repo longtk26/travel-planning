@@ -28,6 +28,8 @@ export function useTrip(tripId: string, lang: string, messages: TTripMessages, a
     queryKey: key,
     queryFn: ({ signal }) => fetchTrip(tripId, lang, signal),
     retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 2,
+    // A group trip changes under everyone's eyes (E5-S5): refresh every 10 s.
+    refetchInterval: (q) => (q.state.data?.access?.is_group ? 10_000 : false),
   });
 
   function onSuccess(next: TTripDetail) {

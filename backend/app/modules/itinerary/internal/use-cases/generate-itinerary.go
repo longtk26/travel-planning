@@ -24,11 +24,12 @@ type planOutcome struct {
 
 // GenerateItinerary builds the trip's plan (E2-S3): LLM proposal → scheduler → validator → repair, then a curated
 // template, then the heuristic planner. Locked items are kept. With day_index only that day is rebuilt (E2-S7).
-func (uc *ItineraryUseCases) GenerateItinerary(ctx context.Context, tripID, token string, in dto.GenerateDto) (dto.TripDetailDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) GenerateItinerary(ctx context.Context, tripID string, caller Caller, in dto.GenerateDto) (dto.TripDetailDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needEdit)
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
+	trip := a.trip
 	pc, err := uc.loadPlanningContext(ctx, trip)
 	if err != nil {
 		return dto.TripDetailDto{}, err
@@ -46,7 +47,7 @@ func (uc *ItineraryUseCases) GenerateItinerary(ctx context.Context, tripID, toke
 		if *in.DayIndex >= trip.Days {
 			return dto.TripDetailDto{}, exceptions.ErrBadRequest("day_index is outside the trip", nil)
 		}
-		return uc.regenerateDay(ctx, pc, current.Days, locked, *in.DayIndex, in.Lang)
+		return uc.regenerateDay(ctx, a, pc, current.Days, locked, *in.DayIndex, in.Lang)
 	}
 
 	out := uc.generate(ctx, pc, locked)
@@ -58,7 +59,7 @@ func (uc *ItineraryUseCases) GenerateItinerary(ctx context.Context, tripID, toke
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
-	return uc.tripDetail(ctx, trip, in.Lang)
+	return uc.detailFor(ctx, a, in.Lang)
 }
 
 func (uc *ItineraryUseCases) generate(ctx context.Context, pc *planningContext, locked [][]entity.Item) planOutcome {
@@ -171,7 +172,7 @@ func (uc *ItineraryUseCases) generateHeuristic(ctx context.Context, pc *planning
 }
 
 // regenerateDay rebuilds one day with fresh places, keeping its locked items and the rest of the trip.
-func (uc *ItineraryUseCases) regenerateDay(ctx context.Context, pc *planningContext, days []entity.Day, locked [][]entity.Item, d int, lang string) (dto.TripDetailDto, error) {
+func (uc *ItineraryUseCases) regenerateDay(ctx context.Context, a *tripAccess, pc *planningContext, days []entity.Day, locked [][]entity.Item, d int, lang string) (dto.TripDetailDto, error) {
 	exclude := map[string]bool{}
 	used := map[string]bool{}
 	for i, day := range days {
@@ -212,7 +213,7 @@ func (uc *ItineraryUseCases) regenerateDay(ctx context.Context, pc *planningCont
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
-	return uc.tripDetail(ctx, pc.trip, lang)
+	return uc.detailFor(ctx, a, lang)
 }
 
 // lockedItems returns the traveller's locked items per day.

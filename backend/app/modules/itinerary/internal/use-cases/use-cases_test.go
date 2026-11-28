@@ -15,7 +15,7 @@ import (
 
 func createTrip(t *testing.T, env *testEnv, mustVisit ...string) (string, string) {
 	t.Helper()
-	detail, token, err := env.uc.CreateTrip(context.Background(), dto.CreateTripDto{
+	detail, token, err := env.uc.CreateTrip(context.Background(), Caller{}, dto.CreateTripDto{
 		Destination: "dalat", StartDate: "2026-12-05", Days: 2, OriginCity: "hcm", PartySize: 4,
 		BudgetLevel: "mid", Pace: "balanced", Interests: []string{"nature"}, MustVisitPlaceIDs: mustVisit,
 	})
@@ -49,13 +49,13 @@ func TestTokenIsRequired(t *testing.T) {
 	env := newEnv(nil)
 	id, token := createTrip(t, env)
 	ctx := context.Background()
-	if _, err := env.uc.GetTrip(ctx, id, "", "vi"); status(err) != http.StatusNotFound {
+	if _, err := env.uc.GetTrip(ctx, id, Caller{}, "vi"); status(err) != http.StatusNotFound {
 		t.Fatalf("no token must look like a missing trip, got %v", err)
 	}
-	if _, err := env.uc.GetTrip(ctx, id, token+"x", "vi"); status(err) != http.StatusNotFound {
+	if _, err := env.uc.GetTrip(ctx, id, Caller{Token: token + "x"}, "vi"); status(err) != http.StatusNotFound {
 		t.Fatalf("a wrong token must look like a missing trip, got %v", err)
 	}
-	if _, err := env.uc.GetTrip(ctx, id, token, "vi"); err != nil {
+	if _, err := env.uc.GetTrip(ctx, id, Caller{Token: token}, "vi"); err != nil {
 		t.Fatalf("the right token opens the trip, got %v", err)
 	}
 	if env.trips.trips[id].EditTokenHash == token {
@@ -66,7 +66,7 @@ func TestTokenIsRequired(t *testing.T) {
 func TestWithoutLLMFallsBackToHeuristicAndLogs(t *testing.T) {
 	env := newEnv(nil)
 	id, token := createTrip(t, env)
-	detail, err := env.uc.GenerateItinerary(context.Background(), id, token, dto.GenerateDto{})
+	detail, err := env.uc.GenerateItinerary(context.Background(), id, Caller{Token: token}, dto.GenerateDto{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +91,7 @@ func TestTemplateIsPreferredOverHeuristic(t *testing.T) {
 		Items: []entity.TemplateItem{{Day: 1, Kind: "activity", PlaceID: &lake}, {Day: 2, Kind: "activity", PlaceID: &view}},
 	}}
 	id, token := createTrip(t, env)
-	detail, err := env.uc.GenerateItinerary(context.Background(), id, token, dto.GenerateDto{})
+	detail, err := env.uc.GenerateItinerary(context.Background(), id, Caller{Token: token}, dto.GenerateDto{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -128,7 +128,7 @@ func TestLLMPlanIsAcceptedAndCosted(t *testing.T) {
 		answer([]string{pPagoda, pLake}, []string{pView, pCafe}),
 	}})
 	id, token := createTrip(t, env)
-	detail, err := env.uc.GenerateItinerary(context.Background(), id, token, dto.GenerateDto{Lang: "en"})
+	detail, err := env.uc.GenerateItinerary(context.Background(), id, Caller{Token: token}, dto.GenerateDto{Lang: "en"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -156,7 +156,7 @@ func TestLLMRepairRoundFixesMissingMustVisit(t *testing.T) {
 		answer([]string{pLake, pPagoda}, []string{pView}), // repaired
 	}})
 	id, token := createTrip(t, env, pPagoda)
-	detail, err := env.uc.GenerateItinerary(context.Background(), id, token, dto.GenerateDto{})
+	detail, err := env.uc.GenerateItinerary(context.Background(), id, Caller{Token: token}, dto.GenerateDto{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -173,7 +173,7 @@ func TestLLMErrorFallsBack(t *testing.T) {
 		func(itineraryout.ProposalRequest) ([]itineraryout.ProposedDay, error) { return nil, errors.New("boom") },
 	}})
 	id, token := createTrip(t, env)
-	detail, err := env.uc.GenerateItinerary(context.Background(), id, token, dto.GenerateDto{})
+	detail, err := env.uc.GenerateItinerary(context.Background(), id, Caller{Token: token}, dto.GenerateDto{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -185,7 +185,7 @@ func TestLLMErrorFallsBack(t *testing.T) {
 func TestMustVisitClosedIsExplained(t *testing.T) {
 	env := newEnv(nil)
 	id, token := createTrip(t, env, pClosed)
-	detail, err := env.uc.GenerateItinerary(context.Background(), id, token, dto.GenerateDto{})
+	detail, err := env.uc.GenerateItinerary(context.Background(), id, Caller{Token: token}, dto.GenerateDto{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -198,7 +198,7 @@ func TestEditVersionsAndUndo(t *testing.T) {
 	env := newEnv(nil)
 	ctx := context.Background()
 	id, token := createTrip(t, env)
-	gen, _ := env.uc.GenerateItinerary(ctx, id, token, dto.GenerateDto{})
+	gen, _ := env.uc.GenerateItinerary(ctx, id, Caller{Token: token}, dto.GenerateDto{})
 
 	// Remove every item of day 2 and add a custom item.
 	save := dto.SaveItineraryDto{BaseVersion: gen.Trip.ItineraryVersion, Days: make([]dto.SaveDayDto, 2)}
@@ -210,25 +210,25 @@ func TestEditVersionsAndUndo(t *testing.T) {
 		save.Days[0].Items = append(save.Days[0].Items, s)
 	}
 	save.Days[1].Items = []dto.SaveItemDto{{Type: "custom", Title: "Free day", StartMin: 9 * 60, EndMin: 17 * 60}}
-	edited, err := env.uc.SaveItinerary(ctx, id, token, save)
+	edited, err := env.uc.SaveItinerary(ctx, id, Caller{Token: token}, save)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if edited.Trip.ItineraryVersion != 2 || len(edited.Days[1].Items) != 1 || edited.Days[1].Items[0].ID == "" {
 		t.Fatalf("want version 2 with the custom item, got %+v", edited.Days[1])
 	}
-	if _, err := env.uc.SaveItinerary(ctx, id, token, save); status(err) != http.StatusConflict {
+	if _, err := env.uc.SaveItinerary(ctx, id, Caller{Token: token}, save); status(err) != http.StatusConflict {
 		t.Fatalf("a stale base version must conflict, got %v", err)
 	}
 
-	undone, err := env.uc.RestoreVersion(ctx, id, token, 1, "vi")
+	undone, err := env.uc.RestoreVersion(ctx, id, Caller{Token: token}, 1, "vi")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if undone.Trip.ItineraryVersion != 3 || len(undone.Days[1].Items) != len(gen.Days[1].Items) {
 		t.Fatalf("undo restores version 1 as version 3, got v%d with %d items", undone.Trip.ItineraryVersion, len(undone.Days[1].Items))
 	}
-	versions, _ := env.uc.ListVersions(ctx, id, token)
+	versions, _ := env.uc.ListVersions(ctx, id, Caller{Token: token})
 	if len(versions.Items) != 3 || !versions.Items[0].Current || versions.Items[0].Reason != "restore" {
 		t.Fatalf("want 3 versions, newest current, got %+v", versions.Items)
 	}
@@ -238,7 +238,7 @@ func TestSaveRejectsPlacesOfOtherDestinations(t *testing.T) {
 	env := newEnv(nil)
 	id, token := createTrip(t, env)
 	other := "99999999-0000-0000-0000-000000000001"
-	_, err := env.uc.SaveItinerary(context.Background(), id, token, dto.SaveItineraryDto{
+	_, err := env.uc.SaveItinerary(context.Background(), id, Caller{Token: token}, dto.SaveItineraryDto{
 		Days: []dto.SaveDayDto{{Items: []dto.SaveItemDto{{Type: "activity", PlaceID: &other, StartMin: 600, EndMin: 660}}}, {}},
 	})
 	if status(err) != http.StatusBadRequest {

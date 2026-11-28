@@ -1,11 +1,20 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { placesSegment, planSegment, staySegment, transportSegment, tripsSegment } from "@/i18n/config";
+import {
+  costsSegment,
+  groupSegment,
+  joinSegment,
+  placesSegment,
+  planSegment,
+  staySegment,
+  transportSegment,
+  tripsSegment,
+} from "@/i18n/config";
 
 /**
  * Locale routing:
  * - `/en/...` is served as-is from `app/[lang]` with lang = en.
  * - Unprefixed paths are Vietnamese: rewritten to `/vi/...`, mapping the localized segments to their folders
- *   (`dia-diem` → `places`, `len-ke-hoach` → `plan`, `chuyen-di` → `trips`, `di-chuyen` → `transport`, `cho-o` → `stay`, under a
+ *   (`dia-diem` → `places`, `len-ke-hoach` → `plan`, `chuyen-di` → `trips`, `di-chuyen` → `transport`, `cho-o` → `stay`, `nhom` → `group`, `chi-phi` → `costs`, `tham-gia` → `join`, under a
  *   destination or a trip).
  * - `/vi/...` redirects to the unprefixed canonical URL.
  */
@@ -25,7 +34,10 @@ export function proxy(request: NextRequest) {
     segments[0] = "trips";
     if (segments[2] === transportSegment.vi) segments[2] = "transport";
     if (segments[2] === staySegment.vi) segments[2] = "stay";
+    if (segments[2] === groupSegment.vi) segments[2] = "group";
+    if (segments[2] === costsSegment.vi) segments[2] = "costs";
   }
+  if (segments[0] === joinSegment.vi) segments[0] = "join";
   if (segments[1] === placesSegment.vi) segments[1] = "places";
   if (segments[1] === transportSegment.vi) segments[1] = "transport";
   if (segments[1] === staySegment.vi) segments[1] = "stay";

@@ -30,6 +30,7 @@ export function tripStrings(dict: TDictionary) {
     },
     transport: transportStrings(dict),
     stay: stayStrings(dict),
+    group: { viewOnly: dict.group.viewOnly, openGroup: dict.group.openGroup, openCosts: dict.group.openCosts, membersCount: dict.group.membersCount },
     plan: {
       budgets: dict.plan.budgets,
       paces: dict.plan.paces,

@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/Container";
 import { LanguageSwitch, LanguageSwitchLink } from "@/components/LanguageSwitch";
 import { DesktopModeNav } from "@/components/SiteNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { AccountMenu } from "@/features/auth/components/AccountMenu";
 import type { TLocale } from "@/i18n/config";
 import type { TDictionary } from "@/i18n/get-dictionary";
 import { routes } from "@/i18n/routes";
@@ -67,6 +68,10 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
             }
           >
             <LanguageSwitch lang={lang} label={dict.nav.switchLanguage} ariaLabel={dict.nav.switchLanguageLabel} />
+          </Suspense>
+          {/* Reads the current URL (sign-in return path, ?auth=failed): request time only. */}
+          <Suspense fallback={<div className="size-8 rounded-full bg-muted" aria-hidden />}>
+            <AccountMenu lang={lang} strings={dict.auth} />
           </Suspense>
         </div>
       </Container>

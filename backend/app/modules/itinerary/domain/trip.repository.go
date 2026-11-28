@@ -32,6 +32,12 @@ type ITripRepository interface {
 	// UpdateSettings saves the wizard fields (party size, budget, pace, interests, must-visit, dates, times) and the
 	// transport choice (Epic 3) and the stay (Epic 4).
 	UpdateSettings(ctx context.Context, trip *entity.Trip) error
+	// ClaimOwner attaches an anonymous trip to an account (no-op when it already has an owner). Reports a change.
+	ClaimOwner(ctx context.Context, tripID, userID string) (bool, error)
+	// SetOwner moves the trip to another account (ownership transfer in a group).
+	SetOwner(ctx context.Context, tripID, userID string) error
+	// TripIDsOwnedBy lists the trips an account owns.
+	TripIDsOwnedBy(ctx context.Context, userID string) ([]string, error)
 	// GetItinerary returns the current items grouped by day (trip.Days entries, empty days included).
 	GetItinerary(ctx context.Context, trip *entity.Trip) (*entity.Itinerary, error)
 	// SaveItinerary replaces the items, bumps the trip's version, stores a copy and prunes old copies.

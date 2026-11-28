@@ -88,6 +88,45 @@ present), scaled per unit type; the UI labels them. Lists show no photos (each p
 to the place on Google Maps. The chosen stay's location is used for check-in/out legs and validation **in memory
 only**: it is stripped before the itinerary is saved and never sent to the browser.
 
+## Accounts (Google sign-in only)
+
+| Endpoint | Notes |
+|---|---|
+| `GET /api/v1/auth/google?next=/path` | Starts Google sign-in (authorization code + PKCE, state and nonce in a 10-minute httpOnly cookie) |
+| `GET /api/v1/auth/google/callback` | Google returns here: the ID token's issuer, audience, expiry and nonce are checked, the account is created or refreshed, a session cookie is set, and the browser goes back to `next` (`?auth=failed` on error) |
+| `GET /api/v1/auth/me` | `{user, google_enabled}`; `user` is null when signed out |
+| `POST /api/v1/auth/logout` | Revokes the session |
+
+Set `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` (a *Web application* OAuth client) and `APP_BASE_URL`; the
+client's authorised redirect URI must be `<APP_BASE_URL>/api/v1/auth/google/callback` (the browser reaches the API
+through the Next.js rewrite). Sessions live in the `tp_session` httpOnly cookie (Lax, Secure outside development):
+only the token's SHA-256 is stored; it rotates after `SESSION_ROTATE_HOURS` (the old token works 2 more minutes for
+parallel requests) and expires after `SESSION_MAX_AGE_DAYS` without use. Signing in while holding an anonymous trip's
+edit-token cookie attaches the trip to the account; from then on only the account (and its group's members) can open
+it.
+
+## Group trips (Epic 5)
+
+| Endpoint | Who | Notes |
+|---|---|---|
+| `POST /api/v1/trips/:id/group` | owner, signed in | Creates the group (owner = member M01) and a 14-day invite link |
+| `GET /api/v1/trips/:id/group` | members | Members, roles, codes, activity; the invite and members' emails for the owner only |
+| `PATCH /api/v1/trips/:id/group` | owner | `name`, `edit_permission` (`owner` \| `members`) |
+| `POST /api/v1/trips/:id/group/invite` | owner | `{action: regenerate \| revoke}` |
+| `POST /api/v1/trips/:id/group/members` | owner | `{email}`: an email with an account joins at once (Google name and photo); otherwise the member waits with a placeholder and is linked the first time that email signs in with Google. 409 when already in the group |
+| `PATCH /api/v1/trips/:id/group/members/:memberId` | owner | `{role: treasurer \| member}` (treasurer needs an account; one at a time) |
+| `POST /api/v1/trips/:id/group/members/:memberId/owner` | owner | Hands the trip over |
+| `DELETE /api/v1/trips/:id/group/members/:memberId?confirm=true` | owner, or self to leave | 409 without `confirm` when the member has cost notes; their lines stay |
+| `POST` / `DELETE /api/v1/trips/:id/group/members/:memberId/claim` | owner | Approve / reject a user's claim of a guest slot |
+| `GET /api/v1/invites/:code` | anyone | Invite preview (trip, owner, member count, guest names to claim) |
+| `POST /api/v1/invites/:code/join` | signed in | Join, or `{claim_member_id}` to claim a guest slot (pending until approved) |
+| `GET /api/v1/trips/:id/costs` | members | Cost notes, every member's bill, transfers, the itinerary's places, the E2-S8 estimate |
+| `POST` / `PUT` / `DELETE /api/v1/trips/:id/costs[/:noteId]` | members (edit: author, owner, treasurer) | `split_mode: equal` (participants, default all) or `exact` (shares must add up) |
+
+Every trip endpoint also returns `access` on the trip page (`role`, `can_edit`, `can_manage`, `is_group`): members see
+the plan and may edit it only when the owner chose "all members". Cost notes keep only the place id (its Google name
+is read live). Amounts are whole VND; an equal split's remainder goes 1 ₫ at a time to the first members by code.
+
 ## Google Places rules baked into the code
 
 - Only `google_place_id` is stored permanently. Other Google content lives in `place_google_snapshots` with

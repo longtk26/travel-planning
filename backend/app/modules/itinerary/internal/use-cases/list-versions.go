@@ -8,11 +8,12 @@ import (
 )
 
 // ListVersions returns the kept itinerary versions, newest first (E2-S6 history).
-func (uc *ItineraryUseCases) ListVersions(ctx context.Context, tripID, token string) (dto.VersionListDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) ListVersions(ctx context.Context, tripID string, caller Caller) (dto.VersionListDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needView)
 	if err != nil {
 		return dto.VersionListDto{}, err
 	}
+	trip := a.trip
 	versions, err := uc.trips.ListVersions(ctx, trip.ID)
 	if err != nil {
 		return dto.VersionListDto{}, exceptions.ErrInternalServerError("Failed to load versions", err)

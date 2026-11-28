@@ -15,7 +15,7 @@ import (
 
 // CreateTrip saves the wizard as a draft trip (E2-S1) and returns its edit token for the cookie.
 // Anonymous drafts are allowed; Epic 8 will attach them to an account on login.
-func (uc *ItineraryUseCases) CreateTrip(ctx context.Context, in dto.CreateTripDto) (dto.TripDetailDto, string, error) {
+func (uc *ItineraryUseCases) CreateTrip(ctx context.Context, caller Caller, in dto.CreateTripDto) (dto.TripDetailDto, string, error) {
 	dest, err := uc.catalog.FindPlanningDestination(ctx, in.Destination)
 	if errors.Is(err, discoveryin.ErrDestinationNotFound) {
 		return dto.TripDetailDto{}, "", exceptions.ErrNotFound("Destination not found", err)
@@ -62,10 +62,13 @@ func (uc *ItineraryUseCases) CreateTrip(ctx context.Context, in dto.CreateTripDt
 		return dto.TripDetailDto{}, "", exceptions.ErrInternalServerError("Failed to create trip", err)
 	}
 	trip.EditTokenHash = hash
+	if caller.SignedIn() {
+		trip.OwnerID = &caller.UserID // signed in: the trip belongs to the account (the token still opens it until then)
+	}
 	if err := uc.trips.Create(ctx, trip); err != nil {
 		return dto.TripDetailDto{}, "", exceptions.ErrInternalServerError("Failed to create trip", err)
 	}
-	detail, err := uc.tripDetail(ctx, trip, in.Lang)
+	detail, err := uc.detailFor(ctx, &tripAccess{trip: trip, owner: true}, in.Lang)
 	return detail, token, err
 }
 

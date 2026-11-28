@@ -191,3 +191,20 @@ func (r *TripRepository) FindVersion(ctx context.Context, tripID string, version
 	v := r.mapper.VersionModelToEntity(&row)
 	return &v, nil
 }
+
+func (r *TripRepository) ClaimOwner(ctx context.Context, tripID, userID string) (bool, error) {
+	res := r.conn(ctx).Model(&models.Trip{}).Where("id = ? AND owner_id IS NULL", tripID).
+		Updates(map[string]any{"owner_id": userID, "updated_at": gorm.Expr("now()")})
+	return res.RowsAffected == 1, res.Error
+}
+
+func (r *TripRepository) SetOwner(ctx context.Context, tripID, userID string) error {
+	return r.conn(ctx).Model(&models.Trip{}).Where("id = ?", tripID).
+		Updates(map[string]any{"owner_id": userID, "updated_at": gorm.Expr("now()")}).Error
+}
+
+func (r *TripRepository) TripIDsOwnedBy(ctx context.Context, userID string) ([]string, error) {
+	var ids []string
+	err := r.conn(ctx).Model(&models.Trip{}).Where("owner_id = ?", userID).Pluck("id", &ids).Error
+	return ids, err
+}

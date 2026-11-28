@@ -47,6 +47,17 @@ export type TTrip = {
   updated_at: string;
 };
 
+/** What the caller may do with the trip (Epic 5). */
+export type TAccess = {
+  role: "owner" | "treasurer" | "member";
+  can_edit: boolean;
+  can_manage: boolean;
+  is_group: boolean;
+  member_id?: string;
+  group_name?: string;
+  member_count: number;
+};
+
 /** The trip's transport choice (Epic 3). */
 export type TTransportChoice = {
   outbound_route_id: string | null;
@@ -180,6 +191,7 @@ export type TTripDetail = {
     buffer_min: number;
   };
   transport: TTripTransportInfo;
+  access: TAccess;
   stay: {
     available: boolean;
     selected: TStay | null;
@@ -199,6 +211,9 @@ export type TTripCard = {
   party_size: number;
   status: TTrip["status"];
   updated_at: string;
+  role: "owner" | "member";
+  is_group: boolean;
+  member_count: number;
 };
 
 export type TVersion = {

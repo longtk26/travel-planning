@@ -105,7 +105,9 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
   const { trip, days, violations, cost } = detail;
   const hasPlan = trip.itinerary_version > 0;
   const generatingAll = planner.generate.isPending && planner.generate.variables === undefined;
-  const busy = planner.isBusy;
+  // Group members may only look unless the owner lets everyone edit (Epic 5).
+  const canEdit = detail.access?.can_edit ?? true;
+  const busy = planner.isBusy || !canEdit;
   const day = days[planner.activeDay];
   const destinationName = trip.destination.name;
   const destinationSlug = lang === "en" ? trip.destination.slug_en : trip.destination.slug;
@@ -245,6 +247,12 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Info className="size-3.5 shrink-0" aria-hidden />
             {s.sources[trip.generated_source]}
+          </p>
+        )}
+        {!canEdit && (
+          <p className="flex items-center gap-1.5 rounded-xl border border-border bg-muted px-3.5 py-2.5 text-sm text-foreground">
+            <Info className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            {s.group.viewOnly}
           </p>
         )}
         {trip.notices.length > 0 && (

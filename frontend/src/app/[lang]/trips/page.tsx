@@ -38,6 +38,7 @@ async function Trips({ params }: Props) {
         people={dict.trip.people}
         loadError={dict.trip.loadError}
         retry={dict.trip.retry}
+        signIn={dict.auth.signIn}
       />
     </>
   );

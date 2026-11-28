@@ -240,6 +240,7 @@ type testEnv struct {
 	templates *fakeTemplates
 	logs      *fakeLogs
 	proposer  *fakeProposer
+	groups    *fakeGroups
 }
 
 func newEnv(proposer *fakeProposer) *testEnv {
@@ -248,8 +249,9 @@ func newEnv(proposer *fakeProposer) *testEnv {
 	}
 	env := &testEnv{trips: newFakeTrips(), templates: &fakeTemplates{}, logs: &fakeLogs{}, proposer: proposer}
 	n := 0
+	env.groups = newFakeGroups()
 	env.uc = &ItineraryUseCases{
-		trips: env.trips, templates: env.templates, logs: env.logs, catalog: newCatalog(), transport: newFakeTransport(), proposer: proposer,
+		trips: env.trips, groups: env.groups, templates: env.templates, logs: env.logs, catalog: newCatalog(), transport: newFakeTransport(), proposer: proposer,
 		tx: fakeTx{}, mapper: mapper.NewItineraryMapper(),
 		settings: Settings{GenerationTimeout: 20 * time.Second, RepairRounds: 2, KeepVersions: 20, InputUsdPerMT: 4, OutputUsdPerMT: 20},
 		logger:   zerolog.Nop(),
@@ -260,4 +262,32 @@ func newEnv(proposer *fakeProposer) *testEnv {
 		},
 	}
 	return env
+}
+
+func (f *fakeTrips) ClaimOwner(_ context.Context, tripID, userID string) (bool, error) {
+	t, ok := f.trips[tripID]
+	if !ok || t.OwnerID != nil {
+		return false, nil
+	}
+	u := userID
+	t.OwnerID = &u
+	return true, nil
+}
+
+func (f *fakeTrips) SetOwner(_ context.Context, tripID, userID string) error {
+	if t, ok := f.trips[tripID]; ok {
+		u := userID
+		t.OwnerID = &u
+	}
+	return nil
+}
+
+func (f *fakeTrips) TripIDsOwnedBy(_ context.Context, userID string) ([]string, error) {
+	var out []string
+	for id, t := range f.trips {
+		if t.OwnerID != nil && *t.OwnerID == userID {
+			out = append(out, id)
+		}
+	}
+	return out, nil
 }

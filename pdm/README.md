@@ -96,7 +96,7 @@ violate hard constraints** (opening hours, travel time). Recommended architectur
 1. **Map provider:** Google Maps for display (simplest ToS-wise, higher cost) vs. Goong/VietMap for maps and Google only for data (need to keep Google content off non-Google maps)?
 2. **Treasurer model:** OK that the group fund is the treasurer's **personal** bank account linked via their own SePay account? (Our recommendation; avoids licensing.) Does the treasurer pay for a SePay plan, or do we?
 3. **LLM provider** for itinerary generation and budget per plan generation.
-4. **Auth:** Google + phone OTP? Zalo login (very common in VN)?
+4. ~~**Auth:** Google + phone OTP? Zalo login (very common in VN)?~~ **Decided 2026-11-28: Google accounts only.**
 5. **Monetisation:** affiliate commissions (hotels/transport), premium plans, or free?
 6. MVP origin cities: HCMC + Hà Nội only?
 

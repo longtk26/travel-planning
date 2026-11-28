@@ -15,11 +15,12 @@ import (
 
 // GetTripTransport is the trip's transport page (E3-S1/S2/S3/S5): options for its origin, local estimates with
 // the itinerary's real distances, and the current choice.
-func (uc *ItineraryUseCases) GetTripTransport(ctx context.Context, tripID, token, lang string) (dto.TripTransportDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) GetTripTransport(ctx context.Context, tripID string, caller Caller, lang string) (dto.TripTransportDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needView)
 	if err != nil {
 		return dto.TripTransportDto{}, err
 	}
+	trip := a.trip
 	return uc.tripTransport(ctx, trip, normLang(lang))
 }
 
@@ -47,11 +48,12 @@ func (uc *ItineraryUseCases) tripTransport(ctx context.Context, trip *entity.Tri
 // SaveTripTransport stores the choice (E3-S1/S2/S5). The outbound route sets the day-1 arrival time and the
 // arrival transfer its length; the return route sets the last-day departure and the time needed to get there
 // and board. An existing itinerary is re-timed around them as a new version (undo restores the old one).
-func (uc *ItineraryUseCases) SaveTripTransport(ctx context.Context, tripID, token string, in dto.SaveTransportDto) (dto.TripTransportDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) SaveTripTransport(ctx context.Context, tripID string, caller Caller, in dto.SaveTransportDto) (dto.TripTransportDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needEdit)
 	if err != nil {
 		return dto.TripTransportDto{}, err
 	}
+	trip := a.trip
 	lang := normLang(in.Lang)
 	g := uc.guide(ctx, trip, lang)
 	if g == nil {

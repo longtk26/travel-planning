@@ -22,6 +22,7 @@ func NewItineraryModule() fx.Option {
 			func(uc *usecases.ItineraryUseCases) usecases.IItineraryUseCases { return uc },
 			func(uc *usecases.ItineraryUseCases) itineraryin.IItineraryJobs { return uc },
 			persistence.NewTripRepository,
+			persistence.NewGroupRepository,
 			persistence.NewTemplateRepository,
 			persistence.NewGenerationLogRepository,
 			llm.NewClaudeProposer,

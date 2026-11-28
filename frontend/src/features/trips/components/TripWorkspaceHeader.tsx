@@ -2,13 +2,13 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, BedDouble, CalendarDays, Compass, Route } from "lucide-react";
+import { ArrowLeft, BedDouble, CalendarDays, Compass, Receipt, Route, Users } from "lucide-react";
 import type { TLocale } from "@/i18n/config";
 import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { cn } from "@/lib/utils";
 
-export type TTripWorkspaceTab = "itinerary" | "transport" | "stay";
+export type TTripWorkspaceTab = "itinerary" | "transport" | "stay" | "group" | "costs";
 
 export type TWorkspaceStrings = {
   backToTrips: string;
@@ -30,7 +30,7 @@ type TripWorkspaceHeaderProps = {
 };
 
 /**
- * Shared Trip Workspace chrome across Itinerary, Transport, and Stay.
+ * Shared Trip Workspace chrome across Itinerary, Transport, Stay, Group and Costs.
  * Keeps users oriented inside their trip (back -> My trips, tabs -> trip sections)
  * while offering a clear, secondary escape hatch to explore the destination guide.
  */
@@ -53,6 +53,8 @@ export function TripWorkspaceHeader({
     ...(showStayTab
       ? [{ id: "stay" as const, href: routes.tripStay(lang, tripId), label: strings.tabs.stay, icon: BedDouble }]
       : []),
+    { id: "group", href: routes.tripGroup(lang, tripId), label: strings.tabs.group, icon: Users },
+    { id: "costs", href: routes.tripCosts(lang, tripId), label: strings.tabs.costs, icon: Receipt },
   ];
 
   return (
@@ -104,7 +106,7 @@ export function TripWorkspaceHeader({
         aria-label={title}
         className={cn(
           "grid gap-1 rounded-xl border border-border bg-muted/60 p-1 sm:inline-flex sm:w-fit",
-          tabs.length === 3 ? "grid-cols-3" : "grid-cols-2",
+          tabs.length === 5 ? "grid-cols-5" : "grid-cols-4",
         )}
       >
         {tabs.map(({ id, href, label, icon: Icon }) => {
@@ -115,14 +117,15 @@ export function TripWorkspaceHeader({
               href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none sm:h-9 sm:min-h-0 sm:px-4 sm:text-sm",
+                // Phones: icon over label so five sections fit one thumb-friendly row.
+                "inline-flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[0.68rem] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none sm:h-9 sm:min-h-0 sm:flex-row sm:gap-1.5 sm:px-4 sm:text-sm",
                 active
                   ? "bg-card text-foreground shadow-2xs"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
               <Icon className={cn("size-4 shrink-0", active ? "text-primary" : "text-muted-foreground")} aria-hidden />
-              <span className="truncate">{label}</span>
+              <span className="max-w-full truncate">{label}</span>
             </Link>
           );
         })}

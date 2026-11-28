@@ -26,10 +26,13 @@ func (a *App) Run() {
 	a.fxApp.Run()
 }
 
-func NewGinEngine() *gin.Engine {
+func NewGinEngine(sessions middlewares.SessionResolver, config *configs.Config) *gin.Engine {
 	gin := gin.Default()
 	gin.Use(middlewares.ErrorMiddleware())
 	gin.Use(middlewares.RateLimitMiddleware())
+	gin.Use(middlewares.Session(sessions, middlewares.SessionCookieSettings{
+		MaxAge: config.Auth.SessionMaxAge, Secure: config.Auth.CookieSecure,
+	}))
 	return gin
 }
 

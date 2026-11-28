@@ -43,7 +43,7 @@ export async function apiGet<TData>(path: string, signal?: AbortSignal): Promise
  * and stored automatically; page scripts never see it.
  */
 export async function apiSend<TData>(
-  method: "POST" | "PUT" | "PATCH",
+  method: "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
   body: unknown,
   signal?: AbortSignal,
@@ -52,8 +52,8 @@ export async function apiSend<TData>(
     method,
     signal,
     credentials: "same-origin",
-    headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify(body ?? {}),
+    headers: body === undefined ? { Accept: "application/json" } : { Accept: "application/json", "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!response.ok) throw await toApiError(response);
   return response.json() as Promise<TData>;

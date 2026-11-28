@@ -1,0 +1,38 @@
+import { apiGet, apiSend } from "@/lib/api-client";
+import type { TCostNoteInput, TCosts, TGroup, TInvitePreview, TJoinResult } from "../types";
+
+// Group trips (Epic 5): browser calls; the session cookie identifies the member.
+
+const trip = (id: string) => `/api/v1/trips/${encodeURIComponent(id)}`;
+
+export const fetchGroup = (tripId: string, lang: string, signal?: AbortSignal) =>
+  apiGet<TGroup>(`${trip(tripId)}/group?lang=${lang}`, signal);
+export const createGroup = (tripId: string, name: string, lang: string) =>
+  apiSend<TGroup>("POST", `${trip(tripId)}/group`, { name, lang });
+export const updateGroup = (tripId: string, body: { name?: string; edit_permission?: string }, lang: string) =>
+  apiSend<TGroup>("PATCH", `${trip(tripId)}/group`, { ...body, lang });
+export const inviteAction = (tripId: string, action: "regenerate" | "revoke", lang: string) =>
+  apiSend<TGroup>("POST", `${trip(tripId)}/group/invite`, { action, lang });
+export const addMember = (tripId: string, email: string, lang: string) =>
+  apiSend<TGroup>("POST", `${trip(tripId)}/group/members`, { email, lang });
+export const changeRole = (tripId: string, memberId: string, role: "treasurer" | "member", lang: string) =>
+  apiSend<TGroup>("PATCH", `${trip(tripId)}/group/members/${memberId}`, { role, lang });
+export const transferOwnership = (tripId: string, memberId: string, lang: string) =>
+  apiSend<TGroup>("POST", `${trip(tripId)}/group/members/${memberId}/owner?lang=${lang}`, {});
+export const removeMember = (tripId: string, memberId: string, confirm: boolean, lang: string) =>
+  apiSend<TGroup>("DELETE", `${trip(tripId)}/group/members/${memberId}?lang=${lang}${confirm ? "&confirm=true" : ""}`, undefined);
+export const resolveClaim = (tripId: string, memberId: string, approve: boolean, lang: string) =>
+  apiSend<TGroup>(approve ? "POST" : "DELETE", `${trip(tripId)}/group/members/${memberId}/claim?lang=${lang}`, {});
+
+export const fetchInvite = (code: string, lang: string, signal?: AbortSignal) =>
+  apiGet<TInvitePreview>(`/api/v1/invites/${encodeURIComponent(code)}?lang=${lang}`, signal);
+export const joinInvite = (code: string, claimMemberId: string | null) =>
+  apiSend<TJoinResult>("POST", `/api/v1/invites/${encodeURIComponent(code)}/join`, claimMemberId ? { claim_member_id: claimMemberId } : {});
+
+export const fetchCosts = (tripId: string, lang: string, signal?: AbortSignal) =>
+  apiGet<TCosts>(`${trip(tripId)}/costs?lang=${lang}`, signal);
+export const createCost = (tripId: string, body: TCostNoteInput) => apiSend<TCosts>("POST", `${trip(tripId)}/costs`, body);
+export const updateCost = (tripId: string, noteId: string, body: TCostNoteInput) =>
+  apiSend<TCosts>("PUT", `${trip(tripId)}/costs/${noteId}`, body);
+export const deleteCost = (tripId: string, noteId: string, lang: string) =>
+  apiSend<TCosts>("DELETE", `${trip(tripId)}/costs/${noteId}?lang=${lang}`, undefined);

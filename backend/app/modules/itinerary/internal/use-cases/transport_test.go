@@ -13,7 +13,7 @@ import (
 func planned(t *testing.T, env *testEnv) (string, string) {
 	t.Helper()
 	id, token := createTrip(t, env)
-	if _, err := env.uc.GenerateItinerary(context.Background(), id, token, dto.GenerateDto{}); err != nil {
+	if _, err := env.uc.GenerateItinerary(context.Background(), id, Caller{Token: token}, dto.GenerateDto{}); err != nil {
 		t.Fatal(err)
 	}
 	return id, token
@@ -42,7 +42,7 @@ func TestSaveTransportRetimesPlanAndPricesIntercity(t *testing.T) {
 	id, token := planned(t, env)
 	ctx := context.Background()
 
-	got, err := env.uc.SaveTripTransport(ctx, id, token, dto.SaveTransportDto{
+	got, err := env.uc.SaveTripTransport(ctx, id, Caller{Token: token}, dto.SaveTransportDto{
 		Outbound: &dto.RouteChoiceDto{RouteID: routeBus, DepartTime: "22:00"},
 		Return:   &dto.RouteChoiceDto{RouteID: routeFlight, DepartTime: "17:00"},
 	})
@@ -59,7 +59,7 @@ func TestSaveTransportRetimesPlanAndPricesIntercity(t *testing.T) {
 		t.Fatalf("re-timing the plan must save a new version, got %d", tr.ItineraryVersion)
 	}
 
-	detail, err := env.uc.GetTrip(ctx, id, token, "vi")
+	detail, err := env.uc.GetTrip(ctx, id, Caller{Token: token}, "vi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -97,7 +97,7 @@ func TestSaveTransportRejectsUnknownChoices(t *testing.T) {
 		{ArrivalTransfer: "taxi"},
 	}
 	for i, c := range cases {
-		if _, err := env.uc.SaveTripTransport(ctx, id, token, c); status(err) != http.StatusBadRequest {
+		if _, err := env.uc.SaveTripTransport(ctx, id, Caller{Token: token}, c); status(err) != http.StatusBadRequest {
 			t.Errorf("case %d: want 400, got %v", i, err)
 		}
 	}
@@ -107,10 +107,10 @@ func TestRentedScootersArePaidPerDayNotPerLeg(t *testing.T) {
 	env := newEnv(nil)
 	id, token := planned(t, env)
 	ctx := context.Background()
-	if _, err := env.uc.SaveTripTransport(ctx, id, token, dto.SaveTransportDto{LocalMode: "motorbike_rental"}); err != nil {
+	if _, err := env.uc.SaveTripTransport(ctx, id, Caller{Token: token}, dto.SaveTransportDto{LocalMode: "motorbike_rental"}); err != nil {
 		t.Fatal(err)
 	}
-	detail, err := env.uc.GetTrip(ctx, id, token, "vi")
+	detail, err := env.uc.GetTrip(ctx, id, Caller{Token: token}, "vi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -143,14 +143,14 @@ func TestChangingOriginOrTimeClearsStaleRoutes(t *testing.T) {
 	env := newEnv(nil)
 	id, token := createTrip(t, env)
 	ctx := context.Background()
-	if _, err := env.uc.SaveTripTransport(ctx, id, token, dto.SaveTransportDto{
+	if _, err := env.uc.SaveTripTransport(ctx, id, Caller{Token: token}, dto.SaveTransportDto{
 		Outbound: &dto.RouteChoiceDto{RouteID: routeFlight, DepartTime: "08:00"},
 		Return:   &dto.RouteChoiceDto{RouteID: routeBus, DepartTime: "21:00"},
 	}); err != nil {
 		t.Fatal(err)
 	}
 	depart := "16:00"
-	d, err := env.uc.UpdateTrip(ctx, id, token, dto.UpdateTripDto{DepartTime: &depart})
+	d, err := env.uc.UpdateTrip(ctx, id, Caller{Token: token}, dto.UpdateTripDto{DepartTime: &depart})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -158,7 +158,7 @@ func TestChangingOriginOrTimeClearsStaleRoutes(t *testing.T) {
 		t.Fatalf("a hand-set departure drops only the return route: %+v", d.Trip.Transport)
 	}
 	origin := "hanoi"
-	d, err = env.uc.UpdateTrip(ctx, id, token, dto.UpdateTripDto{OriginCity: &origin})
+	d, err = env.uc.UpdateTrip(ctx, id, Caller{Token: token}, dto.UpdateTripDto{OriginCity: &origin})
 	if err != nil {
 		t.Fatal(err)
 	}

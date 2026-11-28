@@ -12,11 +12,12 @@ import (
 
 // UpdateTrip changes trip settings. The itinerary is kept; the cost estimate and the validation follow the new
 // values (e.g. party size, budget, pace limits) and the traveller can regenerate.
-func (uc *ItineraryUseCases) UpdateTrip(ctx context.Context, tripID, token string, in dto.UpdateTripDto) (dto.TripDetailDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) UpdateTrip(ctx context.Context, tripID string, caller Caller, in dto.UpdateTripDto) (dto.TripDetailDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needEdit)
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
+	trip := a.trip
 	before := *trip
 	if in.StartDate != nil {
 		start, err := rules.ParseDate(*in.StartDate)
@@ -70,7 +71,7 @@ func (uc *ItineraryUseCases) UpdateTrip(ctx context.Context, tripID, token strin
 	if err := uc.trips.UpdateSettings(ctx, trip); err != nil {
 		return dto.TripDetailDto{}, exceptions.ErrInternalServerError("Failed to update trip", err)
 	}
-	return uc.tripDetail(ctx, trip, in.Lang)
+	return uc.detailFor(ctx, a, in.Lang)
 }
 
 // clearStaleTransport drops intercity choices that no longer match the trip (Epic 3): another departure city

@@ -95,6 +95,9 @@ type TripCardDto struct {
 	PartySize   int               `json:"party_size"`
 	Status      string            `json:"status"`
 	UpdatedAt   time.Time         `json:"updated_at"`
+	Role        string            `json:"role"` // owner | member (Epic 5)
+	IsGroup     bool              `json:"is_group"`
+	MemberCount int               `json:"member_count"`
 }
 
 type TripListDto struct {
@@ -180,6 +183,7 @@ type TripDetailDto struct {
 	Constraints ConstraintsDto       `json:"constraints"`
 	Transport   TripTransportInfoDto `json:"transport"`
 	Stay        TripStayInfoDto      `json:"stay"`
+	Access      AccessDto            `json:"access"`
 }
 
 type MealWindowDto struct {
@@ -193,4 +197,15 @@ type ConstraintsDto struct {
 	CheckInMin  int             `json:"check_in_min"`
 	CheckOutMin int             `json:"check_out_min"`
 	BufferMin   int             `json:"buffer_min"`
+}
+
+// AccessDto is what the caller may do with the trip (Epic 5).
+type AccessDto struct {
+	Role        string `json:"role"` // owner | treasurer | member
+	CanEdit     bool   `json:"can_edit"`
+	CanManage   bool   `json:"can_manage"`
+	IsGroup     bool   `json:"is_group"`
+	MemberID    string `json:"member_id,omitempty"`
+	GroupName   string `json:"group_name,omitempty"`
+	MemberCount int    `json:"member_count"`
 }

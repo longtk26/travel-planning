@@ -11,13 +11,14 @@ import (
 )
 
 // RestoreVersion makes an earlier version current again, as a new version (undo = restore current - 1).
-func (uc *ItineraryUseCases) RestoreVersion(ctx context.Context, tripID, token string, version int, lang string) (dto.TripDetailDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) RestoreVersion(ctx context.Context, tripID string, caller Caller, version int, lang string) (dto.TripDetailDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needEdit)
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
+	trip := a.trip
 	if version == trip.ItineraryVersion {
-		return uc.tripDetail(ctx, trip, lang)
+		return uc.detailFor(ctx, a, lang)
 	}
 	v, err := uc.trips.FindVersion(ctx, trip.ID, version)
 	if errors.Is(err, domain.ErrNotFound) {
@@ -41,5 +42,5 @@ func (uc *ItineraryUseCases) RestoreVersion(ctx context.Context, tripID, token s
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
-	return uc.tripDetail(ctx, trip, lang)
+	return uc.detailFor(ctx, a, lang)
 }

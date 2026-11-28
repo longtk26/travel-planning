@@ -2,6 +2,10 @@
 
 > Status: DRAFT · Priority: P0 · Depends on: Epic 5 (members), Epic 6 (fund transactions)
 
+> Note (2026-11-28): Epic 5 now ships the basic ledger: cost notes per place with equal / exact splits, optional payer,
+> member bills and suggested transfers (E5-S8, E5-S9). This epic extends it with the fund (Epic 6), drafts from bank
+> transactions, more split methods, VietQR settlement, history and export.
+
 ## Goal
 
 Record every trip expense — paid from the group fund **or** out of someone's own pocket — split it fairly, and show

@@ -52,6 +52,14 @@ func LoadConfig() *Config {
 			RefreshAfter:    time.Duration(min(getEnvInt("GOOGLE_DISCOVERY_REFRESH_DAYS", 25), maxSnapshotTTLDays-1)) * day,
 			ResultsPerQuery: min(getEnvInt("GOOGLE_DISCOVERY_RESULTS_PER_QUERY", 10), 20),
 		},
+		Auth: AuthConfig{
+			GoogleClientID:     getEnv("GOOGLE_OAUTH_CLIENT_ID", ""),
+			GoogleClientSecret: getEnv("GOOGLE_OAUTH_CLIENT_SECRET", ""),
+			AppBaseURL:         getEnv("APP_BASE_URL", "http://localhost:3000"),
+			SessionMaxAge:      time.Duration(getEnvInt("SESSION_MAX_AGE_DAYS", 30)) * day,
+			SessionRotateAfter: time.Duration(getEnvInt("SESSION_ROTATE_HOURS", 24)) * time.Hour,
+			CookieSecure:       getEnv("ENV", "development") != "development",
+		},
 		Accommodation: AccommodationConfig{
 			AgodaCID:   getEnv("AGODA_AFFILIATE_CID", ""),
 			BookingAID: getEnv("BOOKING_AFFILIATE_AID", ""),

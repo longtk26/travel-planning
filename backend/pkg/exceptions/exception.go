@@ -12,6 +12,9 @@ var (
 	ErrNotFound = func(message string, err error) *AppError {
 		return NewException(http.StatusNotFound, "NOT_FOUND", message, err)
 	}
+	ErrUnauthorized = func(message string, err error) *AppError {
+		return NewException(http.StatusUnauthorized, "UNAUTHORIZED", message, err)
+	}
 	ErrForbidden = func(message string, err error) *AppError {
 		return NewException(http.StatusForbidden, "FORBIDDEN", message, err)
 	}

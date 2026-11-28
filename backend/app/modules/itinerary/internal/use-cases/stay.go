@@ -143,11 +143,12 @@ func (uc *ItineraryUseCases) stayInfo(ctx context.Context, pc *planningContext, 
 
 // GetTripStay is the trip's "where to stay" page (E4-S1/S2/S3): areas ranked by the itinerary's travel, stays
 // ranked and priced for the group and nights, and the current choice.
-func (uc *ItineraryUseCases) GetTripStay(ctx context.Context, tripID, token string, in dto.StayFilterDto) (dto.TripStayDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) GetTripStay(ctx context.Context, tripID string, caller Caller, in dto.StayFilterDto) (dto.TripStayDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needView)
 	if err != nil {
 		return dto.TripStayDto{}, err
 	}
+	trip := a.trip
 	return uc.tripStay(ctx, trip, in)
 }
 
@@ -178,11 +179,12 @@ func (uc *ItineraryUseCases) tripStay(ctx context.Context, trip *entity.Trip, in
 
 // SaveTripStay stores the stay, the room split and, once booked, the price paid (E4-S2/S3/S4). The cost estimate
 // follows; check-in and check-out are placed at the stay when the trip page loads.
-func (uc *ItineraryUseCases) SaveTripStay(ctx context.Context, tripID, token string, in dto.SaveStayDto) (dto.TripStayDto, error) {
-	trip, err := uc.authorizeTrip(ctx, tripID, token)
+func (uc *ItineraryUseCases) SaveTripStay(ctx context.Context, tripID string, caller Caller, in dto.SaveStayDto) (dto.TripStayDto, error) {
+	a, err := uc.authorize(ctx, tripID, caller, needEdit)
 	if err != nil {
 		return dto.TripStayDto{}, err
 	}
+	trip := a.trip
 	choice := entity.StayChoice{}
 	if in.AccommodationID != nil {
 		if trip.Nights == 0 {
