@@ -23,6 +23,14 @@ type Trip struct {
 	MustVisitPlaceIDs jsonb.JSONB[[]string] `gorm:"column:must_visit_place_ids"`
 	ArriveMin         int
 	DepartMin         int
+	ArriveBlockMin    int
+	DepartBlockMin    int
+	OutboundRouteID   *string `gorm:"type:uuid"`
+	OutboundDepartMin *int
+	ReturnRouteID     *string `gorm:"type:uuid"`
+	ReturnDepartMin   *int
+	ArrivalTransfer   string
+	LocalMode         string
 	Status            string
 	ItineraryVersion  int
 	GeneratedSource   *string

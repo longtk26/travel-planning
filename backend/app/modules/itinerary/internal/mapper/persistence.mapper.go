@@ -18,6 +18,14 @@ func nonNil[T any](s []T) []T {
 	return s
 }
 
+// blockOrDefault keeps the DB check (15–360 min) for trips created before Epic 3 set the blocks.
+func blockOrDefault(v int) int {
+	if v <= 0 {
+		return 30
+	}
+	return min(max(v, 15), 360)
+}
+
 func (m *ItineraryMapper) TripToModel(t *entity.Trip) *models.Trip {
 	var source *string
 	if t.GeneratedSource != nil {
@@ -40,6 +48,14 @@ func (m *ItineraryMapper) TripToModel(t *entity.Trip) *models.Trip {
 		MustVisitPlaceIDs: jsonb.Of(nonNil(t.MustVisitPlaceIDs)),
 		ArriveMin:         t.ArriveMin,
 		DepartMin:         t.DepartMin,
+		ArriveBlockMin:    blockOrDefault(t.ArriveBlockMin),
+		DepartBlockMin:    blockOrDefault(t.DepartBlockMin),
+		OutboundRouteID:   t.Transport.OutboundRouteID,
+		OutboundDepartMin: t.Transport.OutboundDepartMin,
+		ReturnRouteID:     t.Transport.ReturnRouteID,
+		ReturnDepartMin:   t.Transport.ReturnDepartMin,
+		ArrivalTransfer:   t.Transport.ArrivalTransfer,
+		LocalMode:         t.Transport.LocalMode,
 		Status:            string(t.Status),
 		ItineraryVersion:  t.ItineraryVersion,
 		GeneratedSource:   source,
@@ -64,11 +80,18 @@ func (m *ItineraryMapper) TripModelToEntity(r *models.Trip) *entity.Trip {
 		MustVisitPlaceIDs: nonNil(r.MustVisitPlaceIDs.Data),
 		ArriveMin:         r.ArriveMin,
 		DepartMin:         r.DepartMin,
-		Status:            entity.TripStatus(r.Status),
-		ItineraryVersion:  r.ItineraryVersion,
-		Notices:           nonNil(r.Notices.Data),
-		CreatedAt:         r.CreatedAt,
-		UpdatedAt:         r.UpdatedAt,
+		ArriveBlockMin:    r.ArriveBlockMin,
+		DepartBlockMin:    r.DepartBlockMin,
+		Transport: entity.TransportChoice{
+			OutboundRouteID: r.OutboundRouteID, OutboundDepartMin: r.OutboundDepartMin,
+			ReturnRouteID: r.ReturnRouteID, ReturnDepartMin: r.ReturnDepartMin,
+			ArrivalTransfer: r.ArrivalTransfer, LocalMode: r.LocalMode,
+		},
+		Status:           entity.TripStatus(r.Status),
+		ItineraryVersion: r.ItineraryVersion,
+		Notices:          nonNil(r.Notices.Data),
+		CreatedAt:        r.CreatedAt,
+		UpdatedAt:        r.UpdatedAt,
 	}
 	if r.GeneratedSource != nil {
 		s := entity.GenerationSource(*r.GeneratedSource)

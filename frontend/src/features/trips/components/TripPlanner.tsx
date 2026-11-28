@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   ArrowLeft,
+  Route,
   CalendarDays,
   History,
   Info,
@@ -35,6 +36,7 @@ import { useTripPlanner } from "../hooks/use-trip-planner";
 import { noticeMessage, type TTripStrings } from "../strings";
 import type { TItineraryItem } from "../types";
 import { AddPlaceSheet } from "./AddPlaceSheet";
+import { TransportSummary } from "@/features/transport/components/TransportSummary";
 import { CostSummary } from "./CostSummary";
 import { DayTimeline } from "./DayTimeline";
 import { GeneratingPanel } from "./GeneratingPanel";
@@ -85,6 +87,8 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
   const day = days[planner.activeDay];
   const destinationName = trip.destination.name;
   const destinationSlug = lang === "en" ? trip.destination.slug_en : trip.destination.slug;
+  // Legs are booked in an app when the group gets around by ride-hailing (E3-S4).
+  const rideApps = detail.transport.local_mode === "ride_hailing" ? detail.transport.ride_apps : [];
 
   function actionsFor(dayIndex: number) {
     return (item: TItineraryItem) => ({
@@ -152,6 +156,12 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
                 </Button>
               </>
             )}
+            <Button asChild variant="outline" size="sm" className="h-9 rounded-lg">
+              <Link href={routes.tripTransport(lang, tripId)}>
+                <Route data-icon="inline-start" />
+                {s.actions.transport}
+              </Link>
+            </Button>
             <Button variant="outline" size="sm" className="h-9 rounded-lg" onClick={() => planner.setPanel("settings")} disabled={busy}>
               <Settings2 data-icon="inline-start" />
               {s.actions.settings}
@@ -241,6 +251,8 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
                     actionsFor={actionsFor(d.index)}
                     onReorder={(from, to) => planner.editor.reorder(d.index, from, to)}
                     onRegenerateDay={() => planner.runGenerate(d.index)}
+                    rideApps={rideApps}
+                    transportHref={routes.tripTransport(lang, tripId)}
                     strings={s}
                   />
                 )}
@@ -250,6 +262,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
 
           <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
             <ReviewPanel days={days} violations={violations} onJump={jump} strings={s} />
+            <TransportSummary detail={detail} lang={lang} strings={s.transport} />
             <CostSummary cost={cost} strings={s} />
             {detail.attribution && (
               <p className="text-xs text-muted-foreground">{t(s.attribution, { provider: detail.attribution.provider })}</p>

@@ -38,10 +38,28 @@ type PlaceDetails struct {
 	Types            []string // Text Search only
 }
 
+// BusinessDetails is a business found by name/category (Epic 3 rental providers), with contact data.
+// All of it is Google content: cache at most 30 days.
+type BusinessDetails struct {
+	PlaceID            string
+	DisplayName        string
+	FormattedAddress   string
+	NationalPhone      string
+	InternationalPhone string
+	Website            string
+	MapsURI            string
+	Rating             *float64
+	UserRatingCount    *int
+	BusinessStatus     *string
+	PrimaryType        string
+}
+
 type IGooglePlacesProvider interface {
 	Enabled() bool
 	// SearchText runs Text Search restricted to bounds and returns up to maxResults (1-20), best match first.
 	SearchText(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]PlaceDetails, error)
+	// SearchBusinesses is SearchText with a contact field mask (phone, website) instead of hours and photos.
+	SearchBusinesses(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]BusinessDetails, error)
 	// GetPlaceDetails uses the fixed sync field mask; returns ErrPlaceNotFound for unknown IDs.
 	GetPlaceDetails(ctx context.Context, googlePlaceID string) (*PlaceDetails, error)
 	// GetPhotoURI resolves a short-lived photo URL without exposing the API key.

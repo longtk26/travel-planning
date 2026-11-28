@@ -153,14 +153,19 @@ type CostInput struct {
 	Nights    int
 	Budget    entity.BudgetLevel
 	Items     []CostItem
-	Legs      []TravelLeg // group totals
+	Legs      []TravelLeg // group totals (0 for rented vehicles)
+	// Epic 3, group totals: the chosen intercity trips (nil = not chosen yet), per-day local transport (rented
+	// scooters, car with driver) and the arrival/departure transfers.
+	Intercity  *PriceRange
+	LocalFixed PriceRange
+	Transfers  PriceRange
 }
 
 type CostLine struct {
 	Category  CostCategory `json:"category"`
 	Total     PriceRange   `json:"total"`
 	PerPerson PriceRange   `json:"per_person"`
-	Included  bool         `json:"included"` // false = not estimated yet (intercity until Epic 3)
+	Included  bool         `json:"included"` // false = not estimated (intercity before the traveller picks one)
 }
 
 type CostBreakdown struct {
@@ -190,12 +195,14 @@ func EstimateCost(in CostInput) CostBreakdown {
 		t.Max += it.PerPerson.Max * party
 		totals[it.Category] = t
 	}
+	local := totals[CostLocal]
 	for _, leg := range in.Legs {
-		t := totals[CostLocal]
-		t.Min += leg.CostMinVnd
-		t.Max += leg.CostMaxVnd
-		totals[CostLocal] = t
+		local.Min += leg.CostMinVnd
+		local.Max += leg.CostMaxVnd
 	}
+	local.Min += in.LocalFixed.Min + in.Transfers.Min
+	local.Max += in.LocalFixed.Max + in.Transfers.Max
+	totals[CostLocal] = local
 	if in.Nights > 0 {
 		totals[CostAccommodation] = PriceRange{
 			Min: prices.RoomPerNight.Min * int64(rooms*in.Nights),
@@ -207,15 +214,21 @@ func EstimateCost(in CostInput) CostBreakdown {
 		sub.Min += r.Min
 		sub.Max += r.Max
 	}
+	// The buffer covers on-trip extras; intercity tickets are a known range and get none.
 	o := totals[CostOther]
 	o.Min += roundVnd(sub.Min * otherBufferPercent / 100)
 	o.Max += roundVnd(sub.Max * otherBufferPercent / 100)
 	totals[CostOther] = o
+	if in.Intercity != nil {
+		totals[CostIntercity] = *in.Intercity
+	}
 
-	out := CostBreakdown{PartySize: in.PartySize, Rooms: rooms, Nights: in.Nights,
-		Notes: []string{"intercity_not_included", "prices_estimated"}}
+	out := CostBreakdown{PartySize: in.PartySize, Rooms: rooms, Nights: in.Nights, Notes: []string{"prices_estimated"}}
+	if in.Intercity == nil {
+		out.Notes = []string{"intercity_not_included", "prices_estimated"}
+	}
 	for _, c := range CostCategories {
-		line := CostLine{Category: c, Included: c != CostIntercity}
+		line := CostLine{Category: c, Included: c != CostIntercity || in.Intercity != nil}
 		if line.Included {
 			t := totals[c]
 			line.Total = PriceRange{roundVnd(t.Min), roundVnd(t.Max)}

@@ -35,4 +35,10 @@ usage:
 templates:
 	go run ./cmd/cli seed-templates --file seeds/itinerary-templates.json
 
-.PHONY: run test db gorm-gen newmg up upto down downto seed import sync worker recompute usage templates
+# Transportation (Epic 3): curated routes/prices, then rental providers from Google
+transport:
+	go run ./cmd/cli seed-transport --file seeds/transport.json
+providers:
+	go run ./cmd/cli discover-providers $(if $(force),--force) $(if $(destination),--destination $(destination))
+
+.PHONY: run test db gorm-gen newmg up upto down downto seed import sync worker recompute usage templates transport providers

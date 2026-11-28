@@ -224,3 +224,34 @@ func TestReflowKeepsMealsInTheirWindow(t *testing.T) {
 		t.Fatalf("the departure is fixed, got %+v", out[2])
 	}
 }
+
+func TestFitTransportItemsMovesArrivalAndFlowsLaterItems(t *testing.T) {
+	c := DefaultConstraints(entity.PaceBalanced)
+	frame := DayFrame{Index: 0, Arrive: true, Start: 9 * 60, End: 21 * 60, ArriveBlock: 45, DepartBlock: DepartBlockMin}
+	place := "p1"
+	items := []entity.Item{
+		{ID: "a", Type: entity.ItemTransport, Kind: entity.KindArrive, StartMin: 7 * 60, EndMin: 7*60 + 30},
+		{ID: "b", Type: entity.ItemActivity, PlaceID: &place, StartMin: 7*60 + 45, EndMin: 8*60 + 45},
+		{ID: "c", Type: entity.ItemActivity, PlaceID: &place, StartMin: 15 * 60, EndMin: 16 * 60},
+	}
+	n := 0
+	out := FitTransportItems(items, frame, map[string]*entity.PlaceFacts{}, c, EstimateTravel(2), func() string { n++; return "new" })
+	if out[0].ID != "a" || out[0].StartMin != 9*60 || out[0].EndMin != 9*60+45 {
+		t.Fatalf("arrival = %+v", out[0])
+	}
+	if out[1].ID != "b" || out[1].StartMin < 9*60+45 || out[1].DurationMin() != 60 {
+		t.Fatalf("activity should follow the arrival keeping its length: %+v", out[1])
+	}
+	if n != 0 {
+		t.Fatal("an existing arrival must be reused")
+	}
+}
+
+func TestFitTransportItemsAddsMissingDeparture(t *testing.T) {
+	c := DefaultConstraints(entity.PaceBalanced)
+	frame := DayFrame{Index: 1, Depart: true, Start: 8 * 60, End: 16 * 60, ArriveBlock: ArriveBlockMin, DepartBlock: 130}
+	out := FitTransportItems(nil, frame, nil, c, EstimateTravel(2), func() string { return "d" })
+	if len(out) != 1 || out[0].Kind != entity.KindDepart || out[0].StartMin != 16*60-130 || out[0].EndMin != 16*60 {
+		t.Fatalf("departure = %+v", out)
+	}
+}

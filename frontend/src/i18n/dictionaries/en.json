@@ -329,7 +329,8 @@
       "dayRoute": "Day route in Google Maps",
       "dragHandle": "Drag to reorder",
       "moveUp": "Move up",
-      "moveDown": "Move down"
+      "moveDown": "Move down",
+      "transport": "Transport"
     },
     "saved": "Saved",
     "saveError": "Couldn't save: {message}",
@@ -394,7 +395,8 @@
       },
       "notes": {
         "intercity_not_included": "Bus or flight tickets there and back are not included.",
-        "prices_estimated": "Prices are ranges estimated from local data and your budget level."
+        "prices_estimated": "Prices are ranges estimated from local data and your budget level.",
+        "intercity_one_way": "Only one direction of intercity travel is chosen."
       },
       "notIncluded": "Not included",
       "rooms": "{rooms} rooms × {nights} nights"
@@ -469,5 +471,239 @@
       "completed": "Done"
     },
     "updated": "Updated {date}"
+  },
+  "transport": {
+    "metaTitle": "Getting to and around {name}",
+    "metaDescription": "How to get to {name} from Hồ Chí Minh City or Hà Nội: flights, buses and trains with times and prices, plus getting around and trusted rentals.",
+    "eyebrow": "Transport",
+    "title": "Getting to {name}",
+    "subtitle": "Ways to get there, what to do on arrival, how to get around and who to call.",
+    "seeTransport": "Getting there & around",
+    "seeTransportHint": "Buses, flights, trains, rentals and ride-hailing",
+    "sections": {
+      "intercity": "Getting there",
+      "arrival": "On arrival",
+      "local": "Getting around",
+      "rentals": "Rentals",
+      "apps": "Ride-hailing & taxis"
+    },
+    "origins": {
+      "hcm": "From Hồ Chí Minh City",
+      "hanoi": "From Hà Nội",
+      "other": "From another city"
+    },
+    "noRoutes": "We have no curated routes from this city yet.",
+    "otherOrigin": "Curated routes cover Hồ Chí Minh City and Hà Nội for now. Set your own arrival and departure times in the trip details.",
+    "modes": {
+      "flight": "Flight",
+      "sleeper_bus": "Sleeper bus",
+      "limousine": "Limousine van",
+      "train": "Train",
+      "ferry": "Ferry",
+      "combo": "Combined route"
+    },
+    "departures": "Typical departures",
+    "departuresBack": "Back from {name}",
+    "nextDay": "+1 day",
+    "plusDays": "+{n} days",
+    "onewayPerPerson": "per person, one way",
+    "pickup": "Board at",
+    "arriveAt": "Arrive at",
+    "operators": "Operators",
+    "pros": {
+      "cheapest": "Cheapest",
+      "fastest": "Fastest",
+      "saves_hotel_night": "Overnight: saves a hotel night",
+      "comfortable": "Comfortable",
+      "door_to_door": "Door-to-door pickup",
+      "scenic": "Scenic",
+      "frequent": "Frequent departures",
+      "city_center_dropoff": "Drops you in the center"
+    },
+    "cons": {
+      "long_ride": "Long ride",
+      "airport_transfer": "Airport transfer needed",
+      "book_ahead_peak": "Book ahead on holidays",
+      "few_departures": "Few departures",
+      "weather_dependent": "Weather dependent",
+      "winding_pass": "Winding mountain pass",
+      "transfer_needed": "Change or transfer needed"
+    },
+    "needsReview": "Indicative · not checked recently",
+    "verifiedOn": "Checked {date}",
+    "actions": {
+      "book": "Book",
+      "website": "Website",
+      "call": "Call",
+      "zalo": "Zalo",
+      "maps": "Maps",
+      "copy": "Copy message",
+      "copyVi": "Copy in Vietnamese",
+      "copied": "Message copied",
+      "copyFailed": "Could not copy; select the text instead"
+    },
+    "transferModes": {
+      "shuttle_bus": "Airport / shuttle bus",
+      "operator_shuttle": "Bus company's free transfer",
+      "taxi": "Taxi",
+      "ride_hailing": "Grab / ride-hailing",
+      "hotel_pickup": "Hotel pickup",
+      "walk": "Walk"
+    },
+    "pointKinds": {
+      "airport": "Airport",
+      "bus_station": "Bus station",
+      "train_station": "Train station",
+      "drop_off": "Drop-off",
+      "pier": "Pier"
+    },
+    "perVehicle": "per vehicle",
+    "perPerson": "per person",
+    "free": "Free",
+    "localModes": {
+      "motorbike_rental": "Rent scooters",
+      "ride_hailing": "Ride-hailing (Grab, Xanh SM, Be)",
+      "taxi": "Taxi",
+      "car_with_driver": "Car or van with driver"
+    },
+    "localModesShort": {
+      "motorbike_rental": "Scooters",
+      "ride_hailing": "Ride-hailing",
+      "taxi": "Taxi",
+      "car_with_driver": "Car with driver"
+    },
+    "vehicles": {
+      "bike": "motorbike taxi",
+      "motorbike": "scooter",
+      "car_4": "4-seat car",
+      "car_7": "7-seat car",
+      "van_16": "16-seat van",
+      "coach_29": "29-seat coach",
+      "coach_45": "45-seat coach"
+    },
+    "fleet": "{count} × {vehicle}",
+    "perDay": "/day",
+    "perKm": "/km",
+    "minFare": "min. {amount}",
+    "nationalPrice": "national average",
+    "requirements": {
+      "driving_licence_a1": "Motorbike licence (A1)",
+      "helmet": "Helmet",
+      "id_deposit": "ID or passport as deposit",
+      "cash_deposit": "Cash deposit",
+      "book_ahead": "Book a day ahead"
+    },
+    "warnings": {
+      "licence_helmet": "Riding needs a motorbike licence and a helmet; travel insurance may not cover you without one.",
+      "steep_passes": "Steep mountain passes: only for confident riders.",
+      "foggy_passes": "Fog on the passes, especially early morning and evening.",
+      "island_roads": "Unlit and partly unpaved roads outside town.",
+      "heavy_traffic": "Dense city traffic.",
+      "strong_sun": "Strong sun: cover up on long rides.",
+      "rainy_season": "Rainy season during your trip: carry a raincoat, roads get slippery.",
+      "long_rides": "Long distances every day for a scooter.",
+      "rain_surge": "Prices surge when it rains (rainy season).",
+      "weather_disruptions": "Storm season: plans may change at short notice."
+    },
+    "profileWarnings": {
+      "steep_passes": "Steep passes",
+      "foggy_passes": "Fog on passes",
+      "heavy_traffic": "Heavy traffic",
+      "flooding_rainy_season": "Floods in the rainy season",
+      "typhoon_season": "Typhoon season",
+      "long_distances": "Sights far apart",
+      "island_roads": "Rough island roads",
+      "strong_sun": "Strong sun"
+    },
+    "rainyMonths": "Rainy season: {months}",
+    "walkable": "The center is walkable",
+    "reasons": {
+      "group_size": "Your group is too big for scooters or one ride-hailing car",
+      "budget_fit": "Cheapest for a budget trip",
+      "freedom": "Go anywhere at your own pace",
+      "comfort": "Comfortable for a premium trip",
+      "many_stops": "A packed plan with many stops: the driver waits for you",
+      "no_vehicle_needed": "Nothing to rent or ride yourself",
+      "pay_per_ride": "Pay only for the rides you take",
+      "no_ride_hailing": "No ride-hailing app operates here"
+    },
+    "rentalTypes": {
+      "all": "All",
+      "motorbike_rental": "Scooter rental",
+      "car_with_driver": "Car with driver",
+      "car_rental": "Self-drive car"
+    },
+    "deliversToHotel": "Delivers to your hotel",
+    "deposit": "Deposit: {deposit}",
+    "rentalEmpty": "No rental shops listed here yet.",
+    "rentalsFromGoogle": "Shops found on Google Maps. Agree on price, deposit and insurance before you ride.",
+    "reviews": "{count} reviews",
+    "verified": "Verified",
+    "noApps": "No ride-hailing app operates here; use a taxi or hire a car.",
+    "openApp": "Open {app}",
+    "fareDisclaimer": "Estimated fare. The app shows the real price.",
+    "rideWith": "Book this ride",
+    "planCta": "Plan a trip with this",
+    "message": {
+      "rent": "Hi, I'd like to rent {vehicles} in {destination} from {from} to {to} for {people} people. Do you have them available, and what is the price?",
+      "rentGeneric": "Hi, I'd like to rent {vehicles} in {destination}. Do you have them available, and what is the price?",
+      "vehicles": {
+        "motorbike_rental": "{count} scooter(s)",
+        "car_with_driver": "a {vehicle} with driver",
+        "car_rental": "a self-drive car"
+      }
+    },
+    "trip": {
+      "metaTitle": "Trip transport",
+      "eyebrow": "Transport",
+      "title": "How you get there and around",
+      "subtitle": "Your choice sets the arrival and departure in your itinerary and adds the cost to the estimate.",
+      "backToTrip": "Back to the itinerary",
+      "outbound": "Getting there",
+      "return": "Getting back",
+      "departureTime": "Departure time",
+      "ownTime": "Other time",
+      "notChosen": "Not chosen yet",
+      "clear": "Clear",
+      "select": "Choose",
+      "selected": "Chosen",
+      "leavesDayBefore": "Leaves {date}, the day before",
+      "leavesDaysBefore": "Leaves {date}",
+      "arrives": "Arrives {time}",
+      "arrivesNextDay": "Arrives {time} next day",
+      "transferTitle": "From {point} to town",
+      "transferHint": "Pick how you get from the {kind} to your hotel. It becomes the first item of day 1.",
+      "local": "Getting around",
+      "localHint": "Estimated for {people} people over {days} days.",
+      "fromItinerary": "Distances from your itinerary: ~{km} km a day.",
+      "fromPace": "No itinerary yet: distances estimated from your pace.",
+      "recommended": "Recommended",
+      "wholeTrip": "Whole trip",
+      "rides": "{count} rides",
+      "save": "Save transport",
+      "saving": "Saving…",
+      "saved": "Transport saved",
+      "savedRetimed": "Transport saved. Day 1 and the last day now follow your arrival and departure.",
+      "saveError": "Could not save the transport. Try again.",
+      "unsaved": "Unsaved changes",
+      "otherOrigin": "Your trip starts from another city: set your arrival and departure times in Trip details. You can still choose how to get around.",
+      "summaryTitle": "Transport",
+      "summaryEmpty": "Choose how you get there and around for real times and costs.",
+      "summaryEdit": "Choose transport",
+      "summaryChange": "Change",
+      "summaryLocal": "Around: {mode}",
+      "summaryLocalDefault": "Around: ride-hailing (default)",
+      "rentalsTitle": "Contact a rental",
+      "rentalsHint": "The message is filled in with your dates and group.",
+      "discard": "Discard changes"
+    },
+    "item": {
+      "departs": "Departs {time}",
+      "departsDayBefore": "Departs {time} the day before",
+      "arrives": "arrives {time}",
+      "transfer": "{point} → town: {mode}, {duration}",
+      "transferBack": "Town → {point}: {mode}, {duration}, be there {lead} early",
+      "choose": "Choose your transport"
+    }
   }
 }

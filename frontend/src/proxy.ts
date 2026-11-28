@@ -1,11 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { placesSegment, planSegment, tripsSegment } from "@/i18n/config";
+import { placesSegment, planSegment, transportSegment, tripsSegment } from "@/i18n/config";
 
 /**
  * Locale routing:
  * - `/en/...` is served as-is from `app/[lang]` with lang = en.
  * - Unprefixed paths are Vietnamese: rewritten to `/vi/...`, mapping the localized segments to their folders
- *   (`dia-diem` → `places`, `len-ke-hoach` → `plan`, `chuyen-di` → `trips`).
+ *   (`dia-diem` → `places`, `len-ke-hoach` → `plan`, `chuyen-di` → `trips`, `di-chuyen` → `transport`, under a
+ *   destination or a trip).
  * - `/vi/...` redirects to the unprefixed canonical URL.
  */
 export function proxy(request: NextRequest) {
@@ -20,8 +21,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (segments[0] === tripsSegment.vi) segments[0] = "trips";
+  if (segments[0] === tripsSegment.vi) {
+    segments[0] = "trips";
+    if (segments[2] === transportSegment.vi) segments[2] = "transport";
+  }
   if (segments[1] === placesSegment.vi) segments[1] = "places";
+  if (segments[1] === transportSegment.vi) segments[1] = "transport";
   if (segments[1] === planSegment.vi) segments[1] = "plan";
   url.pathname = segments.length ? `/vi/${segments.join("/")}` : "/vi";
   return NextResponse.rewrite(url);

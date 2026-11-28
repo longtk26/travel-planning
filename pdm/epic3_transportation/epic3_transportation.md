@@ -1,6 +1,6 @@
 # Epic 3 — Transportation
 
-> Status: DRAFT · Priority: P0 (info + deep links), P2 (in-app booking) · Depends on: Epic 1, Epic 2
+> Status: IN PROGRESS · Priority: P0 (info + deep links), P2 (in-app booking) · Depends on: Epic 1, Epic 2 · Traveller side of S1–S5 built; admin CRUD deferred to Epic 8 (see [Deferred](#deferred-until-epic-8-admin)), S6 not started
 
 ## Goal
 
@@ -13,6 +13,26 @@ indicative prices and timing, and plug the chosen options into the itinerary and
 - **Local:** motorbike rental, car with driver / private car hire, ride-hailing (Grab, Xanh SM, Be), taxi, walking, jeep/tour rentals.
 - **In:** curated provider directory, recommendations by party size/budget, deep links, contact (phone/Zalo), price estimates.
 - **Out (MVP):** in-app ticket purchase — no public self-serve API found for Vexere; Grab/Xanh SM have no third-party booking API.
+
+## Key decisions / constraints
+
+- **Curated routes, discovered rental shops.** Intercity routes, arrival points and transfers are a curated seed
+  (`backend/seeds/transport.json`, 16 destinations × HCMC/Hà Nội). Small rental shops cannot be curated by hand without
+  inventing them, so motorbike rental, car-with-driver and self-drive providers are **discovered on Google** (3 Text
+  Search calls per destination per 25 days, same reservation and free-tier caps as places). Their Google name, phone
+  and rating are cached ≤ 30 days; shops without a phone, hotels, dealers and garages are skipped.
+- Curated nationwide operators (bus companies, airlines, railways, Vexere, Grab / Xanh SM / Be, Mai Linh / Vinasun)
+  carry public hotlines and websites only. All seed data ships unverified, so the UI labels it "indicative" until an
+  admin sets a verified date (Epic 8).
+- The trip's transport choice lives on the trip (itinerary module), which reads the transport module through a port.
+  The outbound route sets the day-1 arrival time and the arrival transfer the length of the arrival item; the return
+  route sets the departure and a block for transfer + boarding (flight 90 min, train/ferry 30, bus 20). An existing
+  itinerary is re-timed as a new version; a departure moved earlier is left for the validator to flag.
+- Local transport: ride-hailing and taxis are priced per leg (configurable per-km rates and minimum fares); rented
+  scooters and a car with driver per day (legs then cost nothing). Until the traveller picks, legs are priced as
+  ride-hailing (taxi where no app operates), as in Epic 2.
+- Ride-hailing deep links pass only the stop's **name**, never Google coordinates (Google content stays off
+  third-party maps). Grab gets an app link with store fallback; Xanh SM and Be fall back to their websites.
 
 ## Data model (draft)
 
@@ -79,3 +99,23 @@ indicative prices and timing, and plug the chosen options into the itinerary and
 **Acceptance criteria**
 - Investigate and sign partnership with Vexere (or operators directly) for API/affiliate.
 - Affiliate-tagged links track clicks and conversions where the partner supports it.
+
+---
+
+## Implementation notes (traveller side, built)
+
+- Backend module `transport` (`backend/app/modules/transport`): catalog and provider repositories, pure rules
+  (`domain/rules`: arrival math, 90-day review flag, local recommendation and fares, discovery filter, Zalo links),
+  public `GET /api/v1/destinations/:slug/transport`, CLI `seed-transport` and `discover-providers`. Port
+  `ITransportCatalog` is used by the itinerary module; Google search goes through discovery's `IBusinessSearch`.
+- Itinerary: `GET/PUT /api/v1/trips/:id/transport`, transport details on arrival/departure items, local mode on legs,
+  intercity/local/transfer costs in the estimate, stale route choices dropped when origin or times change by hand.
+- Frontend: public page `/<destination>/di-chuyen` (`/en/<slug>/transport`), trip page `/chuyen-di/<id>/di-chuyen`,
+  transport card and header link on the trip page, ride-app buttons and fare disclaimer on legs.
+- E3-S5's "hotel" end of the transfer is the town center until Epic 4 picks the stay.
+
+## Deferred until Epic 8 (admin)
+
+- **Admin CRUD** for providers, routes, arrival points and local prices with the "verified" badge and verified date
+  (E3-S1, E3-S3). Data is seeded from JSON until then; the 90-day review flag already works from `verified_at`.
+- Hiding or curating a Google-discovered rental shop (the `hidden` / `verified` columns exist).

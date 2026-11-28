@@ -19,6 +19,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/internal/mapper"
 	itineraryin "github.com/longtk26/travel-planning/backend/app/modules/itinerary/ports/in"
 	itineraryout "github.com/longtk26/travel-planning/backend/app/modules/itinerary/ports/out"
+	transportin "github.com/longtk26/travel-planning/backend/app/modules/transport/ports/in"
 	"github.com/longtk26/travel-planning/backend/configs"
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
 	"github.com/rs/zerolog"
@@ -36,6 +37,8 @@ type IItineraryUseCases interface {
 	ListVersions(ctx context.Context, tripID, token string) (dto.VersionListDto, error)
 	RestoreVersion(ctx context.Context, tripID, token string, version int, lang string) (dto.TripDetailDto, error)
 	SuggestAlternatives(ctx context.Context, tripID, token, itemID, lang string) (dto.SuggestionListDto, error)
+	GetTripTransport(ctx context.Context, tripID, token, lang string) (dto.TripTransportDto, error)
+	SaveTripTransport(ctx context.Context, tripID, token string, in dto.SaveTransportDto) (dto.TripTransportDto, error)
 }
 
 var (
@@ -61,6 +64,7 @@ type ItineraryUseCases struct {
 	templates domain.ITemplateRepository
 	logs      domain.IGenerationLogRepository
 	catalog   discoveryin.IPlaceCatalog
+	transport transportin.ITransportCatalog
 	proposer  itineraryout.IItineraryProposer
 	tx        transactor
 	mapper    *mapper.ItineraryMapper
@@ -75,6 +79,7 @@ func NewItineraryUseCases(
 	templates domain.ITemplateRepository,
 	logs domain.IGenerationLogRepository,
 	catalog discoveryin.IPlaceCatalog,
+	transport transportin.ITransportCatalog,
 	proposer itineraryout.IItineraryProposer,
 	tx *database.TransactionStruct,
 	m *mapper.ItineraryMapper,
@@ -86,6 +91,7 @@ func NewItineraryUseCases(
 		templates: templates,
 		logs:      logs,
 		catalog:   catalog,
+		transport: transport,
 		proposer:  proposer,
 		tx:        tx,
 		mapper:    m,

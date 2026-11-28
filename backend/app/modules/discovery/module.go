@@ -20,6 +20,7 @@ func NewDiscoveryModule() fx.Option {
 			func(uc *usecases.DiscoveryUseCases) usecases.IDiscoveryUseCases { return uc },
 			func(uc *usecases.DiscoveryUseCases) discoveryin.IDiscoveryJobs { return uc },
 			func(uc *usecases.DiscoveryUseCases) discoveryin.IPlaceCatalog { return uc },
+			func(uc *usecases.DiscoveryUseCases) discoveryin.IBusinessSearch { return uc },
 			persistence.NewDestinationRepository,
 			persistence.NewPlaceRepository,
 			persistence.NewGoogleUsageRepository,

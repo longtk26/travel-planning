@@ -8,6 +8,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/rules"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/dto"
+	transportin "github.com/longtk26/travel-planning/backend/app/modules/transport/ports/in"
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
 	"github.com/longtk26/travel-planning/backend/pkg/geo"
 )
@@ -41,11 +42,14 @@ func (uc *ItineraryUseCases) tripDetail(ctx context.Context, trip *entity.Trip, 
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
-	return uc.buildDetail(pc, itinerary.Days, normLang(lang)), nil
+	lang = normLang(lang)
+	return uc.buildDetail(pc, itinerary.Days, lang, uc.guide(ctx, trip, lang)), nil
 }
 
-func (uc *ItineraryUseCases) buildDetail(pc *planningContext, days []entity.Day, lang string) dto.TripDetailDto {
+// buildDetail is the trip page. guide may be nil (transport catalog unavailable): transport details are left out.
+func (uc *ItineraryUseCases) buildDetail(pc *planningContext, days []entity.Day, lang string, guide *transportin.Guide) dto.TripDetailDto {
 	trip := pc.trip
+	rt := resolveTransport(trip.Transport, guide)
 	out := dto.TripDetailDto{
 		Trip:       uc.tripDto(trip, pc, lang),
 		Days:       make([]dto.DayDto, 0, len(days)),
@@ -97,6 +101,9 @@ func (uc *ItineraryUseCases) buildDetail(pc *planningContext, days []entity.Day,
 				showsGoogle = showsGoogle || (place != nil && (place.Rating != nil || place.Location != nil))
 			}
 			item.NavigateURL = navigateURL(it, place)
+			if it.Type == entity.ItemTransport {
+				item.Transport = rt.itemTransport(it.Kind)
+			}
 
 			// Leg to the next located stop of the same day.
 			if i+1 < len(day.Items) {
@@ -118,9 +125,28 @@ func (uc *ItineraryUseCases) buildDetail(pc *planningContext, days []entity.Day,
 		out.Days = append(out.Days, dd)
 	}
 
+	// Local transport (E3-S2): ride-hailing and taxis are priced per leg above; rented scooters and a car with
+	// driver per day, from the recommendation computed with this itinerary's distances.
+	estimates := pc.recommendLocal(days)
+	effective := estimateFor(estimates, pc.localMode)
+	var localFixed rules.PriceRange
+	if effective != nil && !perLeg(pc.localMode) {
+		localFixed = rules.PriceRange{Min: effective.Total.Min, Max: effective.Total.Max}
+	}
 	out.Cost = rules.EstimateCost(rules.CostInput{
 		PartySize: trip.PartySize, Nights: trip.Nights, Budget: trip.BudgetLevel, Items: costItems, Legs: legs,
+		Intercity: rt.intercityCost(trip.PartySize), LocalFixed: localFixed, Transfers: rt.transferCost(pc.local, trip.PartySize),
 	})
+	if (rt.outbound == nil) != (rt.ret == nil) {
+		out.Cost.Notes = append(out.Cost.Notes, "intercity_one_way")
+	}
+	out.Transport = dto.TripTransportInfoDto{
+		LocalMode: pc.localMode, LocalChosen: trip.Transport.LocalMode != "" && trip.Transport.LocalMode == pc.localMode,
+		Local: effective, RideApps: []transportin.Provider{}, Taxis: []transportin.Provider{},
+	}
+	if guide != nil {
+		out.Transport.RideApps, out.Transport.Taxis = guide.RideApps, guide.Taxis
+	}
 	if showsGoogle {
 		out.Attribution = &dto.AttributionDto{Provider: "Google Maps", Required: true}
 	}
@@ -146,6 +172,7 @@ func (uc *ItineraryUseCases) tripDto(trip *entity.Trip, pc *planningContext, lan
 		Status:            string(trip.Status),
 		ItineraryVersion:  trip.ItineraryVersion,
 		Notices:           []dto.NoticeDto{},
+		Transport:         transportChoiceDto(trip, pc.localMode),
 		CreatedAt:         trip.CreatedAt,
 		UpdatedAt:         trip.UpdatedAt,
 	}

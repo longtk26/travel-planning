@@ -27,6 +27,11 @@ const (
 	searchFieldMask  = "places.id,places.displayName,places.formattedAddress,places.rating,places.userRatingCount," +
 		"places.regularOpeningHours,places.location,places.priceLevel,places.photos,places.businessStatus," +
 		"places.primaryType,places.types"
+	// Businesses (Epic 3 rental providers): contact fields instead of hours/photos; still the Text Search
+	// Enterprise SKU (phone, website and rating all sit in that tier).
+	businessFieldMask = "places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber," +
+		"places.internationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.rating,places.userRatingCount," +
+		"places.businessStatus,places.primaryType"
 	maxResponseBytes = 4 << 20
 )
 
@@ -71,7 +76,38 @@ func (c *PlacesClient) SearchText(ctx context.Context, query string, bounds enti
 	if !c.Enabled() {
 		return nil, out.ErrNotConfigured
 	}
-	body := map[string]any{
+	var resp struct {
+		Places []place `json:"places"`
+	}
+	if err := c.do(ctx, http.MethodPost, c.baseURL+"/places:searchText", searchFieldMask, c.searchBody(query, bounds, maxResults), &resp); err != nil {
+		return nil, err
+	}
+	results := make([]out.PlaceDetails, 0, len(resp.Places))
+	for _, p := range resp.Places {
+		results = append(results, p.toDetails(p.ID))
+	}
+	return results, nil
+}
+
+func (c *PlacesClient) SearchBusinesses(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]out.BusinessDetails, error) {
+	if !c.Enabled() {
+		return nil, out.ErrNotConfigured
+	}
+	var resp struct {
+		Places []place `json:"places"`
+	}
+	if err := c.do(ctx, http.MethodPost, c.baseURL+"/places:searchText", businessFieldMask, c.searchBody(query, bounds, maxResults), &resp); err != nil {
+		return nil, err
+	}
+	results := make([]out.BusinessDetails, 0, len(resp.Places))
+	for _, p := range resp.Places {
+		results = append(results, p.toBusiness())
+	}
+	return results, nil
+}
+
+func (c *PlacesClient) searchBody(query string, bounds entity.GeoBounds, maxResults int) map[string]any {
+	return map[string]any{
 		"textQuery":    query,
 		"languageCode": c.languageCode,
 		"regionCode":   "VN",
@@ -83,17 +119,6 @@ func (c *PlacesClient) SearchText(ctx context.Context, query string, bounds enti
 			},
 		},
 	}
-	var resp struct {
-		Places []place `json:"places"`
-	}
-	if err := c.do(ctx, http.MethodPost, c.baseURL+"/places:searchText", searchFieldMask, body, &resp); err != nil {
-		return nil, err
-	}
-	results := make([]out.PlaceDetails, 0, len(resp.Places))
-	for _, p := range resp.Places {
-		results = append(results, p.toDetails(p.ID))
-	}
-	return results, nil
 }
 
 func (c *PlacesClient) GetPlaceDetails(ctx context.Context, googlePlaceID string) (*out.PlaceDetails, error) {
@@ -226,6 +251,10 @@ type place struct {
 		Text string `json:"text"`
 	} `json:"displayName"`
 	FormattedAddress    string        `json:"formattedAddress"`
+	NationalPhone       string        `json:"nationalPhoneNumber"`
+	InternationalPhone  string        `json:"internationalPhoneNumber"`
+	WebsiteURI          string        `json:"websiteUri"`
+	GoogleMapsURI       string        `json:"googleMapsUri"`
 	PrimaryType         string        `json:"primaryType"`
 	Types               []string      `json:"types"`
 	Rating              *float64      `json:"rating"`
@@ -301,4 +330,23 @@ func (p place) toDetails(placeID string) out.PlaceDetails {
 		d.Photos = append(d.Photos, ref)
 	}
 	return d
+}
+
+func (p place) toBusiness() out.BusinessDetails {
+	b := out.BusinessDetails{
+		PlaceID:            p.ID,
+		FormattedAddress:   p.FormattedAddress,
+		NationalPhone:      p.NationalPhone,
+		InternationalPhone: p.InternationalPhone,
+		Website:            p.WebsiteURI,
+		MapsURI:            p.GoogleMapsURI,
+		Rating:             p.Rating,
+		UserRatingCount:    p.UserRatingCount,
+		BusinessStatus:     p.BusinessStatus,
+		PrimaryType:        p.PrimaryType,
+	}
+	if p.DisplayName != nil {
+		b.DisplayName = p.DisplayName.Text
+	}
+	return b
 }

@@ -5,6 +5,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/database"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary"
+	"github.com/longtk26/travel-planning/backend/app/modules/transport"
 	"github.com/longtk26/travel-planning/backend/app/modules/users"
 	"github.com/longtk26/travel-planning/backend/configs"
 	"go.uber.org/fx"
@@ -22,6 +23,7 @@ func coreOptions() fx.Option {
 		auth.NewAuthModule(),
 		users.NewUserModule(),
 		discovery.NewDiscoveryModule(),
+		transport.NewTransportModule(),
 		itinerary.NewItineraryModule(),
 		fx.NopLogger,
 	)

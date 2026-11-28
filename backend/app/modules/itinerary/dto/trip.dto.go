@@ -62,26 +62,27 @@ type NoticeDto struct {
 }
 
 type TripDto struct {
-	ID                string            `json:"id"`
-	Destination       DestinationRefDto `json:"destination"`
-	StartDate         string            `json:"start_date"`
-	EndDate           string            `json:"end_date"`
-	Days              int               `json:"days"`
-	Nights            int               `json:"nights"`
-	OriginCity        string            `json:"origin_city"`
-	PartySize         int               `json:"party_size"`
-	BudgetLevel       string            `json:"budget_level"`
-	Pace              string            `json:"pace"`
-	Interests         []string          `json:"interests"`
-	MustVisitPlaceIDs []string          `json:"must_visit_place_ids"`
-	ArriveTime        string            `json:"arrive_time"`
-	DepartTime        string            `json:"depart_time"`
-	Status            string            `json:"status"`
-	ItineraryVersion  int               `json:"itinerary_version"`
-	GeneratedSource   *string           `json:"generated_source"`
-	Notices           []NoticeDto       `json:"notices"`
-	CreatedAt         time.Time         `json:"created_at"`
-	UpdatedAt         time.Time         `json:"updated_at"`
+	ID                string             `json:"id"`
+	Destination       DestinationRefDto  `json:"destination"`
+	StartDate         string             `json:"start_date"`
+	EndDate           string             `json:"end_date"`
+	Days              int                `json:"days"`
+	Nights            int                `json:"nights"`
+	OriginCity        string             `json:"origin_city"`
+	PartySize         int                `json:"party_size"`
+	BudgetLevel       string             `json:"budget_level"`
+	Pace              string             `json:"pace"`
+	Interests         []string           `json:"interests"`
+	MustVisitPlaceIDs []string           `json:"must_visit_place_ids"`
+	ArriveTime        string             `json:"arrive_time"`
+	DepartTime        string             `json:"depart_time"`
+	Status            string             `json:"status"`
+	ItineraryVersion  int                `json:"itinerary_version"`
+	GeneratedSource   *string            `json:"generated_source"`
+	Notices           []NoticeDto        `json:"notices"`
+	Transport         TransportChoiceDto `json:"transport"`
+	CreatedAt         time.Time          `json:"created_at"`
+	UpdatedAt         time.Time          `json:"updated_at"`
 }
 
 type TripCardDto struct {
@@ -145,11 +146,12 @@ type ItemDto struct {
 	Place    *ItemPlaceDto `json:"place"`
 	Location *GeoPointDto  `json:"location"` // custom item pin
 	// The traveller's own per-person amounts (round-trip them when saving); Cost is what the UI shows.
-	CostMinVnd   *int64        `json:"cost_min_vnd"`
-	CostMaxVnd   *int64        `json:"cost_max_vnd"`
-	Cost         ItemCostDto   `json:"cost"`
-	TravelToNext *TravelLegDto `json:"travel_to_next"`
-	NavigateURL  string        `json:"navigate_url,omitempty"` // Google Maps directions deep link
+	CostMinVnd   *int64            `json:"cost_min_vnd"`
+	CostMaxVnd   *int64            `json:"cost_max_vnd"`
+	Cost         ItemCostDto       `json:"cost"`
+	TravelToNext *TravelLegDto     `json:"travel_to_next"`
+	NavigateURL  string            `json:"navigate_url,omitempty"` // Google Maps directions deep link
+	Transport    *ItemTransportDto `json:"transport"`              // arrival/departure with the chosen intercity transport
 }
 
 type DayDto struct {
@@ -168,12 +170,13 @@ type AttributionDto struct {
 
 // TripDetailDto is the trip page: settings, timeline, validation and cost (E2-S4/S5/S8).
 type TripDetailDto struct {
-	Trip        TripDto             `json:"trip"`
-	Days        []DayDto            `json:"days"`
-	Violations  []rules.Violation   `json:"violations"`
-	Cost        rules.CostBreakdown `json:"cost"`
-	Attribution *AttributionDto     `json:"attribution"`
-	Constraints ConstraintsDto      `json:"constraints"`
+	Trip        TripDto              `json:"trip"`
+	Days        []DayDto             `json:"days"`
+	Violations  []rules.Violation    `json:"violations"`
+	Cost        rules.CostBreakdown  `json:"cost"`
+	Attribution *AttributionDto      `json:"attribution"`
+	Constraints ConstraintsDto       `json:"constraints"`
+	Transport   TripTransportInfoDto `json:"transport"`
 }
 
 type MealWindowDto struct {

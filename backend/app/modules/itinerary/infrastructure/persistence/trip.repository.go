@@ -81,6 +81,14 @@ func (r *TripRepository) UpdateSettings(ctx context.Context, trip *entity.Trip) 
 		"must_visit_place_ids": row.MustVisitPlaceIDs,
 		"arrive_min":           row.ArriveMin,
 		"depart_min":           row.DepartMin,
+		"arrive_block_min":     row.ArriveBlockMin,
+		"depart_block_min":     row.DepartBlockMin,
+		"outbound_route_id":    row.OutboundRouteID,
+		"outbound_depart_min":  row.OutboundDepartMin,
+		"return_route_id":      row.ReturnRouteID,
+		"return_depart_min":    row.ReturnDepartMin,
+		"arrival_transfer":     row.ArrivalTransfer,
+		"local_mode":           row.LocalMode,
 		"updated_at":           gorm.Expr("now()"),
 	}).Error
 }

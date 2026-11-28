@@ -329,7 +329,8 @@
       "dayRoute": "Lộ trình ngày trên Google Maps",
       "dragHandle": "Kéo để sắp xếp lại",
       "moveUp": "Lên trên",
-      "moveDown": "Xuống dưới"
+      "moveDown": "Xuống dưới",
+      "transport": "Di chuyển"
     },
     "saved": "Đã lưu",
     "saveError": "Chưa lưu được: {message}",
@@ -394,7 +395,8 @@
       },
       "notes": {
         "intercity_not_included": "Chưa gồm vé xe/máy bay đi về.",
-        "prices_estimated": "Giá là khoảng ước tính từ dữ liệu địa phương và mức ngân sách."
+        "prices_estimated": "Giá là khoảng ước tính từ dữ liệu địa phương và mức ngân sách.",
+        "intercity_one_way": "Mới chọn phương tiện cho một chiều."
       },
       "notIncluded": "Chưa tính",
       "rooms": "{rooms} phòng × {nights} đêm"
@@ -469,5 +471,239 @@
       "completed": "Đã xong"
     },
     "updated": "Cập nhật {date}"
+  },
+  "transport": {
+    "metaTitle": "Đi {name} và di chuyển ở {name}",
+    "metaDescription": "Cách đi {name} từ TP.HCM hoặc Hà Nội: máy bay, xe khách, tàu hỏa với giờ chạy và giá vé, cùng cách di chuyển tại chỗ và chỗ thuê xe uy tín.",
+    "eyebrow": "Di chuyển",
+    "title": "Đi {name} thế nào",
+    "subtitle": "Các cách đến nơi, làm gì khi vừa tới, đi lại ra sao và liên hệ ai.",
+    "seeTransport": "Đi lại & di chuyển",
+    "seeTransportHint": "Xe khách, máy bay, tàu, thuê xe và gọi xe",
+    "sections": {
+      "intercity": "Cách đến",
+      "arrival": "Khi vừa tới",
+      "local": "Đi lại tại chỗ",
+      "rentals": "Thuê xe",
+      "apps": "Gọi xe & taxi"
+    },
+    "origins": {
+      "hcm": "Từ TP.HCM",
+      "hanoi": "Từ Hà Nội",
+      "other": "Từ thành phố khác"
+    },
+    "noRoutes": "Chưa có tuyến tham khảo từ thành phố này.",
+    "otherOrigin": "Hiện chỉ có tuyến tham khảo từ TP.HCM và Hà Nội. Bạn có thể tự đặt giờ đến và giờ về trong thông tin chuyến đi.",
+    "modes": {
+      "flight": "Máy bay",
+      "sleeper_bus": "Xe giường nằm",
+      "limousine": "Xe limousine",
+      "train": "Tàu hỏa",
+      "ferry": "Tàu cao tốc",
+      "combo": "Tuyến kết hợp"
+    },
+    "departures": "Giờ chạy thường có",
+    "departuresBack": "Chiều về từ {name}",
+    "nextDay": "+1 ngày",
+    "plusDays": "+{n} ngày",
+    "onewayPerPerson": "mỗi người, một chiều",
+    "pickup": "Lên xe tại",
+    "arriveAt": "Đến",
+    "operators": "Nhà xe, hãng",
+    "pros": {
+      "cheapest": "Rẻ nhất",
+      "fastest": "Nhanh nhất",
+      "saves_hotel_night": "Đi đêm: tiết kiệm một đêm khách sạn",
+      "comfortable": "Thoải mái",
+      "door_to_door": "Đón trả tận nơi",
+      "scenic": "Cảnh đẹp",
+      "frequent": "Nhiều chuyến",
+      "city_center_dropoff": "Trả khách ở trung tâm"
+    },
+    "cons": {
+      "long_ride": "Đi lâu",
+      "airport_transfer": "Cần di chuyển từ sân bay",
+      "book_ahead_peak": "Đặt sớm dịp lễ",
+      "few_departures": "Ít chuyến",
+      "weather_dependent": "Phụ thuộc thời tiết",
+      "winding_pass": "Đường đèo quanh co",
+      "transfer_needed": "Phải đổi xe hoặc trung chuyển"
+    },
+    "needsReview": "Tham khảo · chưa kiểm tra gần đây",
+    "verifiedOn": "Kiểm tra {date}",
+    "actions": {
+      "book": "Đặt vé",
+      "website": "Website",
+      "call": "Gọi",
+      "zalo": "Zalo",
+      "maps": "Bản đồ",
+      "copy": "Sao chép tin nhắn",
+      "copyVi": "Sao chép tiếng Việt",
+      "copied": "Đã sao chép tin nhắn",
+      "copyFailed": "Không sao chép được, hãy chọn và sao chép thủ công"
+    },
+    "transferModes": {
+      "shuttle_bus": "Xe buýt sân bay / đưa đón",
+      "operator_shuttle": "Xe trung chuyển miễn phí của nhà xe",
+      "taxi": "Taxi",
+      "ride_hailing": "Grab / ứng dụng gọi xe",
+      "hotel_pickup": "Khách sạn đón",
+      "walk": "Đi bộ"
+    },
+    "pointKinds": {
+      "airport": "Sân bay",
+      "bus_station": "Bến xe",
+      "train_station": "Ga tàu",
+      "drop_off": "Điểm trả khách",
+      "pier": "Bến tàu"
+    },
+    "perVehicle": "mỗi xe",
+    "perPerson": "mỗi người",
+    "free": "Miễn phí",
+    "localModes": {
+      "motorbike_rental": "Thuê xe máy",
+      "ride_hailing": "Gọi xe (Grab, Xanh SM, Be)",
+      "taxi": "Taxi",
+      "car_with_driver": "Thuê xe có tài xế"
+    },
+    "localModesShort": {
+      "motorbike_rental": "Xe máy",
+      "ride_hailing": "Gọi xe",
+      "taxi": "Taxi",
+      "car_with_driver": "Xe có tài xế"
+    },
+    "vehicles": {
+      "bike": "xe ôm công nghệ",
+      "motorbike": "xe máy",
+      "car_4": "xe 4 chỗ",
+      "car_7": "xe 7 chỗ",
+      "van_16": "xe 16 chỗ",
+      "coach_29": "xe 29 chỗ",
+      "coach_45": "xe 45 chỗ"
+    },
+    "fleet": "{count} × {vehicle}",
+    "perDay": "/ngày",
+    "perKm": "/km",
+    "minFare": "tối thiểu {amount}",
+    "nationalPrice": "giá trung bình cả nước",
+    "requirements": {
+      "driving_licence_a1": "Bằng lái xe máy (A1)",
+      "helmet": "Mũ bảo hiểm",
+      "id_deposit": "Đặt cọc CCCD hoặc hộ chiếu",
+      "cash_deposit": "Đặt cọc tiền mặt",
+      "book_ahead": "Đặt trước một ngày"
+    },
+    "warnings": {
+      "licence_helmet": "Lái xe máy cần bằng lái và đội mũ bảo hiểm; không có bằng, bảo hiểm du lịch có thể không chi trả.",
+      "steep_passes": "Đèo dốc: chỉ hợp với người lái vững tay.",
+      "foggy_passes": "Sương mù trên đèo, nhất là sáng sớm và chiều tối.",
+      "island_roads": "Đường ngoài thị trấn thiếu đèn, có đoạn chưa trải nhựa.",
+      "heavy_traffic": "Giao thông đông đúc.",
+      "strong_sun": "Nắng gắt: che chắn kỹ khi đi xa.",
+      "rainy_season": "Chuyến đi rơi vào mùa mưa: mang áo mưa, đường trơn.",
+      "long_rides": "Mỗi ngày đi quãng đường dài, mệt nếu đi xe máy.",
+      "rain_surge": "Giá tăng khi trời mưa (mùa mưa).",
+      "weather_disruptions": "Mùa bão: lịch trình có thể thay đổi đột xuất."
+    },
+    "profileWarnings": {
+      "steep_passes": "Đèo dốc",
+      "foggy_passes": "Sương mù trên đèo",
+      "heavy_traffic": "Giao thông đông",
+      "flooding_rainy_season": "Ngập mùa mưa",
+      "typhoon_season": "Mùa bão",
+      "long_distances": "Điểm tham quan xa nhau",
+      "island_roads": "Đường đảo khó đi",
+      "strong_sun": "Nắng gắt"
+    },
+    "rainyMonths": "Mùa mưa: {months}",
+    "walkable": "Trung tâm đi bộ được",
+    "reasons": {
+      "group_size": "Nhóm đông, không hợp xe máy hay một xe gọi",
+      "budget_fit": "Rẻ nhất cho chuyến tiết kiệm",
+      "freedom": "Tự do đi đâu tùy thích",
+      "comfort": "Thoải mái cho chuyến cao cấp",
+      "many_stops": "Lịch dày nhiều điểm: tài xế chờ bạn",
+      "no_vehicle_needed": "Không cần thuê hay tự lái xe",
+      "pay_per_ride": "Đi chuyến nào trả chuyến đó",
+      "no_ride_hailing": "Ở đây chưa có ứng dụng gọi xe"
+    },
+    "rentalTypes": {
+      "all": "Tất cả",
+      "motorbike_rental": "Thuê xe máy",
+      "car_with_driver": "Xe có tài xế",
+      "car_rental": "Ô tô tự lái"
+    },
+    "deliversToHotel": "Giao xe tận khách sạn",
+    "deposit": "Đặt cọc: {deposit}",
+    "rentalEmpty": "Chưa có cửa hàng cho thuê ở đây.",
+    "rentalsFromGoogle": "Cửa hàng tìm trên Google Maps. Thỏa thuận giá, tiền cọc và bảo hiểm trước khi nhận xe.",
+    "reviews": "{count} đánh giá",
+    "verified": "Đã xác minh",
+    "noApps": "Ở đây chưa có ứng dụng gọi xe; hãy dùng taxi hoặc thuê xe.",
+    "openApp": "Mở {app}",
+    "fareDisclaimer": "Giá ước tính. Giá thật hiển thị trong ứng dụng.",
+    "rideWith": "Đặt xe chặng này",
+    "planCta": "Lên kế hoạch với thông tin này",
+    "message": {
+      "rent": "Chào anh/chị, mình muốn thuê {vehicles} ở {destination} từ {from} đến {to} cho {people} người. Bên mình còn xe không, giá thuê bao nhiêu ạ?",
+      "rentGeneric": "Chào anh/chị, mình muốn thuê {vehicles} ở {destination}. Bên mình còn xe không, giá thuê bao nhiêu ạ?",
+      "vehicles": {
+        "motorbike_rental": "{count} xe máy",
+        "car_with_driver": "1 {vehicle} có tài xế",
+        "car_rental": "1 ô tô tự lái"
+      }
+    },
+    "trip": {
+      "metaTitle": "Di chuyển của chuyến đi",
+      "eyebrow": "Di chuyển",
+      "title": "Đi thế nào và đi lại ra sao",
+      "subtitle": "Lựa chọn của bạn sẽ đặt giờ đến, giờ về trong lịch trình và cộng chi phí vào dự toán.",
+      "backToTrip": "Quay lại lịch trình",
+      "outbound": "Chiều đi",
+      "return": "Chiều về",
+      "departureTime": "Giờ khởi hành",
+      "ownTime": "Giờ khác",
+      "notChosen": "Chưa chọn",
+      "clear": "Bỏ chọn",
+      "select": "Chọn",
+      "selected": "Đã chọn",
+      "leavesDayBefore": "Khởi hành {date}, trước một ngày",
+      "leavesDaysBefore": "Khởi hành {date}",
+      "arrives": "Đến nơi {time}",
+      "arrivesNextDay": "Đến nơi {time} hôm sau",
+      "transferTitle": "Từ {point} về trung tâm",
+      "transferHint": "Chọn cách đi từ {kind} về khách sạn. Đây sẽ là mục đầu tiên của ngày 1.",
+      "local": "Đi lại tại chỗ",
+      "localHint": "Ước tính cho {people} người trong {days} ngày.",
+      "fromItinerary": "Quãng đường theo lịch trình: khoảng {km} km mỗi ngày.",
+      "fromPace": "Chưa có lịch trình: quãng đường ước tính theo nhịp độ.",
+      "recommended": "Nên chọn",
+      "wholeTrip": "Cả chuyến",
+      "rides": "{count} chuyến",
+      "save": "Lưu lựa chọn",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu di chuyển",
+      "savedRetimed": "Đã lưu. Ngày 1 và ngày cuối đã theo giờ đến và giờ về của bạn.",
+      "saveError": "Không lưu được. Hãy thử lại.",
+      "unsaved": "Có thay đổi chưa lưu",
+      "otherOrigin": "Bạn đi từ thành phố khác: hãy đặt giờ đến và giờ về trong thông tin chuyến đi. Bạn vẫn có thể chọn cách đi lại tại chỗ.",
+      "summaryTitle": "Di chuyển",
+      "summaryEmpty": "Chọn cách đi và cách đi lại để có giờ giấc và chi phí sát thực tế.",
+      "summaryEdit": "Chọn phương tiện",
+      "summaryChange": "Thay đổi",
+      "summaryLocal": "Tại chỗ: {mode}",
+      "summaryLocalDefault": "Tại chỗ: gọi xe (mặc định)",
+      "rentalsTitle": "Liên hệ thuê xe",
+      "rentalsHint": "Tin nhắn đã điền sẵn ngày đi và số người.",
+      "discard": "Bỏ thay đổi"
+    },
+    "item": {
+      "departs": "Khởi hành {time}",
+      "departsDayBefore": "Khởi hành {time} hôm trước",
+      "arrives": "đến {time}",
+      "transfer": "{point} → trung tâm: {mode}, {duration}",
+      "transferBack": "Trung tâm → {point}: {mode}, {duration}, có mặt trước {lead}",
+      "choose": "Chọn phương tiện"
+    }
   }
 }

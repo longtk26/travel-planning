@@ -116,3 +116,15 @@ func (p *ItineraryPresenter) SuggestAlternatives(c *gin.Context) {
 	data, err := p.uc.SuggestAlternatives(c.Request.Context(), c.Param("id"), tripToken(c), c.Param("itemId"), query.Lang)
 	respond(c, http.StatusOK, data, err)
 }
+
+func (p *ItineraryPresenter) GetTripTransport(c *gin.Context) {
+	query, _ := pkg.GetQuery[dto.LangQueryDto](c)
+	data, err := p.uc.GetTripTransport(c.Request.Context(), c.Param("id"), tripToken(c), query.Lang)
+	respond(c, http.StatusOK, data, err)
+}
+
+func (p *ItineraryPresenter) SaveTripTransport(c *gin.Context) {
+	body := pkg.MustGetBody[dto.SaveTransportDto](c)
+	data, err := p.uc.SaveTripTransport(c.Request.Context(), c.Param("id"), tripToken(c), body)
+	respond(c, http.StatusOK, data, err)
+}

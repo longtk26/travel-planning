@@ -6,6 +6,7 @@ import (
 	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/rules"
+	transportin "github.com/longtk26/travel-planning/backend/app/modules/transport/ports/in"
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
 )
 
@@ -18,6 +19,8 @@ type planningContext struct {
 	constraints rules.Constraints
 	frames      []rules.DayFrame
 	travel      rules.TravelFunc
+	local       transportin.ILocalModel // nil when the transport catalog failed: built-in ride-hailing estimate
+	localMode   string                  // the trip's local mode, or the default (ride-hailing, else taxi)
 }
 
 // loadPlanningContext reads the destination's whole catalog (generation and swaps).
@@ -30,7 +33,7 @@ func (uc *ItineraryUseCases) loadPlanningContext(ctx context.Context, trip *enti
 	if err != nil {
 		return nil, exceptions.ErrInternalServerError("Failed to load places", err)
 	}
-	pc := newContext(trip, dest)
+	pc := newContext(trip, dest, uc.localModel(ctx, dest.ID))
 	for i := range list {
 		f := toFacts(&list[i])
 		pc.places[f.ID] = f
@@ -45,7 +48,7 @@ func (uc *ItineraryUseCases) loadReferencedContext(ctx context.Context, trip *en
 	if err != nil {
 		return nil, err
 	}
-	pc := newContext(trip, dest)
+	pc := newContext(trip, dest, uc.localModel(ctx, dest.ID))
 	if err := uc.addPlaces(ctx, pc, placeIDs); err != nil {
 		return nil, err
 	}
@@ -78,15 +81,73 @@ func (uc *ItineraryUseCases) addPlaces(ctx context.Context, pc *planningContext,
 	return nil
 }
 
-func newContext(trip *entity.Trip, dest discoveryin.PlanningDestination) *planningContext {
+// localModel loads the destination's local transport prices; a failure only degrades estimates, so it is logged.
+func (uc *ItineraryUseCases) localModel(ctx context.Context, destinationID string) transportin.ILocalModel {
+	if uc.transport == nil {
+		return nil
+	}
+	m, err := uc.transport.Local(ctx, destinationID)
+	if err != nil {
+		uc.logger.Warn().Err(err).Str("destination", destinationID).Msg("transport catalog unavailable: default travel estimates")
+		return nil
+	}
+	return m
+}
+
+func newContext(trip *entity.Trip, dest discoveryin.PlanningDestination, local transportin.ILocalModel) *planningContext {
 	c := rules.DefaultConstraints(trip.Pace)
-	return &planningContext{
+	pc := &planningContext{
 		trip:        trip,
 		destination: dest,
 		places:      map[string]*entity.PlaceFacts{},
 		constraints: c,
 		frames:      rules.BuildFrames(trip, c),
 		travel:      rules.EstimateTravel(trip.PartySize),
+		local:       local,
+	}
+	if local != nil {
+		pc.localMode = effectiveLocalMode(trip, local)
+		pc.travel = rules.NewTravel(legPricer(local, pc.localMode, trip.PartySize))
+	}
+	return pc
+}
+
+const (
+	localRideHailing = "ride_hailing"
+	localTaxi        = "taxi"
+)
+
+// effectiveLocalMode is the traveller's choice when it is available here, else ride-hailing (the plan's default
+// before a choice), else taxi where no ride-hailing app operates.
+func effectiveLocalMode(trip *entity.Trip, local transportin.ILocalModel) string {
+	for _, mode := range []string{trip.Transport.LocalMode, localRideHailing, localTaxi} {
+		if mode == "" {
+			continue
+		}
+		if _, _, ok := local.LegCost(mode, trip.PartySize, 1000); ok {
+			return mode
+		}
+	}
+	return localTaxi
+}
+
+// perLeg reports whether a local mode is paid per ride (otherwise per day: rented scooter, car with driver).
+func perLeg(mode string) bool { return mode == localRideHailing || mode == localTaxi }
+
+// legPricer prices legs with the transport catalog: rides pay a fare and wait for pickup, rented vehicles are free
+// per leg (their cost is per day) and leave at once.
+func legPricer(local transportin.ILocalModel, mode string, partySize int) rules.LegPricer {
+	return func(meters int) (rules.TravelMode, int, int64, int64) {
+		vehicle, cost, _ := local.LegCost(mode, partySize, meters)
+		travelMode := rules.ModeCar
+		if vehicle == "bike" || vehicle == "motorbike" {
+			travelMode = rules.ModeMotorbike
+		}
+		wait := 0
+		if perLeg(mode) {
+			wait = 5
+		}
+		return travelMode, wait, cost.Min, cost.Max
 	}
 }
 

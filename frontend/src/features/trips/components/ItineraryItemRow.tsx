@@ -35,6 +35,8 @@ import { t } from "@/i18n/translate";
 import { formatDuration, formatNumber, formatVndShort } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { TLocale } from "@/i18n/config";
+import Link from "next/link";
+import { TransportIcon } from "@/features/transport/components/TransportIcon";
 import { formatClock } from "../format";
 import { itemTitle, violationMessage, type TTripStrings } from "../strings";
 import type { TItineraryItem, TViolation } from "../types";
@@ -58,8 +60,54 @@ type ItineraryItemRowProps = {
   violations: TViolation[];
   actions: TItemActions;
   disabled: boolean;
+  /** Link to the trip's transport page, shown on arrival/departure items without a chosen transport. */
+  transportHref?: string;
   strings: TTripStrings;
 };
+
+/** Arrival / departure with the chosen intercity transport and the transfer (E3-S1/S5). */
+function TransportDetails({ item, href, strings: s }: { item: TItineraryItem; href?: string; strings: TTripStrings }) {
+  const tr = item.transport;
+  const ts = s.transport;
+  if (!tr) {
+    return href ? (
+      <Link href={href} className="text-xs font-semibold text-primary hover:text-primary/80">
+        {ts.item.choose} →
+      </Link>
+    ) : (
+      <p className="text-xs text-muted-foreground">{s.items.transportTbd}</p>
+    );
+  }
+  const arrive = item.kind === "arrive";
+  const head = [tr.title || ts.modes[tr.mode], tr.providers.slice(0, 2).join(", ")].filter(Boolean).join(" · ");
+  const when = arrive
+    ? `${t(tr.day_offset > 0 ? ts.item.departsDayBefore : ts.item.departs, { time: tr.depart_time })}, ${t(ts.item.arrives, { time: tr.arrive_time })}`
+    : t(ts.item.departs, { time: tr.depart_time });
+  const transfer =
+    tr.transfer && tr.point
+      ? t(arrive ? ts.item.transfer : ts.item.transferBack, {
+          point: tr.point.name,
+          mode: ts.transferModes[tr.transfer.mode].toLowerCase(),
+          duration: formatDuration(s.units, tr.transfer.minutes),
+          lead: formatDuration(s.units, tr.boarding_lead_min),
+        })
+      : null;
+  return (
+    <div className="mt-0.5 flex flex-col gap-0.5 text-xs leading-relaxed text-muted-foreground">
+      <span className="flex items-start gap-1.5 font-medium text-foreground">
+        <TransportIcon mode={tr.mode} className="mt-0.5 size-3.5 shrink-0" />
+        {head}
+      </span>
+      <span className="font-mono tabular-nums">{when}</span>
+      {transfer && <span>{transfer}</span>}
+      {href && (
+        <Link href={href} className="w-fit font-semibold text-primary hover:text-primary/80">
+          {ts.trip.summaryChange}
+        </Link>
+      )}
+    </div>
+  );
+}
 
 function ItemIcon({ item }: { item: TItineraryItem }) {
   const className = "size-4 text-primary";
@@ -86,6 +134,7 @@ export function ItineraryItemRow({
   violations,
   actions,
   disabled,
+  transportHref,
   strings: s,
 }: ItineraryItemRowProps) {
   const isSystem = item.type === "transport";
@@ -101,9 +150,7 @@ export function ItineraryItemRow({
   const subtitle =
     item.type === "accommodation"
       ? s.items.stayTbd
-      : item.type === "transport"
-        ? s.items.transportTbd
-        : item.place && !item.place.available
+      : item.place && !item.place.available
           ? s.items.unavailable
           : null;
 
@@ -141,6 +188,7 @@ export function ItineraryItemRow({
               )}
             </p>
             {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
+            {isSystem && <TransportDetails item={item} href={transportHref} strings={s} />}
             {item.note && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.note}</p>}
           </div>
 

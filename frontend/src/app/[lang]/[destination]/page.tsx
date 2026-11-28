@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, CloudRain, Compass, MapPin, Route, Sparkles, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, BusFront, CalendarDays, CloudRain, Compass, MapPin, Route, Sparkles, Wallet } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
 import { fetchDestinationOverview } from "@/features/destinations/api/destinations-api";
@@ -149,6 +149,12 @@ async function Overview({ params }: { params: Params }) {
                 <Link href={routes.places(lang, slug)}>
                   {dict.destination.seePlaces}
                   <ArrowRight data-icon="inline-end" />
+                </Link>
+              </Button>
+              <Button asChild variant="ghost" size="lg" className="h-11 rounded-xl px-4 text-sm font-semibold">
+                <Link href={routes.transport(lang, slug)} title={dict.transport.seeTransportHint}>
+                  <BusFront data-icon="inline-start" className="text-monsoon" />
+                  {dict.transport.seeTransport}
                 </Link>
               </Button>
             </div>

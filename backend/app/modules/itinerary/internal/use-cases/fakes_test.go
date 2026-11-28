@@ -249,7 +249,7 @@ func newEnv(proposer *fakeProposer) *testEnv {
 	env := &testEnv{trips: newFakeTrips(), templates: &fakeTemplates{}, logs: &fakeLogs{}, proposer: proposer}
 	n := 0
 	env.uc = &ItineraryUseCases{
-		trips: env.trips, templates: env.templates, logs: env.logs, catalog: newCatalog(), proposer: proposer,
+		trips: env.trips, templates: env.templates, logs: env.logs, catalog: newCatalog(), transport: newFakeTransport(), proposer: proposer,
 		tx: fakeTx{}, mapper: mapper.NewItineraryMapper(),
 		settings: Settings{GenerationTimeout: 20 * time.Second, RepairRounds: 2, KeepVersions: 20, InputUsdPerMT: 4, OutputUsdPerMT: 20},
 		logger:   zerolog.Nop(),

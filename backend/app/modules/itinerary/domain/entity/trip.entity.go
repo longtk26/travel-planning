@@ -66,8 +66,11 @@ type Trip struct {
 	Pace              Pace
 	Interests         []string
 	MustVisitPlaceIDs []string
-	ArriveMin         int // minute of day the group arrives on day 1 (Epic 3 will set it from the chosen transport)
-	DepartMin         int // minute of day the group leaves on the last day
+	ArriveMin         int // minute of day the group arrives on day 1 (set from the chosen intercity transport)
+	DepartMin         int // minute of day the intercity transport leaves on the last day
+	ArriveBlockMin    int // length of the day-1 arrival item: transfer from the arrival point (0 = default)
+	DepartBlockMin    int // length of the last-day departure item: transfer + boarding (0 = default)
+	Transport         TransportChoice
 	Status            TripStatus
 	ItineraryVersion  int // 0 = no itinerary yet
 	GeneratedSource   *GenerationSource
@@ -93,4 +96,20 @@ const (
 type Notice struct {
 	Code    string `json:"code"` // must_visit_closed | must_visit_no_time | must_visit_unknown
 	PlaceID string `json:"place_id,omitempty"`
+}
+
+// TransportChoice is what the traveller picked on the transport page (Epic 3). Routes are ids in the transport
+// catalog; an empty choice means "not decided" and the cost estimate leaves intercity out and prices local moves
+// as ride-hailing.
+type TransportChoice struct {
+	OutboundRouteID   *string
+	OutboundDepartMin *int // departure from the origin; may be the evening before day 1 (overnight)
+	ReturnRouteID     *string
+	ReturnDepartMin   *int   // departure from the destination on the last day
+	ArrivalTransfer   string // transfer mode at the arrival point; "" = the point's default
+	LocalMode         string // ride_hailing | taxi | motorbike_rental | car_with_driver; "" = not chosen
+}
+
+func (c TransportChoice) IsEmpty() bool {
+	return c.OutboundRouteID == nil && c.ReturnRouteID == nil && c.LocalMode == "" && c.ArrivalTransfer == ""
 }

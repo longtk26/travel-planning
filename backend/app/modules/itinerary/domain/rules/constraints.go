@@ -11,12 +11,12 @@ import (
 const (
 	MinutesPerDay = 24 * 60
 
-	ArriveBlockMin   = 30 // "arrive and freshen up" block on day 1
-	DepartBlockMin   = 30 // "head to the station" block on the last day
+	ArriveBlockMin   = 30 // default "arrive and freshen up" block on day 1 (Epic 3 sets the real transfer time)
+	DepartBlockMin   = 30 // default "head to the station" block on the last day (transfer + boarding with Epic 3)
 	CheckInBlockMin  = 30
 	CheckOutBlockMin = 15
 
-	DefaultArriveMin = 7 * 60  // sleeper bus / early flight, until Epic 3 provides the real time
+	DefaultArriveMin = 7 * 60  // sleeper bus / early flight, until the traveller picks their transport (Epic 3)
 	DefaultDepartMin = 18 * 60 // evening departure
 )
 
@@ -92,12 +92,16 @@ type DayFrame struct {
 	Depart   bool
 	CheckIn  bool
 	CheckOut bool
+	// ArriveBlock / DepartBlock: length of the arrival item (transfer to town) and of the departure item
+	// (transfer + boarding before the scheduled departure at End).
+	ArriveBlock int
+	DepartBlock int
 }
 
 // ActivityEnd is the latest minute an activity may end (before the departure block).
 func (f DayFrame) ActivityEnd() int {
 	if f.Depart {
-		return f.End - DepartBlockMin
+		return f.End - f.DepartBlock
 	}
 	return f.End
 }
@@ -106,8 +110,10 @@ func (f DayFrame) ActivityEnd() int {
 // the others follow the pace. Check-in is on day 1 and check-out on the last day when the trip has nights.
 func BuildFrames(trip *entity.Trip, c Constraints) []DayFrame {
 	frames := make([]DayFrame, trip.Days)
+	arriveBlock, departBlock := blockOr(trip.ArriveBlockMin, ArriveBlockMin), blockOr(trip.DepartBlockMin, DepartBlockMin)
 	for i := range frames {
-		f := DayFrame{Index: i, Date: trip.DayDate(i), Start: c.Pace.DayStart, End: c.Pace.DayEnd}
+		f := DayFrame{Index: i, Date: trip.DayDate(i), Start: c.Pace.DayStart, End: c.Pace.DayEnd,
+			ArriveBlock: arriveBlock, DepartBlock: departBlock}
 		if i == 0 {
 			f.Arrive = true
 			f.Start = trip.ArriveMin
@@ -120,11 +126,18 @@ func BuildFrames(trip *entity.Trip, c Constraints) []DayFrame {
 		}
 		// A departure earlier than the pace start (or an arrival after the pace end) still gets a usable frame.
 		if f.End <= f.Start {
-			f.End = min(f.Start+DepartBlockMin, MinutesPerDay-1)
+			f.End = min(f.Start+f.DepartBlock, MinutesPerDay-1)
 		}
 		frames[i] = f
 	}
 	return frames
+}
+
+func blockOr(v, fallback int) int {
+	if v > 0 {
+		return v
+	}
+	return fallback
 }
 
 // MealRequired reports whether a day frame should contain the meal: the frame covers the window
@@ -132,7 +145,7 @@ func BuildFrames(trip *entity.Trip, c Constraints) []DayFrame {
 func MealRequired(m MealWindow, f DayFrame) bool {
 	start := f.Start
 	if f.Arrive {
-		start += ArriveBlockMin
+		start += f.ArriveBlock
 	}
 	end := f.ActivityEnd()
 	return max(start, m.Start)+m.Duration <= min(end, m.End)

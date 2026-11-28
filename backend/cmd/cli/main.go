@@ -7,6 +7,8 @@
 //	go run ./cmd/cli recompute-scores [--destination da-lat]
 //	go run ./cmd/cli google-usage
 //	go run ./cmd/cli seed-templates --file seeds/itinerary-templates.json
+//	go run ./cmd/cli seed-transport --file seeds/transport.json
+//	go run ./cmd/cli discover-providers [--destination da-lat] [--force]
 package main
 
 import (
@@ -27,6 +29,8 @@ import (
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	itinerarydto "github.com/longtk26/travel-planning/backend/app/modules/itinerary/dto"
 	itineraryin "github.com/longtk26/travel-planning/backend/app/modules/itinerary/ports/in"
+	transportdto "github.com/longtk26/travel-planning/backend/app/modules/transport/dto"
+	transportin "github.com/longtk26/travel-planning/backend/app/modules/transport/ports/in"
 	"go.uber.org/fx"
 )
 
@@ -40,6 +44,8 @@ commands:
   recompute-scores   [--destination <slug>]   all destinations when omitted
   google-usage       this month's Google calls per SKU vs. the configured caps
   seed-templates     --file seeds/itinerary-templates.json   curated itinerary templates (needs discovered places)
+  seed-transport     --file seeds/transport.json   curated routes, arrival transfers, local prices, operators
+  discover-providers [--destination <slug>] [--force]   rental providers on Google (~3 calls per destination)
 `
 
 func main() {
@@ -67,7 +73,8 @@ func run(command string, args []string) error {
 	gin.SetMode(gin.ReleaseMode) // routes are registered by the shared container but never served
 	var jobs discoveryin.IDiscoveryJobs
 	var itineraryJobs itineraryin.IItineraryJobs
-	fxApp := app.BuildCLIContainer(fx.Populate(&jobs, &itineraryJobs))
+	var transportJobs transportin.ITransportJobs
+	fxApp := app.BuildCLIContainer(fx.Populate(&jobs, &itineraryJobs, &transportJobs))
 	if err := fxApp.Start(ctx); err != nil {
 		return err
 	}
@@ -88,7 +95,7 @@ func run(command string, args []string) error {
 		}
 		return printJSON(result)
 	case "sync-places":
-		return syncPlaces(ctx, jobs, *every)
+		return syncPlaces(ctx, jobs, transportJobs, *every)
 	case "recompute-scores":
 		if err := jobs.RecomputeScores(ctx, *destination); err != nil {
 			return err
@@ -103,6 +110,17 @@ func run(command string, args []string) error {
 		return printJSON(report)
 	case "seed-templates":
 		return seedTemplates(ctx, itineraryJobs, orDefault(*file, "seeds/itinerary-templates.json"))
+	case "seed-transport":
+		return seedTransport(ctx, transportJobs, orDefault(*file, "seeds/transport.json"))
+	case "discover-providers":
+		result, err := transportJobs.DiscoverProviders(ctx, *destination, *force)
+		if err != nil {
+			return err
+		}
+		if !result.Enabled {
+			fmt.Fprintln(os.Stderr, "GOOGLE_PLACES_API_KEY is not set: skipping rental provider discovery")
+		}
+		return printJSON(result)
 	default:
 		fmt.Fprint(os.Stderr, usage)
 		return fmt.Errorf("unknown command %q", command)
@@ -183,7 +201,27 @@ func importPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, destinat
 	return nil
 }
 
-func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, every time.Duration) error {
+func seedTransport(ctx context.Context, jobs transportin.ITransportJobs, path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	var seed transportdto.TransportSeedDto
+	dec := json.NewDecoder(f)
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&seed); err != nil {
+		return fmt.Errorf("parse %s: %w", path, err)
+	}
+	result, err := jobs.SeedTransport(ctx, seed)
+	if err != nil {
+		return err
+	}
+	return printJSON(result)
+}
+
+func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, transportJobs transportin.ITransportJobs, every time.Duration) error {
 	runOnce := func() error {
 		discovered, err := jobs.DiscoverPlaces(ctx, "", false)
 		switch {
@@ -200,7 +238,18 @@ func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, every time
 		if err != nil {
 			return err
 		}
-		return printJSON(result)
+		if err := printJSON(result); err != nil {
+			return err
+		}
+		// Rental providers (Epic 3): re-discovered before their 30-day snapshots expire.
+		providers, err := transportJobs.DiscoverProviders(ctx, "", false)
+		if err != nil {
+			return err
+		}
+		if providers.Enabled {
+			return printJSON(providers)
+		}
+		return nil
 	}
 	if every <= 0 {
 		return runOnce()

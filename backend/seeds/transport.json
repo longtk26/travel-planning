@@ -1,0 +1,5086 @@
+{
+  "providers": [
+    {
+      "slug": "futa-phuong-trang",
+      "type": "bus_operator",
+      "name": "Phương Trang (FUTA Bus Lines)",
+      "phone": "1900 6067",
+      "zalo": "",
+      "website": "https://futabus.vn",
+      "booking_url": "https://futabus.vn",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "thanh-buoi",
+      "type": "bus_operator",
+      "name": "Thành Bưởi",
+      "phone": "1900 6079",
+      "zalo": "",
+      "website": "https://thanhbuoi.com.vn",
+      "booking_url": "https://thanhbuoi.com.vn",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "vexere",
+      "type": "booking_platform",
+      "name": "Vexere",
+      "phone": "",
+      "zalo": "",
+      "website": "https://vexere.com",
+      "booking_url": "https://vexere.com",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "Sàn đặt vé xe khách, limousine của nhiều nhà xe.",
+        "en": "Marketplace for bus and limousine tickets from many operators."
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "vietnam-airlines",
+      "type": "airline",
+      "name": "Vietnam Airlines",
+      "phone": "1900 1100",
+      "zalo": "",
+      "website": "https://www.vietnamairlines.com",
+      "booking_url": "https://www.vietnamairlines.com",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "vietjet-air",
+      "type": "airline",
+      "name": "Vietjet Air",
+      "phone": "1900 1886",
+      "zalo": "",
+      "website": "https://www.vietjetair.com",
+      "booking_url": "https://www.vietjetair.com",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "bamboo-airways",
+      "type": "airline",
+      "name": "Bamboo Airways",
+      "phone": "1900 1166",
+      "zalo": "",
+      "website": "https://www.bambooairways.com",
+      "booking_url": "https://www.bambooairways.com",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "vietravel-airlines",
+      "type": "airline",
+      "name": "Vietravel Airlines",
+      "phone": "",
+      "zalo": "",
+      "website": "https://www.vietravelairlines.com",
+      "booking_url": "https://www.vietravelairlines.com",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "vietnam-railways",
+      "type": "train",
+      "name": "Đường sắt Việt Nam",
+      "phone": "",
+      "zalo": "",
+      "website": "https://dsvn.vn",
+      "booking_url": "https://dsvn.vn",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "Đặt vé tàu chính thức trên dsvn.vn.",
+        "en": "Official train tickets on dsvn.vn."
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "grab",
+      "type": "ride_hailing",
+      "name": "Grab",
+      "phone": "",
+      "zalo": "",
+      "website": "https://www.grab.com/vn/",
+      "booking_url": "",
+      "app_url": "grab://open?screenType=BOOKING&dropOffKeywords={name}",
+      "ios_store_url": "https://apps.apple.com/vn/app/grab-taxi-food-delivery/id647268330",
+      "android_store_url": "https://play.google.com/store/apps/details?id=com.grabtaxi.passenger",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "xanh-sm",
+      "type": "ride_hailing",
+      "name": "Xanh SM",
+      "phone": "",
+      "zalo": "",
+      "website": "https://www.xanhsm.com",
+      "booking_url": "",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "https://play.google.com/store/search?q=Xanh%20SM&c=apps",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "be",
+      "type": "ride_hailing",
+      "name": "Be",
+      "phone": "",
+      "zalo": "",
+      "website": "https://be.com.vn",
+      "booking_url": "",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "https://play.google.com/store/search?q=be%20dat%20xe&c=apps",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "mai-linh-taxi",
+      "type": "taxi",
+      "name": "Taxi Mai Linh",
+      "phone": "1055",
+      "zalo": "",
+      "website": "https://mailinh.vn",
+      "booking_url": "",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    },
+    {
+      "slug": "vinasun-taxi",
+      "type": "taxi",
+      "name": "Taxi Vinasun",
+      "phone": "028 3827 2727",
+      "zalo": "",
+      "website": "https://www.vinasuntaxi.com",
+      "booking_url": "",
+      "app_url": "",
+      "ios_store_url": "",
+      "android_store_url": "",
+      "note": {
+        "vi": "",
+        "en": ""
+      },
+      "verified_at": null
+    }
+  ],
+  "destinations": [
+    {
+      "destination": "ha-noi",
+      "profile": {
+        "warnings": [
+          "heavy_traffic",
+          "flooding_rainy_season"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "walkable_center": true,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "be",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Phố cổ và hồ Hoàn Kiếm đi bộ được; đi xa hơn nên gọi xe công nghệ thay vì vẫy taxi ngoài đường.",
+          "en": "The Old Quarter and Hoan Kiem Lake are walkable; for longer hops book a ride-hailing app rather than hailing taxis."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "han-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "lat": 21.221,
+          "lng": 105.807,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 45,
+              "price_min_vnd": 250000,
+              "price_max_vnd": 350000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Giá cao hơn giờ cao điểm và khi mưa.",
+                "en": "Higher at rush hour and in the rain."
+              }
+            },
+            {
+              "mode": "shuttle_bus",
+              "minutes": 60,
+              "price_min_vnd": 40000,
+              "price_max_vnd": 50000,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe buýt 86 chạy về phố cổ và ga Hà Nội.",
+                "en": "Bus 86 runs to the Old Quarter and Hanoi Station."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 45,
+              "price_min_vnd": 300000,
+              "price_max_vnd": 400000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Dùng quầy taxi chính thức trong sân bay.",
+                "en": "Use the official taxi rank inside the terminal."
+              }
+            }
+          ]
+        },
+        {
+          "code": "ha-noi-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Hà Nội",
+            "en": "Hanoi Station"
+          },
+          "lat": 21.024,
+          "lng": 105.841,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 70000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Khoảng 2 km đến phố cổ.",
+                "en": "About 2 km to the Old Quarter."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-ha-noi-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 130,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 1200000,
+          "price_max_vnd": 3500000,
+          "arrival_point": "han-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-ha-noi-train",
+          "origin": "hcm",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1980,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:00",
+            "21:00"
+          ],
+          "departures_back": [
+            "06:00",
+            "19:30",
+            "22:15"
+          ],
+          "price_min_vnd": 900000,
+          "price_max_vnd": 2000000,
+          "arrival_point": "ha-noi-station",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "scenic",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "Tàu Thống Nhất chạy hơn 30 giờ; chọn khoang giường nằm 4 chỗ.",
+            "en": "The Reunification train takes over 30 hours; pick a 4-berth sleeper cabin."
+          }
+        }
+      ]
+    },
+    {
+      "destination": "ha-long",
+      "profile": {
+        "warnings": [
+          "typhoon_season",
+          "long_distances"
+        ],
+        "rainy_months": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "walkable_center": false,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Du thuyền xuất phát từ cảng Tuần Châu hoặc Bãi Cháy; nhiều tour vịnh có xe đón tận khách sạn.",
+          "en": "Cruises leave from Tuan Chau or Bai Chay harbours; many bay tours include hotel pickup."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "bai-chay-drop",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Điểm trả khách limousine Bãi Cháy",
+            "en": "Bai Chay limousine drop-off"
+          },
+          "lat": 20.955,
+          "lng": 107.045,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Nhiều xe trả tận khách sạn ở Bãi Cháy.",
+                "en": "Many vans drop off right at Bai Chay hotels."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 15,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "bai-chay-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe Bãi Cháy",
+            "en": "Bai Chay Bus Station"
+          },
+          "lat": 20.963,
+          "lng": 107.016,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 15,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 120000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 15,
+              "price_min_vnd": 70000,
+              "price_max_vnd": 150000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "vdo-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Vân Đồn",
+            "en": "Van Don Airport (VDO)"
+          },
+          "lat": 21.118,
+          "lng": 107.414,
+          "transfers": [
+            {
+              "mode": "shuttle_bus",
+              "minutes": 70,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe buýt sân bay chạy theo giờ chuyến bay, nên kiểm tra trước.",
+                "en": "The airport bus follows flight times; check before you land."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 60,
+              "price_min_vnd": 600000,
+              "price_max_vnd": 900000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "hotel_pickup",
+              "minutes": 60,
+              "price_min_vnd": 600000,
+              "price_max_vnd": 1000000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hanoi-ha-long-limousine",
+          "origin": "hanoi",
+          "mode": "limousine",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 150,
+          "departures_out": [
+            "06:00",
+            "08:00",
+            "10:00",
+            "13:00",
+            "15:30",
+            "18:00"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:00",
+            "12:00",
+            "14:30",
+            "17:00"
+          ],
+          "price_min_vnd": 230000,
+          "price_max_vnd": 350000,
+          "arrival_point": "bai-chay-drop",
+          "pickup": {
+            "vi": "Đón tại khách sạn ở phố cổ hoặc văn phòng nhà xe",
+            "en": "Pickup at Old Quarter hotels or the operator's office"
+          },
+          "pros": [
+            "door_to_door",
+            "comfortable",
+            "frequent"
+          ],
+          "cons": [
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-ha-long-sleeper_bus",
+          "origin": "hanoi",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 180,
+          "departures_out": [
+            "06:00",
+            "08:00",
+            "11:00",
+            "14:00",
+            "17:00"
+          ],
+          "departures_back": [
+            "06:30",
+            "09:00",
+            "12:00",
+            "15:00",
+            "17:30"
+          ],
+          "price_min_vnd": 130000,
+          "price_max_vnd": 200000,
+          "arrival_point": "bai-chay-bus-station",
+          "pickup": {
+            "vi": "Bến xe Mỹ Đình, Giáp Bát hoặc văn phòng nhà xe gần phố cổ",
+            "en": "My Dinh or Giap Bat bus station, or the operator's office near the Old Quarter"
+          },
+          "pros": [
+            "cheapest",
+            "frequent"
+          ],
+          "cons": [],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "Chạy ban ngày theo cao tốc, khoảng 3 giờ.",
+            "en": "Daytime coach on the expressway, about 3 hours."
+          }
+        },
+        {
+          "slug": "hcm-ha-long-combo",
+          "origin": "hcm",
+          "mode": "combo",
+          "title": {
+            "vi": "Bay đến Hà Nội + limousine đến Hạ Long",
+            "en": "Fly to Hanoi + limousine to Ha Long"
+          },
+          "duration_min": 360,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30"
+          ],
+          "departures_back": [
+            "08:00",
+            "11:00",
+            "14:00"
+          ],
+          "price_min_vnd": 1400000,
+          "price_max_vnd": 3800000,
+          "arrival_point": "bai-chay-drop",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "frequent"
+          ],
+          "cons": [
+            "transfer_needed",
+            "long_ride"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Có limousine đón tại Nội Bài đi thẳng Hạ Long.",
+            "en": "Some limousines pick up at Noi Bai and go straight to Ha Long."
+          }
+        },
+        {
+          "slug": "hcm-ha-long-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 125,
+          "departures_out": [
+            "09:00",
+            "15:00"
+          ],
+          "departures_back": [
+            "11:30",
+            "17:30"
+          ],
+          "price_min_vnd": 1300000,
+          "price_max_vnd": 3200000,
+          "arrival_point": "vdo-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest"
+          ],
+          "cons": [
+            "few_departures",
+            "airport_transfer"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "da-nang",
+      "profile": {
+        "warnings": [
+          "typhoon_season",
+          "flooding_rainy_season",
+          "strong_sun",
+          "long_distances"
+        ],
+        "rainy_months": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "walkable_center": false,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "be",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Xe công nghệ rẻ và phổ biến; Bà Nà, Sơn Trà và Ngũ Hành Sơn cách trung tâm khá xa nên có thể thuê xe theo ngày.",
+          "en": "Ride-hailing is cheap and everywhere; Ba Na, Son Tra and Marble Mountains are far out, so consider a car for the day."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "dad-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Đà Nẵng",
+            "en": "Da Nang Airport (DAD)"
+          },
+          "lat": 16.044,
+          "lng": 108.199,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 15,
+              "price_min_vnd": 60000,
+              "price_max_vnd": 120000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Sân bay nằm ngay trong thành phố.",
+                "en": "The airport is right inside the city."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 15,
+              "price_min_vnd": 80000,
+              "price_max_vnd": 150000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "hotel_pickup",
+              "minutes": 15,
+              "price_min_vnd": 150000,
+              "price_max_vnd": 250000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "da-nang-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Đà Nẵng",
+            "en": "Da Nang Station"
+          },
+          "lat": 16.071,
+          "lng": 108.209,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 70000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "da-nang-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe Trung tâm Đà Nẵng",
+            "en": "Da Nang Central Bus Station"
+          },
+          "lat": 16.059,
+          "lng": 108.172,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 15,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 15,
+              "price_min_vnd": 80000,
+              "price_max_vnd": 150000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-da-nang-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 80,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 900000,
+          "price_max_vnd": 2800000,
+          "arrival_point": "dad-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-da-nang-train",
+          "origin": "hcm",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1020,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:00",
+            "21:00"
+          ],
+          "departures_back": [
+            "08:00",
+            "13:00",
+            "16:00",
+            "22:00"
+          ],
+          "price_min_vnd": 600000,
+          "price_max_vnd": 1400000,
+          "arrival_point": "da-nang-station",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "scenic",
+            "saves_hotel_night",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-da-nang-sleeper_bus",
+          "origin": "hcm",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1140,
+          "departures_out": [
+            "07:00",
+            "10:00",
+            "13:00",
+            "16:00"
+          ],
+          "departures_back": [
+            "07:00",
+            "10:00",
+            "13:00",
+            "16:00"
+          ],
+          "price_min_vnd": 450000,
+          "price_max_vnd": 650000,
+          "arrival_point": "da-nang-bus-station",
+          "pickup": {
+            "vi": "Bến xe Miền Đông mới hoặc văn phòng nhà xe ở trung tâm",
+            "en": "New Mien Dong bus station or the operator's city office"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride"
+          ],
+          "providers": [
+            "futa-phuong-trang",
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-da-nang-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 80,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 900000,
+          "price_max_vnd": 2800000,
+          "arrival_point": "dad-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-da-nang-train",
+          "origin": "hanoi",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 960,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:30",
+            "22:15"
+          ],
+          "departures_back": [
+            "08:00",
+            "13:00",
+            "16:00",
+            "22:00"
+          ],
+          "price_min_vnd": 600000,
+          "price_max_vnd": 1500000,
+          "arrival_point": "da-nang-station",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "scenic",
+            "saves_hotel_night",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "Đoạn qua đèo Hải Vân phía nam Huế rất đẹp, nên đi ban ngày.",
+            "en": "The Hai Van Pass stretch south of Hue is beautiful in daylight."
+          }
+        },
+        {
+          "slug": "hanoi-da-nang-sleeper_bus",
+          "origin": "hanoi",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 900,
+          "departures_out": [
+            "16:00",
+            "17:30",
+            "19:00"
+          ],
+          "departures_back": [
+            "14:00",
+            "16:00",
+            "18:00"
+          ],
+          "price_min_vnd": 400000,
+          "price_max_vnd": 600000,
+          "arrival_point": "da-nang-bus-station",
+          "pickup": {
+            "vi": "Bến xe Mỹ Đình, Giáp Bát hoặc văn phòng nhà xe gần phố cổ",
+            "en": "My Dinh or Giap Bat bus station, or the operator's office near the Old Quarter"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "hoi-an",
+      "profile": {
+        "warnings": [
+          "flooding_rainy_season",
+          "typhoon_season",
+          "strong_sun"
+        ],
+        "rainy_months": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "walkable_center": true,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Phố cổ cấm xe máy vào buổi tối; đi bộ hoặc thuê xe đạp là tiện nhất.",
+          "en": "The old town is closed to motorbikes in the evening; walking or renting a bicycle works best."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "hoi-an-center",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Trung tâm Hội An (gần phố cổ)",
+            "en": "Hoi An center (near the old town)"
+          },
+          "lat": 15.88,
+          "lng": 108.335,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe đưa đón thường trả tận khách sạn.",
+                "en": "Transfers usually drop you at your hotel."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 80000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-hoi-an-combo",
+          "origin": "hcm",
+          "mode": "combo",
+          "title": {
+            "vi": "Bay đến Đà Nẵng + xe đến Hội An",
+            "en": "Fly to Da Nang + car to Hoi An"
+          },
+          "duration_min": 170,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 1000000,
+          "price_max_vnd": 3000000,
+          "arrival_point": "hoi-an-center",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "transfer_needed",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines"
+          ],
+          "note": {
+            "vi": "Giá đã tính phần xe từ sân bay Đà Nẵng (khoảng 250.000–350.000 ₫/xe, 45 phút).",
+            "en": "Price includes a share of the car from Da Nang airport (about 250,000–350,000 ₫ per car, 45 min)."
+          }
+        },
+        {
+          "slug": "hcm-hoi-an-combo-train",
+          "origin": "hcm",
+          "mode": "combo",
+          "title": {
+            "vi": "Tàu đến Đà Nẵng + xe đến Hội An",
+            "en": "Train to Da Nang + car to Hoi An"
+          },
+          "duration_min": 1110,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:00",
+            "21:00"
+          ],
+          "departures_back": [
+            "07:00",
+            "12:00",
+            "15:00",
+            "21:00"
+          ],
+          "price_min_vnd": 700000,
+          "price_max_vnd": 1500000,
+          "arrival_point": "hoi-an-center",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "scenic",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride",
+            "transfer_needed"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "Từ ga Đà Nẵng đi xe khoảng 45 phút (250.000–350.000 ₫/xe).",
+            "en": "From Da Nang Station it is about 45 min by car (250,000–350,000 ₫ per car)."
+          }
+        },
+        {
+          "slug": "hanoi-hoi-an-combo",
+          "origin": "hanoi",
+          "mode": "combo",
+          "title": {
+            "vi": "Bay đến Đà Nẵng + xe đến Hội An",
+            "en": "Fly to Da Nang + car to Hoi An"
+          },
+          "duration_min": 170,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 1000000,
+          "price_max_vnd": 3000000,
+          "arrival_point": "hoi-an-center",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "transfer_needed",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines"
+          ],
+          "note": {
+            "vi": "Giá đã tính phần xe từ sân bay Đà Nẵng (khoảng 250.000–350.000 ₫/xe, 45 phút).",
+            "en": "Price includes a share of the car from Da Nang airport (about 250,000–350,000 ₫ per car, 45 min)."
+          }
+        },
+        {
+          "slug": "hanoi-hoi-an-combo-train",
+          "origin": "hanoi",
+          "mode": "combo",
+          "title": {
+            "vi": "Tàu đến Đà Nẵng + xe đến Hội An",
+            "en": "Train to Da Nang + car to Hoi An"
+          },
+          "duration_min": 1050,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:30",
+            "22:15"
+          ],
+          "departures_back": [
+            "07:00",
+            "12:00",
+            "15:00",
+            "21:00"
+          ],
+          "price_min_vnd": 700000,
+          "price_max_vnd": 1600000,
+          "arrival_point": "hoi-an-center",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "scenic",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride",
+            "transfer_needed"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "Từ ga Đà Nẵng đi xe khoảng 45 phút (250.000–350.000 ₫/xe).",
+            "en": "From Da Nang Station it is about 45 min by car (250,000–350,000 ₫ per car)."
+          }
+        },
+        {
+          "slug": "hanoi-hoi-an-sleeper_bus",
+          "origin": "hanoi",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1020,
+          "departures_out": [
+            "16:00",
+            "17:30",
+            "19:00"
+          ],
+          "departures_back": [
+            "13:00",
+            "15:00",
+            "17:00"
+          ],
+          "price_min_vnd": 450000,
+          "price_max_vnd": 700000,
+          "arrival_point": "hoi-an-center",
+          "pickup": {
+            "vi": "Bến xe Mỹ Đình, Giáp Bát hoặc văn phòng nhà xe gần phố cổ",
+            "en": "My Dinh or Giap Bat bus station, or the operator's office near the Old Quarter"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "da-lat",
+      "profile": {
+        "warnings": [
+          "steep_passes",
+          "foggy_passes",
+          "long_distances"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "walkable_center": true,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "be",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Quanh hồ Xuân Hương và chợ Đà Lạt đi bộ được; thác và đồi chè ở xa, đường đèo dốc và hay có sương mù sáng sớm.",
+          "en": "Around Xuan Huong Lake and the market you can walk; waterfalls and tea hills are far out on steep, often foggy roads."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "dli-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Liên Khương",
+            "en": "Lien Khuong Airport (DLI)"
+          },
+          "lat": 11.75,
+          "lng": 108.367,
+          "transfers": [
+            {
+              "mode": "shuttle_bus",
+              "minutes": 45,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe buýt sân bay chạy theo chuyến bay, trả khách ở trung tâm.",
+                "en": "The airport bus meets flights and stops in the center."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 40,
+              "price_min_vnd": 200000,
+              "price_max_vnd": 300000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 40,
+              "price_min_vnd": 250000,
+              "price_max_vnd": 350000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "da-lat-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe liên tỉnh Đà Lạt",
+            "en": "Da Lat Intercity Bus Station"
+          },
+          "lat": 11.927,
+          "lng": 108.445,
+          "transfers": [
+            {
+              "mode": "operator_shuttle",
+              "minutes": 15,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Nhà xe lớn có xe trung chuyển miễn phí về khách sạn trong trung tâm.",
+                "en": "Major operators run a free van to central hotels."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "da-lat-limousine-drop",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Văn phòng nhà xe limousine ở trung tâm",
+            "en": "Limousine operator offices in the center"
+          },
+          "lat": 11.942,
+          "lng": 108.437,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Nhiều xe trả tận khách sạn.",
+                "en": "Many vans drop off at your hotel."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-da-lat-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 55,
+          "departures_out": [
+            "06:30",
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:30"
+          ],
+          "departures_back": [
+            "08:00",
+            "10:30",
+            "13:30",
+            "16:30",
+            "20:00"
+          ],
+          "price_min_vnd": 600000,
+          "price_max_vnd": 1800000,
+          "arrival_point": "dli-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-da-lat-sleeper_bus",
+          "origin": "hcm",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 420,
+          "departures_out": [
+            "07:00",
+            "13:00",
+            "22:00",
+            "23:00"
+          ],
+          "departures_back": [
+            "08:00",
+            "14:00",
+            "22:00"
+          ],
+          "price_min_vnd": 260000,
+          "price_max_vnd": 350000,
+          "arrival_point": "da-lat-bus-station",
+          "pickup": {
+            "vi": "Bến xe Miền Đông mới hoặc văn phòng nhà xe ở trung tâm",
+            "en": "New Mien Dong bus station or the operator's city office"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride",
+            "winding_pass"
+          ],
+          "providers": [
+            "futa-phuong-trang",
+            "thanh-buoi",
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-da-lat-limousine",
+          "origin": "hcm",
+          "mode": "limousine",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 420,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "13:00",
+            "21:00",
+            "22:30"
+          ],
+          "departures_back": [
+            "06:00",
+            "09:00",
+            "13:00",
+            "21:00",
+            "22:30"
+          ],
+          "price_min_vnd": 350000,
+          "price_max_vnd": 500000,
+          "arrival_point": "da-lat-limousine-drop",
+          "pickup": {
+            "vi": "Văn phòng nhà xe ở trung tâm hoặc đón tận nơi trong nội thành",
+            "en": "The operator's city office or door pickup in central districts"
+          },
+          "pros": [
+            "comfortable",
+            "door_to_door"
+          ],
+          "cons": [
+            "long_ride",
+            "winding_pass"
+          ],
+          "providers": [
+            "thanh-buoi",
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-da-lat-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 110,
+          "departures_out": [
+            "06:30",
+            "10:00",
+            "14:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "08:30",
+            "12:00",
+            "16:00",
+            "20:00"
+          ],
+          "price_min_vnd": 1200000,
+          "price_max_vnd": 3200000,
+          "arrival_point": "dli-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "phu-quoc",
+      "profile": {
+        "warnings": [
+          "island_roads",
+          "long_distances",
+          "strong_sun"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "walkable_center": false,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Đảo rộng, các bãi biển cách nhau xa; gọi xe hoặc thuê xe máy, tránh chạy đường đất vào ban đêm.",
+          "en": "The island is large and beaches are far apart; use ride-hailing or rent a motorbike, and avoid dirt roads after dark."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "pqc-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Phú Quốc",
+            "en": "Phu Quoc Airport (PQC)"
+          },
+          "lat": 10.17,
+          "lng": 103.993,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 20,
+              "price_min_vnd": 100000,
+              "price_max_vnd": 200000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Khoảng 15 km đến Dương Đông; xa hơn nếu ở Bắc đảo.",
+                "en": "About 15 km to Duong Dong; further to the north of the island."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 20,
+              "price_min_vnd": 150000,
+              "price_max_vnd": 250000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "hotel_pickup",
+              "minutes": 20,
+              "price_min_vnd": 0,
+              "price_max_vnd": 300000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Nhiều resort đón miễn phí hoặc có phí.",
+                "en": "Many resorts offer free or paid pickup."
+              }
+            }
+          ]
+        },
+        {
+          "code": "bai-vong-pier",
+          "kind": "pier",
+          "name": {
+            "vi": "Cảng Bãi Vòng",
+            "en": "Bai Vong Pier"
+          },
+          "lat": 10.155,
+          "lng": 104.04,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 25,
+              "price_min_vnd": 150000,
+              "price_max_vnd": 250000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 25,
+              "price_min_vnd": 200000,
+              "price_max_vnd": 300000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-phu-quoc-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 60,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 600000,
+          "price_max_vnd": 2000000,
+          "arrival_point": "pqc-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-phu-quoc-combo",
+          "origin": "hcm",
+          "mode": "combo",
+          "title": {
+            "vi": "Xe giường nằm đến Rạch Giá + tàu cao tốc ra Phú Quốc",
+            "en": "Sleeper bus to Rach Gia + fast boat to Phu Quoc"
+          },
+          "duration_min": 660,
+          "departures_out": [
+            "21:00",
+            "22:00",
+            "23:00"
+          ],
+          "departures_back": [
+            "08:00",
+            "13:00"
+          ],
+          "price_min_vnd": 550000,
+          "price_max_vnd": 750000,
+          "arrival_point": "bai-vong-pier",
+          "pickup": {
+            "vi": "Bến xe Miền Tây hoặc văn phòng nhà xe ở trung tâm",
+            "en": "Mien Tay bus station or the operator's city office"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride",
+            "transfer_needed",
+            "weather_dependent"
+          ],
+          "providers": [
+            "futa-phuong-trang",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Tàu cao tốc có thể hủy khi biển động mùa gió tây nam.",
+            "en": "Fast boats can be cancelled in rough seas during the southwest monsoon."
+          }
+        },
+        {
+          "slug": "hanoi-phu-quoc-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 130,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 1400000,
+          "price_max_vnd": 3800000,
+          "arrival_point": "pqc-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "tp-ho-chi-minh",
+      "profile": {
+        "warnings": [
+          "heavy_traffic",
+          "flooding_rainy_season",
+          "strong_sun"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "walkable_center": true,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "be",
+          "mai-linh-taxi",
+          "vinasun-taxi"
+        ],
+        "note": {
+          "vi": "Khu trung tâm quận 1 đi bộ được; giờ cao điểm kẹt xe nặng nên xe máy công nghệ hoặc metro số 1 thường nhanh hơn ô tô.",
+          "en": "Central District 1 is walkable; rush-hour traffic is heavy, so motorbike taxis or Metro Line 1 often beat cars."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "sgn-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "lat": 10.818,
+          "lng": 106.659,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 40,
+              "price_min_vnd": 100000,
+              "price_max_vnd": 200000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Có thể lâu hơn nhiều vào giờ cao điểm.",
+                "en": "Can take much longer at rush hour."
+              }
+            },
+            {
+              "mode": "shuttle_bus",
+              "minutes": 50,
+              "price_min_vnd": 15000,
+              "price_max_vnd": 40000,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe buýt 109 chạy về Bến Thành.",
+                "en": "Bus 109 runs to Ben Thanh."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 40,
+              "price_min_vnd": 150000,
+              "price_max_vnd": 250000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "saigon-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Sài Gòn",
+            "en": "Saigon Station"
+          },
+          "lat": 10.782,
+          "lng": 106.677,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 15,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 15,
+              "price_min_vnd": 70000,
+              "price_max_vnd": 130000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hanoi-tp-ho-chi-minh-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 130,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 1200000,
+          "price_max_vnd": 3500000,
+          "arrival_point": "sgn-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-tp-ho-chi-minh-train",
+          "origin": "hanoi",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1980,
+          "departures_out": [
+            "06:00",
+            "19:30",
+            "22:15"
+          ],
+          "departures_back": [
+            "06:00",
+            "09:00",
+            "19:00",
+            "21:00"
+          ],
+          "price_min_vnd": 900000,
+          "price_max_vnd": 2000000,
+          "arrival_point": "saigon-station",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "scenic",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "Tàu Thống Nhất chạy hơn 30 giờ; chọn khoang giường nằm 4 chỗ.",
+            "en": "The Reunification train takes over 30 hours; pick a 4-berth sleeper cabin."
+          }
+        }
+      ]
+    },
+    {
+      "destination": "sa-pa",
+      "profile": {
+        "warnings": [
+          "steep_passes",
+          "foggy_passes"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "walkable_center": true,
+        "provider_slugs": [],
+        "note": {
+          "vi": "Thị trấn nhỏ đi bộ được; xuống bản hoặc đi xa nên thuê xe máy có kinh nghiệm đường đèo hoặc thuê xe kèm tài xế.",
+          "en": "The town is walkable; for villages further out, hire a driver unless you are confident on steep mountain roads."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "sa-pa-center",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Trung tâm thị trấn Sa Pa",
+            "en": "Sa Pa town center"
+          },
+          "lat": 22.336,
+          "lng": 103.843,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Limousine thường trả khách tận khách sạn trong thị trấn.",
+                "en": "Limousines usually drop off at hotels in town."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "sa-pa-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe Sa Pa",
+            "en": "Sa Pa Bus Station"
+          },
+          "lat": 22.345,
+          "lng": 103.85,
+          "transfers": [
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "walk",
+              "minutes": 20,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Đường dốc, nên đi taxi nếu mang hành lý.",
+                "en": "Steep streets; take a taxi with luggage."
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hanoi-sa-pa-limousine",
+          "origin": "hanoi",
+          "mode": "limousine",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 330,
+          "departures_out": [
+            "06:00",
+            "07:00",
+            "10:00",
+            "13:00",
+            "16:00",
+            "22:00"
+          ],
+          "departures_back": [
+            "07:00",
+            "10:00",
+            "13:00",
+            "14:30",
+            "16:00"
+          ],
+          "price_min_vnd": 300000,
+          "price_max_vnd": 450000,
+          "arrival_point": "sa-pa-center",
+          "pickup": {
+            "vi": "Đón tại khách sạn ở phố cổ hoặc văn phòng nhà xe",
+            "en": "Pickup at Old Quarter hotels or the operator's office"
+          },
+          "pros": [
+            "comfortable",
+            "door_to_door",
+            "frequent"
+          ],
+          "cons": [
+            "long_ride",
+            "winding_pass"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-sa-pa-sleeper_bus",
+          "origin": "hanoi",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 360,
+          "departures_out": [
+            "07:00",
+            "13:00",
+            "21:00",
+            "22:00"
+          ],
+          "departures_back": [
+            "07:00",
+            "13:00",
+            "15:00",
+            "22:00"
+          ],
+          "price_min_vnd": 250000,
+          "price_max_vnd": 350000,
+          "arrival_point": "sa-pa-bus-station",
+          "pickup": {
+            "vi": "Bến xe Mỹ Đình, Giáp Bát hoặc văn phòng nhà xe gần phố cổ",
+            "en": "My Dinh or Giap Bat bus station, or the operator's office near the Old Quarter"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride",
+            "winding_pass"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "Xe đêm thường đến Sa Pa khoảng 3–4 giờ sáng.",
+            "en": "Night buses often reach Sa Pa around 3–4 am."
+          }
+        },
+        {
+          "slug": "hanoi-sa-pa-combo",
+          "origin": "hanoi",
+          "mode": "combo",
+          "title": {
+            "vi": "Tàu đêm đến Lào Cai + xe lên Sa Pa",
+            "en": "Night train to Lao Cai + bus to Sa Pa"
+          },
+          "duration_min": 600,
+          "departures_out": [
+            "21:30",
+            "22:00"
+          ],
+          "departures_back": [
+            "19:00",
+            "20:00"
+          ],
+          "price_min_vnd": 400000,
+          "price_max_vnd": 1200000,
+          "arrival_point": "sa-pa-center",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "saves_hotel_night",
+            "comfortable"
+          ],
+          "cons": [
+            "long_ride",
+            "transfer_needed",
+            "few_departures"
+          ],
+          "providers": [
+            "vietnam-railways",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Tàu đêm đến ga Lào Cai sáng sớm, sau đó xe buýt hoặc xe đón khoảng 1 giờ lên Sa Pa.",
+            "en": "The night train reaches Lao Cai early morning, then about 1 hour by bus or van up to Sa Pa."
+          }
+        },
+        {
+          "slug": "hcm-sa-pa-combo",
+          "origin": "hcm",
+          "mode": "combo",
+          "title": {
+            "vi": "Bay đến Hà Nội + limousine lên Sa Pa",
+            "en": "Fly to Hanoi + limousine to Sa Pa"
+          },
+          "duration_min": 540,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "10:00",
+            "13:00"
+          ],
+          "price_min_vnd": 1500000,
+          "price_max_vnd": 4000000,
+          "arrival_point": "sa-pa-center",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest"
+          ],
+          "cons": [
+            "transfer_needed",
+            "long_ride",
+            "winding_pass"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Có limousine đón tại sân bay Nội Bài đi thẳng Sa Pa.",
+            "en": "Some limousines pick up at Noi Bai airport and go straight to Sa Pa."
+          }
+        }
+      ]
+    },
+    {
+      "destination": "ninh-binh",
+      "profile": {
+        "warnings": [
+          "long_distances",
+          "strong_sun"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "walkable_center": false,
+        "provider_slugs": [],
+        "note": {
+          "vi": "Tràng An, Tam Cốc và Bái Đính cách nhau 10–20 km; thuê xe đạp hoặc xe máy ở Tam Cốc là phổ biến nhất.",
+          "en": "Trang An, Tam Coc and Bai Dinh are 10–20 km apart; renting a bicycle or motorbike in Tam Coc is the usual way."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "tam-coc-drop",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Điểm trả khách Tam Cốc",
+            "en": "Tam Coc drop-off"
+          },
+          "lat": 20.215,
+          "lng": 105.935,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Limousine thường trả tận khách sạn ở Tam Cốc hoặc thành phố.",
+                "en": "Limousines usually drop off at hotels in Tam Coc or the city."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 15,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 150000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "ninh-binh-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Ninh Bình",
+            "en": "Ninh Binh Station"
+          },
+          "lat": 20.255,
+          "lng": 105.976,
+          "transfers": [
+            {
+              "mode": "taxi",
+              "minutes": 20,
+              "price_min_vnd": 100000,
+              "price_max_vnd": 200000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Khoảng 7 km đến Tam Cốc.",
+                "en": "About 7 km to Tam Coc."
+              }
+            },
+            {
+              "mode": "hotel_pickup",
+              "minutes": 20,
+              "price_min_vnd": 100000,
+              "price_max_vnd": 200000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hanoi-ninh-binh-limousine",
+          "origin": "hanoi",
+          "mode": "limousine",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 120,
+          "departures_out": [
+            "06:00",
+            "07:30",
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "07:00",
+            "10:00",
+            "13:00",
+            "15:00",
+            "17:30"
+          ],
+          "price_min_vnd": 200000,
+          "price_max_vnd": 300000,
+          "arrival_point": "tam-coc-drop",
+          "pickup": {
+            "vi": "Đón tại khách sạn ở phố cổ hoặc văn phòng nhà xe",
+            "en": "Pickup at Old Quarter hotels or the operator's office"
+          },
+          "pros": [
+            "door_to_door",
+            "comfortable",
+            "frequent"
+          ],
+          "cons": [],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-ninh-binh-train",
+          "origin": "hanoi",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 140,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "14:30",
+            "19:30"
+          ],
+          "departures_back": [
+            "06:30",
+            "09:30",
+            "15:30",
+            "22:00"
+          ],
+          "price_min_vnd": 100000,
+          "price_max_vnd": 250000,
+          "arrival_point": "ninh-binh-station",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "cheapest",
+            "scenic"
+          ],
+          "cons": [
+            "few_departures"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-ninh-binh-combo",
+          "origin": "hcm",
+          "mode": "combo",
+          "title": {
+            "vi": "Bay đến Hà Nội + limousine đến Ninh Bình",
+            "en": "Fly to Hanoi + limousine to Ninh Binh"
+          },
+          "duration_min": 340,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30"
+          ],
+          "departures_back": [
+            "08:00",
+            "11:00",
+            "14:00"
+          ],
+          "price_min_vnd": 1400000,
+          "price_max_vnd": 3800000,
+          "arrival_point": "tam-coc-drop",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "transfer_needed"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Có limousine đón tại Nội Bài đi Ninh Bình, khoảng 2 giờ.",
+            "en": "Some limousines pick up at Noi Bai for Ninh Binh, about 2 hours."
+          }
+        },
+        {
+          "slug": "hcm-ninh-binh-train",
+          "origin": "hcm",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1860,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:00"
+          ],
+          "departures_back": [
+            "06:30",
+            "15:30",
+            "22:00"
+          ],
+          "price_min_vnd": 850000,
+          "price_max_vnd": 1900000,
+          "arrival_point": "ninh-binh-station",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "scenic",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "hue",
+      "profile": {
+        "warnings": [
+          "flooding_rainy_season",
+          "typhoon_season",
+          "strong_sun",
+          "long_distances"
+        ],
+        "rainy_months": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "walkable_center": true,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Đại Nội và bờ sông Hương đi bộ được; các lăng vua cách 5–15 km nên thuê xe máy hoặc xe theo ngày.",
+          "en": "The Citadel and the Perfume River banks are walkable; the royal tombs are 5–15 km out, so rent a motorbike or a car for the day."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "hui-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Phú Bài",
+            "en": "Phu Bai Airport (HUI)"
+          },
+          "lat": 16.401,
+          "lng": 107.703,
+          "transfers": [
+            {
+              "mode": "shuttle_bus",
+              "minutes": 35,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe buýt sân bay chạy theo chuyến bay.",
+                "en": "The airport bus meets flights."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 30,
+              "price_min_vnd": 150000,
+              "price_max_vnd": 250000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 30,
+              "price_min_vnd": 200000,
+              "price_max_vnd": 300000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "hue-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Huế",
+            "en": "Hue Station"
+          },
+          "lat": 16.457,
+          "lng": 107.578,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 90000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "hue-south-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe phía Nam Huế",
+            "en": "Hue South Bus Station"
+          },
+          "lat": 16.452,
+          "lng": 107.596,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 90000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-hue-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 85,
+          "departures_out": [
+            "06:30",
+            "10:00",
+            "14:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "08:30",
+            "12:00",
+            "16:00",
+            "20:00"
+          ],
+          "price_min_vnd": 900000,
+          "price_max_vnd": 2600000,
+          "arrival_point": "hui-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-hue-train",
+          "origin": "hcm",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1170,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:00",
+            "21:00"
+          ],
+          "departures_back": [
+            "10:00",
+            "15:00",
+            "18:00",
+            "20:00"
+          ],
+          "price_min_vnd": 650000,
+          "price_max_vnd": 1500000,
+          "arrival_point": "hue-station",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "scenic",
+            "saves_hotel_night",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-hue-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 75,
+          "departures_out": [
+            "06:30",
+            "10:00",
+            "14:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "08:30",
+            "12:00",
+            "16:00",
+            "20:00"
+          ],
+          "price_min_vnd": 900000,
+          "price_max_vnd": 2500000,
+          "arrival_point": "hui-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-hue-train",
+          "origin": "hanoi",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 800,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:30",
+            "22:15"
+          ],
+          "departures_back": [
+            "08:00",
+            "13:00",
+            "17:30",
+            "20:00"
+          ],
+          "price_min_vnd": 550000,
+          "price_max_vnd": 1300000,
+          "arrival_point": "hue-station",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "saves_hotel_night",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-hue-sleeper_bus",
+          "origin": "hanoi",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 780,
+          "departures_out": [
+            "17:00",
+            "18:00",
+            "19:00"
+          ],
+          "departures_back": [
+            "16:00",
+            "17:00",
+            "18:00"
+          ],
+          "price_min_vnd": 350000,
+          "price_max_vnd": 550000,
+          "arrival_point": "hue-south-bus-station",
+          "pickup": {
+            "vi": "Bến xe Mỹ Đình, Giáp Bát hoặc văn phòng nhà xe gần phố cổ",
+            "en": "My Dinh or Giap Bat bus station, or the operator's office near the Old Quarter"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "nha-trang",
+      "profile": {
+        "warnings": [
+          "strong_sun",
+          "typhoon_season"
+        ],
+        "rainy_months": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "walkable_center": true,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "be",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Dải phố biển Trần Phú đi bộ được; sân bay Cam Ranh cách trung tâm khoảng 35 km.",
+          "en": "The Tran Phu beachfront is walkable; Cam Ranh airport is about 35 km from the center."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "cxr-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Cam Ranh",
+            "en": "Cam Ranh Airport (CXR)"
+          },
+          "lat": 11.998,
+          "lng": 109.219,
+          "transfers": [
+            {
+              "mode": "shuttle_bus",
+              "minutes": 45,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 80000,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe buýt sân bay chạy dọc đường Trần Phú.",
+                "en": "The airport bus runs along Tran Phu beachfront."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 40,
+              "price_min_vnd": 250000,
+              "price_max_vnd": 350000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 40,
+              "price_min_vnd": 300000,
+              "price_max_vnd": 400000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "nha-trang-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Nha Trang",
+            "en": "Nha Trang Station"
+          },
+          "lat": 12.248,
+          "lng": 109.184,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "walk",
+              "minutes": 20,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Khoảng 1,5 km đến biển.",
+                "en": "About 1.5 km to the beach."
+              }
+            }
+          ]
+        },
+        {
+          "code": "nha-trang-south-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe phía Nam Nha Trang",
+            "en": "Nha Trang South Bus Station"
+          },
+          "lat": 12.228,
+          "lng": 109.16,
+          "transfers": [
+            {
+              "mode": "operator_shuttle",
+              "minutes": 20,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Một số nhà xe có xe trung chuyển miễn phí về trung tâm.",
+                "en": "Some operators run a free van to the center."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 15,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-nha-trang-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 60,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:30",
+            "12:30",
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "price_min_vnd": 600000,
+          "price_max_vnd": 2000000,
+          "arrival_point": "cxr-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-nha-trang-train",
+          "origin": "hcm",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 480,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:00",
+            "20:30"
+          ],
+          "departures_back": [
+            "06:30",
+            "12:00",
+            "19:00",
+            "20:30"
+          ],
+          "price_min_vnd": 300000,
+          "price_max_vnd": 900000,
+          "arrival_point": "nha-trang-station",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "scenic",
+            "saves_hotel_night",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-nha-trang-sleeper_bus",
+          "origin": "hcm",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 450,
+          "departures_out": [
+            "08:00",
+            "12:00",
+            "20:00",
+            "21:30",
+            "22:30"
+          ],
+          "departures_back": [
+            "08:00",
+            "12:00",
+            "20:00",
+            "21:30",
+            "22:30"
+          ],
+          "price_min_vnd": 250000,
+          "price_max_vnd": 350000,
+          "arrival_point": "nha-trang-south-bus-station",
+          "pickup": {
+            "vi": "Bến xe Miền Đông mới hoặc văn phòng nhà xe ở trung tâm",
+            "en": "New Mien Dong bus station or the operator's city office"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride"
+          ],
+          "providers": [
+            "futa-phuong-trang",
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-nha-trang-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 110,
+          "departures_out": [
+            "06:30",
+            "10:00",
+            "14:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "08:30",
+            "12:00",
+            "16:00",
+            "20:00"
+          ],
+          "price_min_vnd": 1200000,
+          "price_max_vnd": 3200000,
+          "arrival_point": "cxr-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-nha-trang-train",
+          "origin": "hanoi",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1500,
+          "departures_out": [
+            "06:00",
+            "19:30",
+            "22:15"
+          ],
+          "departures_back": [
+            "06:30",
+            "12:00",
+            "19:00"
+          ],
+          "price_min_vnd": 900000,
+          "price_max_vnd": 1800000,
+          "arrival_point": "nha-trang-station",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "scenic",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "quy-nhon",
+      "profile": {
+        "warnings": [
+          "strong_sun",
+          "typhoon_season",
+          "flooding_rainy_season",
+          "long_distances"
+        ],
+        "rainy_months": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "walkable_center": false,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Phố biển trung tâm nhỏ gọn; Kỳ Co và Eo Gió cách 25–30 km nên đi tour hoặc thuê xe máy.",
+          "en": "The seaside center is compact; Ky Co and Eo Gio are 25–30 km away, so join a tour or rent a motorbike."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "uih-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Phù Cát",
+            "en": "Phu Cat Airport (UIH)"
+          },
+          "lat": 13.955,
+          "lng": 109.042,
+          "transfers": [
+            {
+              "mode": "shuttle_bus",
+              "minutes": 45,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe buýt sân bay chạy theo chuyến bay.",
+                "en": "The airport bus meets flights."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 40,
+              "price_min_vnd": 200000,
+              "price_max_vnd": 300000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 40,
+              "price_min_vnd": 250000,
+              "price_max_vnd": 350000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "dieu-tri-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Diêu Trì",
+            "en": "Dieu Tri Station"
+          },
+          "lat": 13.803,
+          "lng": 109.135,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 20,
+              "price_min_vnd": 100000,
+              "price_max_vnd": 150000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Ga cách trung tâm khoảng 10 km.",
+                "en": "The station is about 10 km from the center."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 20,
+              "price_min_vnd": 130000,
+              "price_max_vnd": 200000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "quy-nhon-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe Quy Nhơn",
+            "en": "Quy Nhon Bus Station"
+          },
+          "lat": 13.763,
+          "lng": 109.214,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 70000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "operator_shuttle",
+              "minutes": 15,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Một số nhà xe có xe trung chuyển miễn phí.",
+                "en": "Some operators run a free van."
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-quy-nhon-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 70,
+          "departures_out": [
+            "06:30",
+            "10:00",
+            "14:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "08:30",
+            "12:00",
+            "16:00",
+            "20:00"
+          ],
+          "price_min_vnd": 700000,
+          "price_max_vnd": 2200000,
+          "arrival_point": "uih-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-quy-nhon-sleeper_bus",
+          "origin": "hcm",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 660,
+          "departures_out": [
+            "08:00",
+            "17:00",
+            "18:30",
+            "20:00"
+          ],
+          "departures_back": [
+            "08:00",
+            "17:00",
+            "18:30",
+            "20:00"
+          ],
+          "price_min_vnd": 350000,
+          "price_max_vnd": 500000,
+          "arrival_point": "quy-nhon-bus-station",
+          "pickup": {
+            "vi": "Bến xe Miền Đông mới hoặc văn phòng nhà xe ở trung tâm",
+            "en": "New Mien Dong bus station or the operator's city office"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride"
+          ],
+          "providers": [
+            "futa-phuong-trang",
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-quy-nhon-train",
+          "origin": "hcm",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 720,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:00",
+            "21:00"
+          ],
+          "departures_back": [
+            "06:00",
+            "10:30",
+            "19:00",
+            "21:00"
+          ],
+          "price_min_vnd": 450000,
+          "price_max_vnd": 1100000,
+          "arrival_point": "dieu-tri-station",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "saves_hotel_night",
+            "scenic"
+          ],
+          "cons": [
+            "long_ride",
+            "transfer_needed"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "Tàu Thống Nhất dừng ở ga Diêu Trì, cách trung tâm khoảng 10 km.",
+            "en": "Reunification trains stop at Dieu Tri, about 10 km from the center."
+          }
+        },
+        {
+          "slug": "hanoi-quy-nhon-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 100,
+          "departures_out": [
+            "06:30",
+            "10:00",
+            "14:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "08:30",
+            "12:00",
+            "16:00",
+            "20:00"
+          ],
+          "price_min_vnd": 1100000,
+          "price_max_vnd": 3000000,
+          "arrival_point": "uih-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest",
+            "frequent"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-quy-nhon-train",
+          "origin": "hanoi",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1140,
+          "departures_out": [
+            "06:00",
+            "19:30",
+            "22:15"
+          ],
+          "departures_back": [
+            "06:00",
+            "10:30",
+            "19:00"
+          ],
+          "price_min_vnd": 750000,
+          "price_max_vnd": 1600000,
+          "arrival_point": "dieu-tri-station",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "saves_hotel_night",
+            "scenic"
+          ],
+          "cons": [
+            "long_ride",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "mui-ne",
+      "profile": {
+        "warnings": [
+          "strong_sun",
+          "long_distances"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "walkable_center": false,
+        "provider_slugs": [
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Khu resort trải dài khoảng 15 km dọc biển; đồi cát Trắng ở xa nên đi tour xe jeep hoặc thuê xe.",
+          "en": "Resorts stretch about 15 km along the coast; the White Sand Dunes are far, so take a jeep tour or hire a car."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "mui-ne-drop",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Điểm trả khách đường Nguyễn Đình Chiểu",
+            "en": "Nguyen Dinh Chieu street drop-off"
+          },
+          "lat": 10.948,
+          "lng": 108.267,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe thường trả khách dọc đường resort, gần khách sạn.",
+                "en": "Buses usually drop off along the resort strip, near your hotel."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 150000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "phan-thiet-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Phan Thiết",
+            "en": "Phan Thiet Station"
+          },
+          "lat": 10.937,
+          "lng": 108.093,
+          "transfers": [
+            {
+              "mode": "taxi",
+              "minutes": 30,
+              "price_min_vnd": 200000,
+              "price_max_vnd": 300000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Ga cách Mũi Né khoảng 20 km.",
+                "en": "The station is about 20 km from Mui Ne."
+              }
+            },
+            {
+              "mode": "hotel_pickup",
+              "minutes": 30,
+              "price_min_vnd": 200000,
+              "price_max_vnd": 300000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-mui-ne-sleeper_bus",
+          "origin": "hcm",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 270,
+          "departures_out": [
+            "07:00",
+            "09:00",
+            "12:00",
+            "14:00",
+            "23:00"
+          ],
+          "departures_back": [
+            "07:00",
+            "09:00",
+            "13:00",
+            "15:00",
+            "23:00"
+          ],
+          "price_min_vnd": 160000,
+          "price_max_vnd": 250000,
+          "arrival_point": "mui-ne-drop",
+          "pickup": {
+            "vi": "Bến xe Miền Đông mới hoặc văn phòng nhà xe ở trung tâm",
+            "en": "New Mien Dong bus station or the operator's city office"
+          },
+          "pros": [
+            "cheapest",
+            "frequent"
+          ],
+          "cons": [],
+          "providers": [
+            "futa-phuong-trang",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Đi cao tốc, khoảng 4–5 giờ.",
+            "en": "Via the expressway, about 4–5 hours."
+          }
+        },
+        {
+          "slug": "hcm-mui-ne-limousine",
+          "origin": "hcm",
+          "mode": "limousine",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 240,
+          "departures_out": [
+            "06:00",
+            "08:00",
+            "11:00",
+            "14:00",
+            "17:00"
+          ],
+          "departures_back": [
+            "07:00",
+            "10:00",
+            "13:00",
+            "15:00",
+            "17:00"
+          ],
+          "price_min_vnd": 250000,
+          "price_max_vnd": 350000,
+          "arrival_point": "mui-ne-drop",
+          "pickup": {
+            "vi": "Văn phòng nhà xe ở trung tâm hoặc đón tận nơi trong nội thành",
+            "en": "The operator's city office or door pickup in central districts"
+          },
+          "pros": [
+            "comfortable",
+            "door_to_door"
+          ],
+          "cons": [
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-mui-ne-train",
+          "origin": "hcm",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 240,
+          "departures_out": [
+            "06:40"
+          ],
+          "departures_back": [
+            "13:10"
+          ],
+          "price_min_vnd": 150000,
+          "price_max_vnd": 350000,
+          "arrival_point": "phan-thiet-station",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "scenic"
+          ],
+          "cons": [
+            "few_departures",
+            "transfer_needed"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "Chỉ có 1–2 chuyến mỗi ngày, nhiều hơn vào cuối tuần.",
+            "en": "Only 1–2 trains a day, more at weekends."
+          }
+        },
+        {
+          "slug": "hanoi-mui-ne-combo",
+          "origin": "hanoi",
+          "mode": "combo",
+          "title": {
+            "vi": "Bay đến TP.HCM + xe đến Mũi Né",
+            "en": "Fly to Ho Chi Minh City + bus to Mui Ne"
+          },
+          "duration_min": 480,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30"
+          ],
+          "departures_back": [
+            "07:00",
+            "10:00",
+            "13:00"
+          ],
+          "price_min_vnd": 1500000,
+          "price_max_vnd": 4000000,
+          "arrival_point": "mui-ne-drop",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest"
+          ],
+          "cons": [
+            "transfer_needed",
+            "long_ride"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Từ Tân Sơn Nhất đi xe khách hoặc limousine khoảng 4 giờ.",
+            "en": "From Tan Son Nhat it is about 4 hours by bus or limousine."
+          }
+        }
+      ]
+    },
+    {
+      "destination": "phong-nha",
+      "profile": {
+        "warnings": [
+          "long_distances",
+          "flooding_rainy_season",
+          "typhoon_season"
+        ],
+        "rainy_months": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "walkable_center": false,
+        "provider_slugs": [],
+        "note": {
+          "vi": "Thị trấn nhỏ, các hang động cách 5–50 km; thuê xe máy hoặc đặt tour có xe đưa đón.",
+          "en": "A small town with caves 5–50 km away; rent a motorbike or book tours that include transport."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "vdh-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Đồng Hới",
+            "en": "Dong Hoi Airport (VDH)"
+          },
+          "lat": 17.515,
+          "lng": 106.591,
+          "transfers": [
+            {
+              "mode": "hotel_pickup",
+              "minutes": 50,
+              "price_min_vnd": 400000,
+              "price_max_vnd": 600000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "Nên đặt trước với khách sạn hoặc homestay.",
+                "en": "Book ahead with your hotel or homestay."
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 50,
+              "price_min_vnd": 400000,
+              "price_max_vnd": 600000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "dong-hoi-station",
+          "kind": "train_station",
+          "name": {
+            "vi": "Ga Đồng Hới",
+            "en": "Dong Hoi Station"
+          },
+          "lat": 17.469,
+          "lng": 106.601,
+          "transfers": [
+            {
+              "mode": "hotel_pickup",
+              "minutes": 50,
+              "price_min_vnd": 400000,
+              "price_max_vnd": 600000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 50,
+              "price_min_vnd": 400000,
+              "price_max_vnd": 600000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "phong-nha-center",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Trung tâm thị trấn Phong Nha",
+            "en": "Phong Nha town center"
+          },
+          "lat": 17.61,
+          "lng": 106.31,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Xe giường nằm thường trả khách ngay trong thị trấn.",
+                "en": "Sleeper buses usually stop right in town."
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-phong-nha-flight",
+          "origin": "hcm",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 90,
+          "departures_out": [
+            "09:00",
+            "15:00"
+          ],
+          "departures_back": [
+            "11:30",
+            "17:30"
+          ],
+          "price_min_vnd": 900000,
+          "price_max_vnd": 2600000,
+          "arrival_point": "vdh-airport",
+          "pickup": {
+            "vi": "Sân bay Tân Sơn Nhất",
+            "en": "Tan Son Nhat Airport (SGN)"
+          },
+          "pros": [
+            "fastest"
+          ],
+          "cons": [
+            "few_departures",
+            "airport_transfer"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-phong-nha-train",
+          "origin": "hcm",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 1380,
+          "departures_out": [
+            "06:00",
+            "09:00",
+            "19:00"
+          ],
+          "departures_back": [
+            "06:00",
+            "12:00",
+            "20:00"
+          ],
+          "price_min_vnd": 750000,
+          "price_max_vnd": 1700000,
+          "arrival_point": "dong-hoi-station",
+          "pickup": {
+            "vi": "Ga Sài Gòn (quận 3)",
+            "en": "Saigon Station (District 3)"
+          },
+          "pros": [
+            "scenic",
+            "saves_hotel_night"
+          ],
+          "cons": [
+            "long_ride",
+            "transfer_needed"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-phong-nha-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 75,
+          "departures_out": [
+            "09:00",
+            "15:00"
+          ],
+          "departures_back": [
+            "11:30",
+            "17:30"
+          ],
+          "price_min_vnd": 800000,
+          "price_max_vnd": 2300000,
+          "arrival_point": "vdh-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest"
+          ],
+          "cons": [
+            "few_departures",
+            "airport_transfer"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-phong-nha-sleeper_bus",
+          "origin": "hanoi",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 600,
+          "departures_out": [
+            "17:00",
+            "18:00",
+            "19:00"
+          ],
+          "departures_back": [
+            "17:00",
+            "18:00",
+            "20:00"
+          ],
+          "price_min_vnd": 350000,
+          "price_max_vnd": 500000,
+          "arrival_point": "phong-nha-center",
+          "pickup": {
+            "vi": "Bến xe Mỹ Đình, Giáp Bát hoặc văn phòng nhà xe gần phố cổ",
+            "en": "My Dinh or Giap Bat bus station, or the operator's office near the Old Quarter"
+          },
+          "pros": [
+            "cheapest",
+            "saves_hotel_night",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "long_ride"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-phong-nha-train",
+          "origin": "hanoi",
+          "mode": "train",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 660,
+          "departures_out": [
+            "19:30",
+            "22:15"
+          ],
+          "departures_back": [
+            "19:00",
+            "21:00"
+          ],
+          "price_min_vnd": 400000,
+          "price_max_vnd": 1000000,
+          "arrival_point": "dong-hoi-station",
+          "pickup": {
+            "vi": "Ga Hà Nội (đường Lê Duẩn)",
+            "en": "Hanoi Station (Le Duan street)"
+          },
+          "pros": [
+            "saves_hotel_night",
+            "comfortable"
+          ],
+          "cons": [
+            "long_ride",
+            "transfer_needed"
+          ],
+          "providers": [
+            "vietnam-railways"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "can-tho",
+      "profile": {
+        "warnings": [
+          "flooding_rainy_season",
+          "strong_sun"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "walkable_center": true,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "be",
+          "mai-linh-taxi"
+        ],
+        "note": {
+          "vi": "Bến Ninh Kiều và trung tâm đi bộ được; chợ nổi Cái Răng nên đi thuyền từ sáng sớm.",
+          "en": "Ninh Kieu wharf and the center are walkable; reach Cai Rang floating market by boat early in the morning."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "vca-airport",
+          "kind": "airport",
+          "name": {
+            "vi": "Sân bay Cần Thơ",
+            "en": "Can Tho Airport (VCA)"
+          },
+          "lat": 10.085,
+          "lng": 105.712,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 20,
+              "price_min_vnd": 100000,
+              "price_max_vnd": 150000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 20,
+              "price_min_vnd": 120000,
+              "price_max_vnd": 200000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "can-tho-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe Trung tâm Cần Thơ",
+            "en": "Can Tho Central Bus Station"
+          },
+          "lat": 10.007,
+          "lng": 105.75,
+          "transfers": [
+            {
+              "mode": "operator_shuttle",
+              "minutes": 20,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Nhà xe lớn có xe trung chuyển miễn phí về trung tâm.",
+                "en": "Major operators run a free van to the center."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 15,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "can-tho-limousine-drop",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Văn phòng nhà xe limousine ở trung tâm",
+            "en": "Limousine operator offices in the center"
+          },
+          "lat": 10.034,
+          "lng": 105.784,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Nhiều xe trả tận khách sạn.",
+                "en": "Many vans drop off at your hotel."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 20000,
+              "price_max_vnd": 50000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-can-tho-sleeper_bus",
+          "origin": "hcm",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 240,
+          "departures_out": [
+            "05:00",
+            "08:00",
+            "11:00",
+            "14:00",
+            "17:00",
+            "20:00"
+          ],
+          "departures_back": [
+            "05:00",
+            "08:00",
+            "11:00",
+            "14:00",
+            "17:00",
+            "20:00"
+          ],
+          "price_min_vnd": 160000,
+          "price_max_vnd": 220000,
+          "arrival_point": "can-tho-bus-station",
+          "pickup": {
+            "vi": "Bến xe Miền Tây hoặc văn phòng nhà xe ở trung tâm",
+            "en": "Mien Tay bus station or the operator's city office"
+          },
+          "pros": [
+            "cheapest",
+            "frequent"
+          ],
+          "cons": [],
+          "providers": [
+            "futa-phuong-trang",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Xe chạy gần như mỗi giờ trong ngày.",
+            "en": "Buses leave roughly every hour."
+          }
+        },
+        {
+          "slug": "hcm-can-tho-limousine",
+          "origin": "hcm",
+          "mode": "limousine",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 210,
+          "departures_out": [
+            "06:00",
+            "08:00",
+            "11:00",
+            "14:00",
+            "17:00"
+          ],
+          "departures_back": [
+            "06:00",
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:00"
+          ],
+          "price_min_vnd": 200000,
+          "price_max_vnd": 300000,
+          "arrival_point": "can-tho-limousine-drop",
+          "pickup": {
+            "vi": "Văn phòng nhà xe ở trung tâm hoặc đón tận nơi trong nội thành",
+            "en": "The operator's city office or door pickup in central districts"
+          },
+          "pros": [
+            "comfortable",
+            "door_to_door"
+          ],
+          "cons": [],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hanoi-can-tho-flight",
+          "origin": "hanoi",
+          "mode": "flight",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 130,
+          "departures_out": [
+            "06:30",
+            "10:00",
+            "14:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "08:30",
+            "12:00",
+            "16:00",
+            "20:00"
+          ],
+          "price_min_vnd": 1300000,
+          "price_max_vnd": 3500000,
+          "arrival_point": "vca-airport",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest"
+          ],
+          "cons": [
+            "airport_transfer",
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "destination": "vung-tau",
+      "profile": {
+        "warnings": [
+          "heavy_traffic",
+          "strong_sun"
+        ],
+        "rainy_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "walkable_center": false,
+        "provider_slugs": [
+          "grab",
+          "xanh-sm",
+          "be",
+          "mai-linh-taxi",
+          "vinasun-taxi"
+        ],
+        "note": {
+          "vi": "Bãi Trước, Bãi Sau và tượng Chúa cách nhau vài km; gọi xe hoặc thuê xe máy, cuối tuần đường về TP.HCM rất đông.",
+          "en": "Front Beach, Back Beach and the Christ statue are a few km apart; use ride-hailing or a rented motorbike, and expect heavy weekend traffic back to HCMC."
+        }
+      },
+      "local_options": [],
+      "arrival_points": [
+        {
+          "code": "vung-tau-limousine-drop",
+          "kind": "drop_off",
+          "name": {
+            "vi": "Văn phòng nhà xe limousine ở trung tâm",
+            "en": "Limousine operator offices in the center"
+          },
+          "lat": 10.346,
+          "lng": 107.08,
+          "transfers": [
+            {
+              "mode": "walk",
+              "minutes": 10,
+              "price_min_vnd": 0,
+              "price_max_vnd": 0,
+              "price_unit": "per_person",
+              "note": {
+                "vi": "Nhiều xe trả tận khách sạn.",
+                "en": "Many vans drop off at your hotel."
+              }
+            },
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 20000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "vung-tau-bus-station",
+          "kind": "bus_station",
+          "name": {
+            "vi": "Bến xe Vũng Tàu",
+            "en": "Vung Tau Bus Station"
+          },
+          "lat": 10.352,
+          "lng": 107.086,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 70000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "code": "vung-tau-pier",
+          "kind": "pier",
+          "name": {
+            "vi": "Bến tàu cánh ngầm Vũng Tàu",
+            "en": "Vung Tau hydrofoil pier"
+          },
+          "lat": 10.338,
+          "lng": 107.075,
+          "transfers": [
+            {
+              "mode": "ride_hailing",
+              "minutes": 10,
+              "price_min_vnd": 30000,
+              "price_max_vnd": 60000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            },
+            {
+              "mode": "taxi",
+              "minutes": 10,
+              "price_min_vnd": 50000,
+              "price_max_vnd": 100000,
+              "price_unit": "per_vehicle",
+              "note": {
+                "vi": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "slug": "hcm-vung-tau-limousine",
+          "origin": "hcm",
+          "mode": "limousine",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 150,
+          "departures_out": [
+            "05:30",
+            "07:00",
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:00"
+          ],
+          "departures_back": [
+            "05:30",
+            "08:00",
+            "11:00",
+            "14:00",
+            "16:00",
+            "18:00"
+          ],
+          "price_min_vnd": 160000,
+          "price_max_vnd": 250000,
+          "arrival_point": "vung-tau-limousine-drop",
+          "pickup": {
+            "vi": "Văn phòng nhà xe ở trung tâm hoặc đón tận nơi trong nội thành",
+            "en": "The operator's city office or door pickup in central districts"
+          },
+          "pros": [
+            "door_to_door",
+            "comfortable",
+            "frequent"
+          ],
+          "cons": [
+            "book_ahead_peak"
+          ],
+          "providers": [
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-vung-tau-sleeper_bus",
+          "origin": "hcm",
+          "mode": "sleeper_bus",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 150,
+          "departures_out": [
+            "06:00",
+            "08:00",
+            "10:00",
+            "13:00",
+            "16:00",
+            "19:00"
+          ],
+          "departures_back": [
+            "06:00",
+            "08:00",
+            "11:00",
+            "14:00",
+            "16:00",
+            "18:00"
+          ],
+          "price_min_vnd": 120000,
+          "price_max_vnd": 180000,
+          "arrival_point": "vung-tau-bus-station",
+          "pickup": {
+            "vi": "Bến xe Miền Đông mới hoặc văn phòng nhà xe ở trung tâm",
+            "en": "New Mien Dong bus station or the operator's city office"
+          },
+          "pros": [
+            "cheapest",
+            "frequent"
+          ],
+          "cons": [],
+          "providers": [
+            "futa-phuong-trang",
+            "vexere"
+          ],
+          "note": {
+            "vi": "",
+            "en": ""
+          }
+        },
+        {
+          "slug": "hcm-vung-tau-ferry",
+          "origin": "hcm",
+          "mode": "ferry",
+          "title": {
+            "vi": "",
+            "en": ""
+          },
+          "duration_min": 120,
+          "departures_out": [
+            "08:00",
+            "10:00",
+            "12:00",
+            "14:00"
+          ],
+          "departures_back": [
+            "10:00",
+            "12:00",
+            "14:00",
+            "16:00"
+          ],
+          "price_min_vnd": 320000,
+          "price_max_vnd": 400000,
+          "arrival_point": "vung-tau-pier",
+          "pickup": {
+            "vi": "Bến tàu Bạch Đằng (quận 1)",
+            "en": "Bach Dang pier (District 1)"
+          },
+          "pros": [
+            "scenic",
+            "city_center_dropoff"
+          ],
+          "cons": [
+            "weather_dependent",
+            "book_ahead_peak"
+          ],
+          "providers": [],
+          "note": {
+            "vi": "Tàu cánh ngầm tránh được kẹt xe cuối tuần; giờ chạy thay đổi theo mùa.",
+            "en": "The hydrofoil skips weekend traffic; timetables change by season."
+          }
+        },
+        {
+          "slug": "hanoi-vung-tau-combo",
+          "origin": "hanoi",
+          "mode": "combo",
+          "title": {
+            "vi": "Bay đến TP.HCM + limousine đến Vũng Tàu",
+            "en": "Fly to Ho Chi Minh City + limousine to Vung Tau"
+          },
+          "duration_min": 360,
+          "departures_out": [
+            "06:00",
+            "08:30",
+            "11:30"
+          ],
+          "departures_back": [
+            "08:00",
+            "11:00",
+            "14:00"
+          ],
+          "price_min_vnd": 1400000,
+          "price_max_vnd": 3800000,
+          "arrival_point": "vung-tau-limousine-drop",
+          "pickup": {
+            "vi": "Sân bay Nội Bài",
+            "en": "Noi Bai Airport (HAN)"
+          },
+          "pros": [
+            "fastest"
+          ],
+          "cons": [
+            "transfer_needed"
+          ],
+          "providers": [
+            "vietnam-airlines",
+            "vietjet-air",
+            "bamboo-airways",
+            "vietravel-airlines",
+            "vexere"
+          ],
+          "note": {
+            "vi": "Có limousine đón tại Tân Sơn Nhất đi thẳng Vũng Tàu.",
+            "en": "Some limousines pick up at Tan Son Nhat and go straight to Vung Tau."
+          }
+        }
+      ]
+    }
+  ]
+}

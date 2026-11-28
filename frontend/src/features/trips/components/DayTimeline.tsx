@@ -11,13 +11,15 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { Bike, Car, ExternalLink, Footprints, Map, RefreshCw } from "lucide-react";
+import { Bike, Car, ExternalLink, Footprints, Map, RefreshCw, Smartphone } from "lucide-react";
+import { useOpenApp } from "@/features/transport/hooks/use-open-app";
+import type { TProvider } from "@/features/transport/types";
 import { Button } from "@/components/ui/button";
 import type { TLocale } from "@/i18n/config";
 import { t } from "@/i18n/translate";
 import { formatDistance, formatDuration, formatVndShort } from "@/lib/format";
 import { formatDate } from "../format";
-import { violationMessage, type TTripStrings } from "../strings";
+import { itemTitle, violationMessage, type TTripStrings } from "../strings";
 import type { TItineraryDay, TItineraryItem, TTravelLeg, TViolation } from "../types";
 import { ItineraryItemRow, type TItemActions } from "./ItineraryItemRow";
 
@@ -34,20 +36,48 @@ type DayTimelineProps = {
   actionsFor: (item: TItineraryItem) => TItemActions;
   onReorder: (from: number, to: number) => void;
   onRegenerateDay: () => void;
+  /** Ride-hailing apps to book legs with (when the trip gets around by ride-hailing or taxi). */
+  rideApps: TProvider[];
+  transportHref: string;
   strings: TTripStrings;
 };
 
 const modeIcon = { walk: Footprints, motorbike: Bike, car: Car };
 
-function LegRow({ leg, lang, strings: s }: { leg: TTravelLeg; lang: TLocale; strings: TTripStrings }) {
+type LegRowProps = { leg: TTravelLeg; lang: TLocale; rideApps: TProvider[]; dropOff: string; strings: TTripStrings };
+
+/** Move to the next stop; ridden legs can be booked in a ride-hailing app with an estimated fare (E3-S4). */
+function LegRow({ leg, lang, rideApps, dropOff, strings: s }: LegRowProps) {
   const Icon = modeIcon[leg.mode];
+  const openApp = useOpenApp();
+  const bookable = leg.mode !== "walk" && rideApps.length > 0;
   return (
     <li aria-hidden={false} className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4rem_minmax(0,1fr)]">
       <span />
-      <span className="flex items-center gap-2 border-l border-dashed border-border py-1.5 pl-4 font-mono text-xs tabular-nums text-muted-foreground">
+      <span className="flex flex-wrap items-center gap-x-2 gap-y-1 border-l border-dashed border-border py-1.5 pl-4 font-mono text-xs tabular-nums text-muted-foreground">
         <Icon className="size-3.5 text-monsoon" aria-hidden />
         {t(s.leg, { mode: s.modes[leg.mode], minutes: leg.minutes, distance: formatDistance(lang, leg.distance_m) })}
-        {leg.cost_max_vnd > 0 && <span>· {formatVndShort(leg.cost_min_vnd)}–{formatVndShort(leg.cost_max_vnd)}</span>}
+        {leg.cost_max_vnd > 0 && (
+          <span title={s.transport.fareDisclaimer}>
+            · ≈ {formatVndShort(leg.cost_min_vnd)}–{formatVndShort(leg.cost_max_vnd)}
+          </span>
+        )}
+        {bookable && (
+          <span className="flex flex-wrap items-center gap-1 font-sans">
+            {rideApps.map((app) => (
+              <button
+                key={app.id}
+                type="button"
+                onClick={() => openApp(app, dropOff)}
+                aria-label={t(s.transport.openApp, { app: app.name })}
+                className="inline-flex h-6 items-center gap-1 rounded-md border border-border bg-card px-1.5 text-[0.7rem] font-semibold text-foreground transition-colors hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              >
+                <Smartphone className="size-3 text-monsoon" aria-hidden />
+                {app.name}
+              </button>
+            ))}
+          </span>
+        )}
       </span>
     </li>
   );
@@ -105,6 +135,8 @@ export function DayTimeline({
   actionsFor,
   onReorder,
   onRegenerateDay,
+  rideApps,
+  transportHref,
   strings: s,
 }: DayTimelineProps) {
   const sensors = useSensors(
@@ -178,9 +210,18 @@ export function DayTimeline({
                     violations={violations.filter((v) => v.item_id === item.id)}
                     actions={itemActions}
                     disabled={disabled}
+                    transportHref={transportHref}
                     strings={s}
                   />
-                  {item.travel_to_next && <LegRow leg={item.travel_to_next} lang={lang} strings={s} />}
+                  {item.travel_to_next && (
+                    <LegRow
+                      leg={item.travel_to_next}
+                      lang={lang}
+                      rideApps={rideApps}
+                      dropOff={next ? itemTitle(next, s, destinationName) : ""}
+                      strings={s}
+                    />
+                  )}
                   {gap >= minGapToShow && <GapRow minutes={gap} strings={s} />}
                 </Fragment>
               );
@@ -188,6 +229,10 @@ export function DayTimeline({
           </ol>
         </SortableContext>
       </DndContext>
+
+      {rideApps.length > 0 && day.items.some((i) => i.travel_to_next && i.travel_to_next.mode !== "walk") && (
+        <p className="text-xs text-muted-foreground">{s.transport.fareDisclaimer}</p>
+      )}
 
       {route?.embed && (
         <div className="overflow-hidden rounded-2xl border border-border bg-card p-2">

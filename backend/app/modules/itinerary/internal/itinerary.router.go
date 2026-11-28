@@ -37,5 +37,8 @@ func (r *ItineraryRouter) Register(router *gin.Engine) {
 		trips.GET("/:id/versions", p.ListVersions)
 		trips.POST("/:id/versions/:version/restore", middlewares.ValidateQueryParams[dto.LangQueryDto](), p.RestoreVersion)
 		trips.GET("/:id/items/:itemId/alternatives", middlewares.ValidateQueryParams[dto.LangQueryDto](), p.SuggestAlternatives)
+		// Epic 3: the trip's transport page and choice.
+		trips.GET("/:id/transport", middlewares.ValidateQueryParams[dto.LangQueryDto](), p.GetTripTransport)
+		trips.PUT("/:id/transport", middlewares.ValidateRequestBody[dto.SaveTransportDto](), p.SaveTripTransport)
 	}
 }

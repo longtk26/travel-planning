@@ -1,5 +1,6 @@
 // Mirrors the Go API DTOs (snake_case JSON) in backend/app/modules/itinerary/dto.
 import type { TAttribution, TGeoPoint, TPlaceCategory } from "@/features/places/types";
+import type { TGuide, TIntercityMode, TLocalEstimate, TLocalMode, TProvider, TTransfer, TTransferMode } from "@/features/transport/types";
 
 export type TBudgetLevel = "budget" | "mid" | "premium";
 export type TPace = "relaxed" | "balanced" | "packed";
@@ -39,8 +40,50 @@ export type TTrip = {
   itinerary_version: number;
   generated_source: TGenerationSource | null;
   notices: TNotice[];
+  transport: TTransportChoice;
   created_at: string;
   updated_at: string;
+};
+
+/** The trip's transport choice (Epic 3). */
+export type TTransportChoice = {
+  outbound_route_id: string | null;
+  outbound_depart_time: string | null;
+  return_route_id: string | null;
+  return_depart_time: string | null;
+  arrival_transfer: TTransferMode | "";
+  local_mode: TLocalMode | "";
+  effective_local_mode: TLocalMode;
+  arrive_block_min: number;
+  depart_block_min: number;
+};
+
+/** Arrival / departure item details with the chosen intercity transport. */
+export type TItemTransport = {
+  mode: TIntercityMode;
+  title: string;
+  providers: string[];
+  depart_time: string;
+  arrive_time: string;
+  day_offset: number;
+  point: { name: string; kind: string } | null;
+  transfer: TTransfer | null;
+  boarding_lead_min: number;
+};
+
+export type TTripTransportInfo = {
+  local_mode: TLocalMode;
+  local_chosen: boolean;
+  local: TLocalEstimate | null;
+  ride_apps: TProvider[];
+  taxis: TProvider[];
+};
+
+export type TTripTransport = {
+  trip: TTrip;
+  guide: TGuide;
+  local: TLocalEstimate[];
+  has_plan: boolean;
 };
 
 export type TItemPlace = {
@@ -87,6 +130,7 @@ export type TItineraryItem = {
   cost: TItemCost;
   travel_to_next: TTravelLeg | null;
   navigate_url?: string;
+  transport: TItemTransport | null;
 };
 
 export type TItineraryDay = {
@@ -132,6 +176,7 @@ export type TTripDetail = {
     check_out_min: number;
     buffer_min: number;
   };
+  transport: TTripTransportInfo;
 };
 
 export type TTripCard = {

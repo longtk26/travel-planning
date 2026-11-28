@@ -35,6 +35,8 @@ Without `GOOGLE_PLACES_API_KEY`, discovery is skipped.
 | `make recompute destination=da-lat` | Recompute ranking scores (all destinations when omitted) |
 | `make usage` | This month's Google calls per SKU vs. caps |
 | `make newmg name=add_x` | New SQL migration pair |
+| `make transport` | Upsert curated transport from `seeds/transport.json` (validates the whole file first) |
+| `make providers destination=da-lat force=1` | Find rental providers on Google (3 Text Search calls per destination, refreshed every 25 days; the worker also runs it) |
 
 The CLI behind these is `go run ./cmd/cli <command>`; it shares the API's Fx container without starting HTTP.
 
@@ -51,6 +53,22 @@ All endpoints accept `lang=vi|en` (Vietnamese default, English falls back to Vie
 | `GET /api/v1/places/:id/photos/:index?max_width=` | 302 to a short-lived Google photo URL (keeps the API key server-side; billable) |
 
 Google-sourced fields come with `attribution: {provider: "Google Maps", required: true}` — the UI must display it.
+
+## Transport API (Epic 3)
+
+| Endpoint | Notes |
+|---|---|
+| `GET /api/v1/destinations/:slug/transport?origin=hcm\|hanoi&lang=` | Public guide: intercity options from the origin (departures with arrival times, price per person one way, operators with phone/Zalo/booking links, "needs review" when not verified within 90 days), arrival points and transfers, local prices per mode, ride-hailing apps and taxis, rental directory |
+| `GET /api/v1/trips/:id/transport?lang=` | Trip page (edit-token cookie): the guide for the trip's origin, every local mode estimated with the itinerary's distances (recommended one flagged), current choice |
+| `PUT /api/v1/trips/:id/transport` | Replace the choice: `outbound`/`return` `{route_id, depart_time}`, `arrival_transfer`, `local_mode`. Sets arrive/depart times and the transfer/boarding blocks, re-times day 1 and the last day as a new itinerary version |
+
+The trip page (`GET /api/v1/trips/:id`) then carries the transport on arrival/departure items, legs priced with the
+chosen local mode (rented vehicles are paid per day, not per ride), and intercity, rental and transfer costs.
+Changing the departure city or hand-setting an arrival/departure time drops the routes it invalidates.
+
+Rental shops are discovered on Google (Text Search with a contact field mask, same Enterprise SKU and reservation as
+places). Their name, phone and rating live in `transport_provider_snapshots` (≤ 30 days, DB check); a shop without
+an unexpired snapshot is not listed. Shops without a phone, hotels, dealers and garages are skipped.
 
 ## Google Places rules baked into the code
 
@@ -75,3 +93,8 @@ Google-sourced fields come with `attribution: {provider: "Google Maps", required
 
 `seeds/destinations.json` (weather, budget) and `seeds/places/da-lat.csv` (durations, notes) are **approximate
 placeholder content** — review before launch. Ticket prices are left blank on purpose rather than guessed.
+
+`seeds/transport.json` (routes, departures, prices, arrival transfers, operator hotlines) is also **approximate
+placeholder content**: every option ships with `verified_at: null`, so the UI shows it as indicative until an admin
+verifies it (Epic 8). Local per-day/per-km prices default to national averages in
+`app/modules/transport/domain/rules/local.go` unless a destination overrides them in the seed.

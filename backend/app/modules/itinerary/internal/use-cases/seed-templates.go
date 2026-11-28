@@ -108,7 +108,7 @@ func (uc *ItineraryUseCases) validateTemplate(t *entity.Template, list []discove
 		PartySize: 2, BudgetLevel: entity.BudgetMid, Pace: t.Pace, Interests: t.Interests,
 		ArriveMin: rules.DefaultArriveMin, DepartMin: rules.DefaultDepartMin,
 	}
-	pc := newContext(trip, discoveryin.PlanningDestination{ID: t.DestinationID})
+	pc := newContext(trip, discoveryin.PlanningDestination{ID: t.DestinationID}, nil)
 	for i := range list {
 		f := toFacts(&list[i])
 		pc.places[f.ID] = f

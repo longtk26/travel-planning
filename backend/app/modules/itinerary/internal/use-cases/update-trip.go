@@ -17,6 +17,7 @@ func (uc *ItineraryUseCases) UpdateTrip(ctx context.Context, tripID, token strin
 	if err != nil {
 		return dto.TripDetailDto{}, err
 	}
+	before := *trip
 	if in.StartDate != nil {
 		start, err := rules.ParseDate(*in.StartDate)
 		if err != nil {
@@ -55,6 +56,7 @@ func (uc *ItineraryUseCases) UpdateTrip(ctx context.Context, tripID, token strin
 	if err := applyTimes(trip, arrive, depart); err != nil {
 		return dto.TripDetailDto{}, err
 	}
+	clearStaleTransport(&before, trip)
 
 	// A trip may keep its original start date once it is in the past; only a changed date must be today or later.
 	now := uc.now()
@@ -69,4 +71,28 @@ func (uc *ItineraryUseCases) UpdateTrip(ctx context.Context, tripID, token strin
 		return dto.TripDetailDto{}, exceptions.ErrInternalServerError("Failed to update trip", err)
 	}
 	return uc.tripDetail(ctx, trip, in.Lang)
+}
+
+// clearStaleTransport drops intercity choices that no longer match the trip (Epic 3): another departure city
+// invalidates both routes; a hand-set arrival or departure time replaces that route's time.
+func clearStaleTransport(before, trip *entity.Trip) {
+	c := &trip.Transport
+	clearOutbound := func() {
+		c.OutboundRouteID, c.OutboundDepartMin, c.ArrivalTransfer = nil, nil, ""
+		trip.ArriveBlockMin = rules.ArriveBlockMin
+	}
+	clearReturn := func() {
+		c.ReturnRouteID, c.ReturnDepartMin = nil, nil
+		trip.DepartBlockMin = rules.DepartBlockMin
+	}
+	if trip.OriginCity != before.OriginCity {
+		clearOutbound()
+		clearReturn()
+	}
+	if trip.ArriveMin != before.ArriveMin && c.OutboundRouteID != nil {
+		clearOutbound()
+	}
+	if trip.DepartMin != before.DepartMin && c.ReturnRouteID != nil {
+		clearReturn()
+	}
 }

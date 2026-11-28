@@ -307,10 +307,11 @@ func (f *fakeUsage) count(sku discoveryout.SKU) int {
 }
 
 type fakeGoogle struct {
-	enabled bool
-	details map[string]*discoveryout.PlaceDetails // google place id → details
-	search  map[string][]discoveryout.PlaceDetails
-	calls   int
+	enabled    bool
+	details    map[string]*discoveryout.PlaceDetails // google place id → details
+	search     map[string][]discoveryout.PlaceDetails
+	businesses map[string][]discoveryout.BusinessDetails
+	calls      int
 }
 
 func (f *fakeGoogle) Enabled() bool { return f.enabled }
@@ -318,6 +319,11 @@ func (f *fakeGoogle) Enabled() bool { return f.enabled }
 func (f *fakeGoogle) SearchText(_ context.Context, query string, _ entity.GeoBounds, _ int) ([]discoveryout.PlaceDetails, error) {
 	f.calls++
 	return f.search[query], nil
+}
+
+func (f *fakeGoogle) SearchBusinesses(_ context.Context, query string, _ entity.GeoBounds, _ int) ([]discoveryout.BusinessDetails, error) {
+	f.calls++
+	return f.businesses[query], nil
 }
 
 func (f *fakeGoogle) GetPlaceDetails(_ context.Context, id string) (*discoveryout.PlaceDetails, error) {

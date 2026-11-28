@@ -136,7 +136,7 @@ func ScheduleDay(in ScheduleInput) ([]entity.Item, []Dropped) {
 	}
 
 	if f.Arrive {
-		s.emit(entity.Item{Type: entity.ItemTransport, Kind: entity.KindArrive, StartMin: f.Start, EndMin: f.Start + ArriveBlockMin})
+		s.emit(entity.Item{Type: entity.ItemTransport, Kind: entity.KindArrive, StartMin: f.Start, EndMin: min(f.Start+f.ArriveBlock, MinutesPerDay)})
 	}
 	s.run()
 	s.finish()
@@ -232,8 +232,8 @@ func (s *scheduler) finish() {
 		}
 	}
 	if f.Depart {
-		start := max(s.t, f.End-DepartBlockMin)
-		end := min(start+DepartBlockMin, MinutesPerDay)
+		start := max(s.t, f.End-f.DepartBlock)
+		end := min(start+f.DepartBlock, MinutesPerDay)
 		if end > start {
 			s.emit(entity.Item{Type: entity.ItemTransport, Kind: entity.KindDepart, StartMin: start, EndMin: end})
 		}

@@ -16,7 +16,7 @@ func codes(vs []Violation) map[string]int {
 
 func middleFrame(date ...int) DayFrame {
 	c := DefaultConstraints(entity.PaceBalanced)
-	return DayFrame{Index: 0, Date: monday, Start: c.Pace.DayStart, End: c.Pace.DayEnd}
+	return DayFrame{Index: 0, Date: monday, Start: c.Pace.DayStart, End: c.Pace.DayEnd, ArriveBlock: ArriveBlockMin, DepartBlock: DepartBlockMin}
 }
 
 func validateDay(t *testing.T, f DayFrame, places map[string]*entity.PlaceFacts, items ...entity.Item) []Violation {
