@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Clock, Copy, ExternalLink, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
+import { Clock, Copy, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import type { TLocale } from "@/i18n/config";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { roomOptionLabel, stayMessage } from "../format";
 import type { TStayStrings } from "../strings";
 import type { TPriceRange, TStay, TStayMessageContext } from "../types";
+import { BookingLinks } from "./BookingLinks";
 import { StayTypeIcon } from "./StayTypeIcon";
 
 function range(r: TPriceRange): string {
@@ -114,24 +115,29 @@ export function StayCard({ stay: st, lang, strings: s, stringsVi, nights, messag
       )}
 
       <p className="flex items-center gap-1 text-xs text-muted-foreground">
-        <Clock className="size-3.5" aria-hidden />
+        <Clock className="size-3.5 shrink-0" aria-hidden />
         {t(s.checkInOut, { in: st.check_in, out: st.check_out })}
       </p>
 
+      {st.address && (
+        <p className="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
+          <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary/80" aria-hidden />
+          <span>{st.address}</span>
+        </p>
+      )}
+
       {children}
 
-      <div className="ticket-divider flex flex-col gap-2 pt-3">
-        <div className="flex flex-wrap gap-2" title={s.bookHint}>
-          {st.booking.map((b) => (
-            <Button key={b.channel} asChild variant="outline" className={linkClass}>
-              <a href={b.url} target="_blank" rel="noopener noreferrer nofollow">
-                <ExternalLink data-icon="inline-start" />
-                {s.book[b.channel]}
-              </a>
-            </Button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
+      <div className="ticket-divider flex flex-col gap-2.5 pt-3">
+        {st.booking.length > 0 && (
+          <div className="flex flex-col gap-1.5">
+            <span className="font-mono text-[0.68rem] font-medium tracking-[0.08em] uppercase text-muted-foreground">
+              {s.trip.bookOnline}
+            </span>
+            <BookingLinks links={st.booking} labels={s.book} hint={s.bookHint} />
+          </div>
+        )}
+        <div className="flex flex-wrap gap-1.5">
           {st.dial && (
             <Button asChild variant="ghost" className={linkClass}>
               <a href={`tel:${st.dial}`}>

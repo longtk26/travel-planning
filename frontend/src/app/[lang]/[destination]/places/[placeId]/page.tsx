@@ -120,6 +120,37 @@ async function PlaceDetail({ params }: Props) {
             }}
           />
 
+          {/* Mobile Quick Actions & Address — keeps Directions + Add to trip above the fold on phones */}
+          <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 lg:hidden">
+            {place.address && (
+              <p className="flex items-start gap-2 text-sm leading-snug text-foreground">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                <span>{place.address}</span>
+              </p>
+            )}
+            <div className="grid gap-2 sm:grid-cols-2">
+              {place.google_maps_url && (
+                <Button asChild size="lg" className="h-11 w-full rounded-xl font-semibold">
+                  <a href={place.google_maps_url} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink data-icon="inline-start" />
+                    {dict.place.openInMaps}
+                  </a>
+                </Button>
+              )}
+              <AddToTrip
+                lang={lang}
+                placeId={place.id}
+                destination={place.destination}
+                strings={{
+                  addToTrip: dict.place.addToTrip,
+                  addToTripHint: dict.place.addToTripHint,
+                  noTripYet: dict.place.noTripYet,
+                  startTrip: dict.place.startTrip,
+                }}
+              />
+            </div>
+          </div>
+
           {place.editorial_note && (
             <figure className="rounded-2xl border border-border border-l-4 border-l-primary bg-card p-5 sm:p-6">
               <figcaption className="mb-2 font-mono text-xs font-medium tracking-wider uppercase text-primary">
@@ -174,13 +205,13 @@ async function PlaceDetail({ params }: Props) {
           <Facts place={place} dict={dict} />
 
           {place.address && (
-            <div className="ticket-divider flex flex-col gap-1 pt-4">
+            <div className="ticket-divider hidden flex-col gap-1 pt-4 lg:flex">
               <span className="text-xs font-medium text-muted-foreground">{dict.place.address}</span>
               <p className="text-sm leading-relaxed text-foreground">{place.address}</p>
             </div>
           )}
 
-          <div className="ticket-divider flex flex-col gap-2.5 pt-4">
+          <div className="ticket-divider hidden flex-col gap-2.5 pt-4 lg:flex">
             {place.google_maps_url && (
               <Button asChild size="lg" className="h-11 w-full rounded-xl font-semibold">
                 <a href={place.google_maps_url} target="_blank" rel="noopener noreferrer">

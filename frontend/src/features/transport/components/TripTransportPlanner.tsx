@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft, CalendarDays, Info, Users, X } from "lucide-react";
+import { CalendarDays, Info, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { TripWorkspaceHeader, type TWorkspaceStrings } from "@/features/trips/components/TripWorkspaceHeader";
 import { formatTripDates } from "@/features/trips/format";
 import type { TTripTransport } from "@/features/trips/types";
 import type { TLocale } from "@/i18n/config";
-import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { useTransportDraft } from "../hooks/use-transport-draft";
 import { useTripTransport } from "../hooks/use-trip-transport";
@@ -29,10 +28,11 @@ type TripTransportPlannerProps = {
   strings: TTransportStrings;
   stringsVi: TTransportStrings;
   common: TCommonStrings;
+  workspace: TWorkspaceStrings;
 };
 
 /** The trip's transport page (E3-S1/S2/S3/S5). It loads in the browser, which holds the trip's edit cookie. */
-export function TripTransportPlanner({ lang, tripId, strings: s, stringsVi, common }: TripTransportPlannerProps) {
+export function TripTransportPlanner({ lang, tripId, strings: s, stringsVi, common, workspace }: TripTransportPlannerProps) {
   const transport = useTripTransport(tripId, lang);
   if (transport.isLoading) return <PlannerSkeleton />;
   if (transport.notFound) {
@@ -63,6 +63,7 @@ export function TripTransportPlanner({ lang, tripId, strings: s, stringsVi, comm
       strings={s}
       stringsVi={stringsVi}
       common={common}
+      workspace={workspace}
     />
   );
 }
@@ -74,9 +75,10 @@ type TransportFormProps = {
   strings: TTransportStrings;
   stringsVi: TTransportStrings;
   common: TCommonStrings;
+  workspace: TWorkspaceStrings;
 };
 
-function TransportForm({ data, lang, save, strings: s, stringsVi, common }: TransportFormProps) {
+function TransportForm({ data, lang, save, strings: s, stringsVi, common, workspace }: TransportFormProps) {
   const draft = useTransportDraft(data);
   const { trip, guide, local } = data;
   const name = trip.destination.name;
@@ -132,42 +134,30 @@ function TransportForm({ data, lang, save, strings: s, stringsVi, common }: Tran
   }
 
   return (
-    <div className="flex flex-col gap-12 pb-28">
-      <header className="flex flex-col gap-4">
-        <Link
-          href={routes.trip(lang, trip.id)}
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" aria-hidden />
-          {s.trip.backToTrip}
-        </Link>
-        <span className="font-mono text-xs font-medium tracking-wider uppercase text-primary">
-          {s.trip.eyebrow} · {name}
-        </span>
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">{s.trip.title}</h1>
-        <p className="max-w-[62ch] text-base leading-relaxed text-muted-foreground">{s.trip.subtitle}</p>
-        <ul className="flex flex-wrap gap-2">
-          {[
+    <div className="flex flex-col gap-10 pb-36 md:gap-12 md:pb-24">
+      <div className="flex flex-col gap-4">
+        <TripWorkspaceHeader
+          lang={lang}
+          tripId={trip.id}
+          activeTab="transport"
+          destination={trip.destination}
+          title={s.trip.title}
+          subtitle={s.trip.subtitle}
+          chips={[
             { icon: <CalendarDays className="size-3.5 text-primary" />, text: formatTripDates(lang, trip.start_date, trip.days) },
             { icon: <Users className="size-3.5 text-primary" />, text: t(common.people, { count: trip.party_size }) },
-            ...(trip.origin_city !== "other" ? [{ icon: null, text: s.origins[trip.origin_city] }] : []),
-          ].map((chip) => (
-            <li
-              key={chip.text}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs tabular-nums text-foreground"
-            >
-              {chip.icon}
-              {chip.text}
-            </li>
-          ))}
-        </ul>
+            ...(trip.origin_city !== "other" ? [{ text: s.origins[trip.origin_city] }] : []),
+          ]}
+          showStayTab={trip.nights > 0}
+          strings={workspace}
+        />
         {noRoutes && (
           <p className="flex items-start gap-2 rounded-xl border border-border bg-monsoon-soft px-3.5 py-2.5 text-sm text-foreground">
             <Info className="mt-0.5 size-4 shrink-0 text-monsoon" aria-hidden />
             {s.trip.otherOrigin}
           </p>
         )}
-      </header>
+      </div>
 
       {!noRoutes && (
         <section className="flex flex-col gap-5" aria-labelledby="outbound-title">
@@ -239,7 +229,7 @@ function TransportForm({ data, lang, save, strings: s, stringsVi, common }: Tran
         />
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/90 backdrop-blur-md">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-background/95 backdrop-blur-md md:bottom-0">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <span className="text-sm text-muted-foreground">{draft.dirty ? s.trip.unsaved : ""}</span>
           <div className="flex items-center gap-2">

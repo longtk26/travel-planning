@@ -42,6 +42,7 @@ async function TripStay({ params }: Props) {
         retry: dict.trip.retry,
         people: dict.trip.people,
       }}
+      workspace={dict.trip.workspace}
     />
   );
 }

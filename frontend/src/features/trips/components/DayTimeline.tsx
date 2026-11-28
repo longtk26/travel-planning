@@ -22,6 +22,7 @@ import { formatDate } from "../format";
 import { itemTitle, violationMessage, type TTripStrings } from "../strings";
 import type { TItineraryDay, TItineraryItem, TTravelLeg, TViolation } from "../types";
 import { ItineraryItemRow, type TItemActions, type TStayBlock } from "./ItineraryItemRow";
+import type { TPlaceInspection } from "./PlaceDetailSheet";
 
 const embedKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY;
 const minGapToShow = 45;
@@ -34,6 +35,7 @@ type DayTimelineProps = {
   violations: TViolation[];
   disabled: boolean;
   actionsFor: (item: TItineraryItem) => TItemActions;
+  onInspectPlace: (inspection: TPlaceInspection) => void;
   onReorder: (from: number, to: number) => void;
   onRegenerateDay: () => void;
   /** Ride-hailing apps to book legs with (when the trip gets around by ride-hailing or taxi). */
@@ -53,9 +55,9 @@ function LegRow({ leg, lang, rideApps, dropOff, strings: s }: LegRowProps) {
   const openApp = useOpenApp();
   const bookable = leg.mode !== "walk" && rideApps.length > 0;
   return (
-    <li aria-hidden={false} className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4rem_minmax(0,1fr)]">
+    <li aria-hidden={false} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-2.5 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-3">
       <span />
-      <span className="flex flex-wrap items-center gap-x-2 gap-y-1 border-l border-dashed border-border py-1.5 pl-4 font-mono text-xs tabular-nums text-muted-foreground">
+      <span className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-l border-dashed border-border py-2 pl-4 font-mono text-xs tabular-nums text-muted-foreground">
         <Icon className="size-3.5 text-monsoon" aria-hidden />
         {t(s.leg, { mode: s.modes[leg.mode], minutes: leg.minutes, distance: formatDistance(lang, leg.distance_m) })}
         {leg.cost_max_vnd > 0 && (
@@ -64,14 +66,14 @@ function LegRow({ leg, lang, rideApps, dropOff, strings: s }: LegRowProps) {
           </span>
         )}
         {bookable && (
-          <span className="flex flex-wrap items-center gap-1 font-sans">
+          <span className="flex flex-wrap items-center gap-1.5 font-sans">
             {rideApps.map((app) => (
               <button
                 key={app.id}
                 type="button"
                 onClick={() => openApp(app, dropOff)}
                 aria-label={t(s.transport.openApp, { app: app.name })}
-                className="inline-flex h-6 items-center gap-1 rounded-md border border-border bg-card px-1.5 text-[0.7rem] font-semibold text-foreground transition-colors hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-card px-2.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none sm:h-7 sm:px-2 sm:text-[0.72rem]"
               >
                 <Smartphone className="size-3 text-monsoon" aria-hidden />
                 {app.name}
@@ -86,7 +88,7 @@ function LegRow({ leg, lang, rideApps, dropOff, strings: s }: LegRowProps) {
 
 function GapRow({ minutes, strings: s }: { minutes: number; strings: TTripStrings }) {
   return (
-    <li className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4rem_minmax(0,1fr)]">
+    <li className="grid grid-cols-[3rem_minmax(0,1fr)] gap-2.5 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-3">
       <span />
       <span className="rounded-xl border border-dashed border-border bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
         {t(s.free, { duration: formatDuration(s.units, minutes) })}
@@ -134,6 +136,7 @@ export function DayTimeline({
   violations,
   disabled,
   actionsFor,
+  onInspectPlace,
   onReorder,
   onRegenerateDay,
   rideApps,
@@ -212,6 +215,17 @@ export function DayTimeline({
                     violations={violations.filter((v) => v.item_id === item.id)}
                     actions={itemActions}
                     disabled={disabled}
+                    onInspectPlace={
+                      item.place?.available
+                        ? () =>
+                            onInspectPlace({
+                              item,
+                              dayIndex: day.index,
+                              prevTitle: prev ? itemTitle(prev, s, destinationName) : undefined,
+                              incomingLeg: prev?.travel_to_next ?? null,
+                            })
+                        : undefined
+                    }
                     transportHref={transportHref}
                     stay={stay}
                     strings={s}

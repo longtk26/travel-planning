@@ -138,31 +138,33 @@ async function Overview({ params }: { params: Params }) {
               {overview.tagline}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button asChild size="lg" className="h-11 rounded-xl px-5 text-sm font-semibold">
+            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <Button asChild size="lg" className="h-11 w-full rounded-xl px-5 text-sm font-semibold sm:w-auto">
                 <Link href={routes.plan(lang, slug)}>
                   <Route data-icon="inline-start" />
                   {dict.destination.planTrip}
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-5 text-sm font-semibold">
-                <Link href={routes.places(lang, slug)}>
-                  {dict.destination.seePlaces}
-                  <ArrowRight data-icon="inline-end" />
-                </Link>
-              </Button>
-              <Button asChild variant="ghost" size="lg" className="h-11 rounded-xl px-4 text-sm font-semibold">
-                <Link href={routes.transport(lang, slug)} title={dict.transport.seeTransportHint}>
-                  <BusFront data-icon="inline-start" className="text-monsoon" />
-                  {dict.transport.seeTransport}
-                </Link>
-              </Button>
-              <Button asChild variant="ghost" size="lg" className="h-11 rounded-xl px-4 text-sm font-semibold">
-                <Link href={routes.stays(lang, slug)}>
-                  <BedDouble data-icon="inline-start" className="text-pine" />
-                  {dict.stay.seeStays}
-                </Link>
-              </Button>
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center">
+                <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-3 text-xs font-semibold sm:px-5 sm:text-sm">
+                  <Link href={routes.places(lang, slug)}>
+                    <Compass data-icon="inline-start" className="hidden text-primary sm:inline" />
+                    <span className="truncate">{dict.destination.seePlaces}</span>
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-3 text-xs font-semibold sm:border-transparent sm:bg-transparent sm:px-4 sm:text-sm sm:shadow-none">
+                  <Link href={routes.transport(lang, slug)} title={dict.transport.seeTransportHint}>
+                    <BusFront data-icon="inline-start" className="shrink-0 text-monsoon" />
+                    <span className="truncate">{dict.transport.eyebrow}</span>
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-3 text-xs font-semibold sm:border-transparent sm:bg-transparent sm:px-4 sm:text-sm sm:shadow-none">
+                  <Link href={routes.stays(lang, slug)}>
+                    <BedDouble data-icon="inline-start" className="shrink-0 text-pine" />
+                    <span className="truncate">{dict.stay.seeStays}</span>
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
 

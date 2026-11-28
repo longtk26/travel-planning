@@ -76,7 +76,7 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
       scroll={false}
       aria-current={active ? "true" : undefined}
       className={cn(
-        "inline-flex h-9 items-center rounded-lg border px-3 text-sm font-medium transition-colors",
+        "inline-flex h-10 shrink-0 items-center rounded-lg border px-3 text-sm font-medium transition-colors sm:h-9",
         active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground hover:border-foreground/40",
       )}
     >
@@ -142,7 +142,7 @@ async function Stays({ params, searchParams }: Props) {
           <span className="font-mono text-xs text-muted-foreground">{t(s.placesCount, { count: data.total })}</span>
         </div>
         <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap gap-2">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
             <Chip href={href({ type: undefined })} active={!filters.type}>
               {s.filters.all}
             </Chip>
@@ -152,13 +152,13 @@ async function Stays({ params, searchParams }: Props) {
               </Chip>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
             {budgets.map((b) => (
               <Chip key={b} href={href({ budget: b })} active={(filters.budget ?? "mid") === b}>
                 {s.budgets[b]}
               </Chip>
             ))}
-            <span className="mx-1 h-5 w-px bg-border" aria-hidden />
+            <span className="mx-1 h-5 w-px shrink-0 bg-border" aria-hidden />
             {parties.map((p) => (
               <Chip key={p} href={href({ party: p })} active={party === p}>
                 {t(dict.plan.people, { count: p })}

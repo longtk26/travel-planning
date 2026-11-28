@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CategoryIcon } from "@/features/places/components/CategoryIcon";
 import { placeCategories, type TPlaceCard, type TPlaceCategory } from "@/features/places/types";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 import type { TLocale } from "@/i18n/config";
 import { t } from "@/i18n/translate";
 import { formatDuration, formatNumber } from "@/lib/format";
@@ -41,12 +42,26 @@ export function AddPlaceSheet({
   onAdd,
   strings: s,
 }: AddPlaceSheetProps) {
+  const isMobile = useIsMobile();
   const [category, setCategory] = useState<TPlaceCategory | null>(null);
   const { query, setQuery, places, isLoading } = usePlaceSearch(destinationSlug, lang, category);
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full gap-0 sm:max-w-md">
+      <SheetContent
+        side={isMobile ? "bottom" : "right"}
+        className={cn(
+          "gap-0",
+          isMobile
+            ? "max-h-[88dvh] rounded-t-2xl border-t border-border pb-[env(safe-area-inset-bottom)]"
+            : "w-full sm:max-w-md",
+        )}
+      >
+        {isMobile && (
+          <div className="flex justify-center pt-2.5 pb-0.5" aria-hidden>
+            <span className="h-1 w-10 rounded-full bg-border" />
+          </div>
+        )}
         <SheetHeader className="border-b border-border">
           <SheetTitle className="font-display text-xl">{s.addPlace.title}</SheetTitle>
           <SheetDescription className="sr-only">{s.addPlace.search}</SheetDescription>

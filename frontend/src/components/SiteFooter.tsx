@@ -19,7 +19,7 @@ const popularLinks: { vi: string; en: string; slugVi: string; slugEn: string }[]
 
 export function SiteFooter({ lang, dict }: SiteFooterProps) {
   return (
-    <footer className="mt-24 border-t border-border bg-muted/55">
+    <footer className="mt-20 border-t border-border bg-muted/55 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:mt-24 md:pb-0">
       <Container className="flex flex-col gap-10 py-12">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-start">
           <div className="flex flex-col gap-3">

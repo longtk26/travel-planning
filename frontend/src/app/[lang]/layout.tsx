@@ -1,13 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Be_Vietnam_Pro, Fraunces, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { MobileBottomNav } from "@/components/SiteNav";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { routes } from "@/i18n/routes";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 // Expressive display serif with native Vietnamese diacritics for destination titles & hero headings.
 const display = Fraunces({
@@ -70,6 +78,16 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <SiteHeader lang={lang} dict={dict} />
           <main className="flex-1">{children}</main>
           <SiteFooter lang={lang} dict={dict} />
+          <Suspense fallback={null}>
+            <MobileBottomNav
+              lang={lang}
+              labels={{
+                explore: dict.nav.explore,
+                myTrips: dict.nav.myTrips,
+                modeLabel: dict.nav.modeLabel,
+              }}
+            />
+          </Suspense>
         </Providers>
       </body>
     </html>

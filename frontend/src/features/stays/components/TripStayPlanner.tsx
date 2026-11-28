@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft, CalendarDays, Info, Users, X } from "lucide-react";
+import { CalendarDays, Info, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { TripWorkspaceHeader, type TWorkspaceStrings } from "@/features/trips/components/TripWorkspaceHeader";
 import { addDays, formatTripDates } from "@/features/trips/format";
 import { generateItinerary } from "@/features/trips/api/trips-api";
 import type { TLocale } from "@/i18n/config";
@@ -25,16 +25,17 @@ type TripStayPlannerProps = {
   strings: TStayStrings;
   stringsVi: TStayStrings;
   common: TCommonStrings;
+  workspace: TWorkspaceStrings;
 };
 
 const stampClass = (active: boolean) =>
   cn(
-    "inline-flex h-9 items-center rounded-lg border px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none",
+    "inline-flex h-10 shrink-0 items-center rounded-lg border px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none sm:h-9",
     active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground hover:border-foreground/40",
   );
 
 /** The trip's "where to stay" page (E4-S1/S2/S3/S4). It loads in the browser, which holds the trip's edit cookie. */
-export function TripStayPlanner({ lang, tripId, strings: s, stringsVi, common }: TripStayPlannerProps) {
+export function TripStayPlanner({ lang, tripId, strings: s, stringsVi, common, workspace }: TripStayPlannerProps) {
   const stay = useTripStay(tripId, lang);
   const data = stay.data;
 
@@ -94,38 +95,28 @@ export function TripStayPlanner({ lang, tripId, strings: s, stringsVi, common }:
   }
 
   return (
-    <div className="flex flex-col gap-10 pb-10">
-      <header className="flex flex-col gap-4">
-        <Link
-          href={routes.trip(lang, trip.id)}
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" aria-hidden />
-          {s.trip.backToTrip}
-        </Link>
-        <span className="font-mono text-xs font-medium tracking-wider uppercase text-primary">
-          {s.trip.eyebrow} · {trip.destination.name}
-        </span>
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">{s.trip.title}</h1>
-        <p className="max-w-[62ch] text-base leading-relaxed text-muted-foreground">{s.trip.subtitle}</p>
-        <ul className="flex flex-wrap gap-2">
-          {[
+    <div className="flex flex-col gap-8 pb-10 sm:gap-10">
+      <div className="flex flex-col gap-4">
+        <TripWorkspaceHeader
+          lang={lang}
+          tripId={trip.id}
+          activeTab="stay"
+          destination={trip.destination}
+          title={s.trip.title}
+          subtitle={s.trip.subtitle}
+          chips={[
             { icon: <CalendarDays className="size-3.5 text-primary" />, text: formatTripDates(lang, trip.start_date, trip.days) },
             { icon: <Users className="size-3.5 text-primary" />, text: t(common.people, { count: trip.party_size }) },
-          ].map((chip) => (
-            <li key={chip.text} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs tabular-nums text-foreground">
-              {chip.icon}
-              {chip.text}
-            </li>
-          ))}
-        </ul>
+          ]}
+          strings={workspace}
+        />
         {nights === 0 && (
           <p className="flex items-start gap-2 rounded-xl border border-border bg-muted px-3.5 py-2.5 text-sm text-foreground">
             <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
             {s.trip.dayTrip}
           </p>
         )}
-      </header>
+      </div>
 
       {selected && (
         <section className="flex flex-col gap-3" aria-labelledby="selected-title">
@@ -177,7 +168,7 @@ export function TripStayPlanner({ lang, tripId, strings: s, stringsVi, common }:
             </h2>
             <span className="font-mono text-xs text-muted-foreground">{t(s.placesCount, { count: rec.total })}</span>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
             <button type="button" className={stampClass(stay.type === "")} onClick={() => stay.setType("")}>
               {s.filters.all}
             </button>

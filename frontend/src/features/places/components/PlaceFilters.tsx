@@ -13,6 +13,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 import { t, tagLabel } from "@/i18n/translate";
 import { formatVndShort } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -57,19 +58,20 @@ const tabOff = "border-border bg-card text-foreground hover:border-input hover:b
 const tabOn = "border-foreground bg-foreground text-background";
 
 export function PlaceFilters({ filters, total, strings, onChange, onToggleTag, onSort, onClear }: PlaceFiltersProps) {
+  const isMobile = useIsMobile();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const priceValue = filters.priceMax === null ? "any" : String(filters.priceMax);
   const drawerActiveCount = filters.tags.length + (filters.priceMax !== null ? 1 : 0);
   const hasSecondaryActive = drawerActiveCount > 0 || filters.openNow;
 
   return (
-    <div className="sticky top-16 z-20 -mx-4 flex flex-col gap-3 border-y border-border bg-background/92 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <div className="sticky top-14 z-20 -mx-4 flex flex-col gap-2 border-y border-border bg-background/92 px-4 py-2 backdrop-blur-md sm:top-16 sm:mx-0 sm:gap-3 sm:rounded-2xl sm:border sm:px-4 sm:py-3">
+      <div className="flex flex-col gap-2 sm:gap-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Category stamp rail */}
         <div
           role="group"
           aria-label={strings.category}
-          className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:px-0 lg:flex-wrap lg:pb-0"
+          className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:px-0 lg:flex-wrap"
         >
           <button
             type="button"
@@ -123,7 +125,20 @@ export function PlaceFilters({ filters, total, strings, onChange, onToggleTag, o
                 )}
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-md border-border bg-background p-0">
+            <SheetContent
+              side={isMobile ? "bottom" : "right"}
+              className={cn(
+                "border-border bg-background p-0",
+                isMobile
+                  ? "max-h-[85dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)]"
+                  : "w-full max-w-md",
+              )}
+            >
+              {isMobile && (
+                <div className="flex justify-center pt-2.5 pb-0.5" aria-hidden>
+                  <span className="h-1 w-10 rounded-full bg-border" />
+                </div>
+              )}
               <SheetHeader className="border-b border-border px-5 py-4">
                 <SheetTitle className="font-display text-xl font-semibold">{strings.moreFilters}</SheetTitle>
               </SheetHeader>

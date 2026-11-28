@@ -16,7 +16,8 @@
     "switchLanguageLabel": "View in Vietnamese",
     "home": "Home",
     "explore": "Explore",
-    "myTrips": "My trips"
+    "myTrips": "My trips",
+    "modeLabel": "Primary navigation"
   },
   "home": {
     "eyebrow": "Vietnam Field Guide",
@@ -456,7 +457,36 @@
     },
     "attribution": "Ratings, opening hours and locations: {provider}.",
     "privacy": "This trip is saved in this browser. Signing in to share and sync comes later.",
-    "perPerson": "/person"
+    "perPerson": "/person",
+    "workspace": {
+      "backToTrips": "My trips",
+      "exploreDestination": "Explore {name}",
+      "tabs": {
+        "itinerary": "Itinerary",
+        "transport": "Transport",
+        "stay": "Stay"
+      },
+      "summary": "Budget & review",
+      "summaryTitle": "Trip overview",
+      "allChecksPass": "Schedule OK",
+      "issuesCount": "{count} to check"
+    },
+    "placeSheet": {
+      "viewDetails": "Details",
+      "loading": "Loading place details…",
+      "loadError": "Couldn't load extra details right now.",
+      "address": "Address",
+      "copyAddress": "Copy",
+      "addressCopied": "Address copied",
+      "howToGetThere": "How to get there",
+      "fromPrevious": "From {place}",
+      "openDirections": "Directions in Google Maps",
+      "hailRide": "Book a ride here",
+      "openingHours": "Opening hours",
+      "allHours": "See full week",
+      "fullGuide": "Open full guide & photos",
+      "noAddress": "Open Google Maps for the exact pin."
+    }
   },
   "trips": {
     "title": "My trips",
@@ -832,7 +862,12 @@
       "summaryEstimate": "Not booked yet",
       "topPicks": "Top picks for your trip",
       "seeAll": "See all places",
-      "copyMessage": "Copy booking request"
+      "copyMessage": "Copy booking request",
+      "bookOnline": "Check prices & book",
+      "address": "Address",
+      "directions": "Directions on Google Maps",
+      "viewDetails": "Details",
+      "manageStay": "Manage rooms & booking"
     }
   }
 }

@@ -16,7 +16,8 @@
     "switchLanguageLabel": "Xem bằng tiếng Anh",
     "home": "Trang chủ",
     "explore": "Khám phá",
-    "myTrips": "Chuyến đi của tôi"
+    "myTrips": "Chuyến đi",
+    "modeLabel": "Điều hướng chính"
   },
   "home": {
     "eyebrow": "Sổ tay du lịch Việt Nam",
@@ -456,7 +457,36 @@
     },
     "attribution": "Điểm đánh giá, giờ mở cửa và vị trí: {provider}.",
     "privacy": "Chuyến đi được lưu trên trình duyệt này. Đăng nhập để chia sẻ và đồng bộ sẽ có sau.",
-    "perPerson": "/người"
+    "perPerson": "/người",
+    "workspace": {
+      "backToTrips": "Chuyến đi",
+      "exploreDestination": "Khám phá {name}",
+      "tabs": {
+        "itinerary": "Lịch trình",
+        "transport": "Di chuyển",
+        "stay": "Nơi ở"
+      },
+      "summary": "Chi phí & kiểm tra",
+      "summaryTitle": "Tổng quan chuyến đi",
+      "allChecksPass": "Lịch trình ổn",
+      "issuesCount": "{count} điểm cần xem"
+    },
+    "placeSheet": {
+      "viewDetails": "Chi tiết",
+      "loading": "Đang tải thông tin địa điểm…",
+      "loadError": "Tạm thời chưa tải thêm được chi tiết.",
+      "address": "Địa chỉ",
+      "copyAddress": "Sao chép",
+      "addressCopied": "Đã sao chép địa chỉ",
+      "howToGetThere": "Cách đi tới đây",
+      "fromPrevious": "Từ {place}",
+      "openDirections": "Chỉ đường trên Google Maps",
+      "hailRide": "Đặt xe tới đây",
+      "openingHours": "Giờ mở cửa",
+      "allHours": "Xem cả tuần",
+      "fullGuide": "Xem trang chi tiết & ảnh",
+      "noAddress": "Mở Google Maps để xem vị trí chính xác."
+    }
   },
   "trips": {
     "title": "Chuyến đi của tôi",
@@ -832,7 +862,12 @@
       "summaryEstimate": "Chưa đặt",
       "topPicks": "Gợi ý cho chuyến đi",
       "seeAll": "Xem tất cả chỗ ở",
-      "copyMessage": "Sao chép yêu cầu đặt phòng"
+      "copyMessage": "Sao chép yêu cầu đặt phòng",
+      "bookOnline": "Xem giá & đặt phòng",
+      "address": "Địa chỉ",
+      "directions": "Chỉ đường trên Google Maps",
+      "viewDetails": "Chi tiết",
+      "manageStay": "Chia phòng & quản lý đặt chỗ"
     }
   }
 }
