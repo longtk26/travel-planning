@@ -14,7 +14,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
 )
 
-// Cost notes and member bills (E5-S8, E5-S9).
+// Cost notes and member bills (E5-S8, E5-S9); the settle-up part is in settle.go (Epic 7).
 
 // ListCosts returns the group's cost notes, every member's bill and the itinerary's places to note costs at.
 func (uc *ItineraryUseCases) ListCosts(ctx context.Context, tripID string, caller Caller, lang string) (dto.CostsDto, error) {
@@ -60,13 +60,13 @@ func (uc *ItineraryUseCases) costs(ctx context.Context, a *tripAccess, lang stri
 		}
 	}
 
-	allIDs := make([]string, 0, len(members))
-	for _, m := range members {
-		allIDs = append(allIDs, m.ID)
+	payments, err := uc.groups.ListPayments(ctx, a.trip.ID)
+	if err != nil {
+		return dto.CostsDto{}, exceptions.ErrInternalServerError("Failed to load payments", err)
 	}
 	out := dto.CostsDto{
 		Trip: uc.groupTrip(ctx, a.trip, lang), Members: memberDtos(members, a.member, false),
-		Notes: make([]dto.CostNoteViewDto, 0, len(notes)), Bill: rules.BuildBill(allIDs, notes),
+		Notes: make([]dto.CostNoteViewDto, 0, len(notes)), Bill: rules.BuildBill(memberIDs(members), notes, payments),
 		Places: []dto.TripPlaceDto{}, CanManage: a.canManageCosts(),
 	}
 	if a.member != nil {
@@ -103,6 +103,9 @@ func (uc *ItineraryUseCases) costs(ctx context.Context, a *tripAccess, lang stri
 	}
 	if est, err := uc.tripDetail(ctx, a.trip, lang); err == nil {
 		out.Estimate = &est.Cost.PerPerson
+	}
+	if err := uc.settleView(ctx, a, members, payments, &out); err != nil {
+		return dto.CostsDto{}, exceptions.ErrInternalServerError("Failed to load bank details", err)
 	}
 	return out, nil
 }

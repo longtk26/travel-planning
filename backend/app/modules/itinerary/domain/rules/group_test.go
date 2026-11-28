@@ -61,7 +61,7 @@ func TestBuildBillBalancesAndSettles(t *testing.T) {
 		// Market: nobody recorded who paid.
 		note("market", 60_000, nil, SplitEqual(60_000, []string{b, c})...),
 	}
-	bill := BuildBill([]string{a, b, c}, notes)
+	bill := BuildBill([]string{a, b, c}, notes, nil)
 	if bill.TotalVnd != 450_000 || bill.UntrackedVnd != 60_000 {
 		t.Fatalf("totals = %+v", bill)
 	}

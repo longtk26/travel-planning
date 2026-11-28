@@ -1,6 +1,22 @@
 # Epic 6 — Group Fund (SePay)
 
-> Status: DRAFT · Priority: P0 · Depends on: Epic 5 (group, treasurer, member codes)
+> Status: **CUT** (2026-11-28) · Was: P0 · Replaced by Epic 7 (settle up with members' own bank QRs)
+
+## Why it was cut
+
+Groups of friends pay as they go and settle at the end, which Epic 5 (cost notes, bills) and Epic 7 (settle up) cover
+without a shared account. A SePay-backed fund only adds automatic payment confirmation, and costs a lot for it:
+
+- The treasurer needs their own SePay account, possibly on a paid plan: friction at the worst moment (before the trip).
+- SePay's OAuth2 app registration, money-out reporting and webhook guarantees were never confirmed.
+- Webhook ingestion, encrypted tokens, an unmatched-transactions queue and reading someone's real bank transactions add
+  build cost and a privacy burden.
+
+Instead, each member shares their bank QR for the trip only (read in the browser; only bank + account kept), each
+transfer gets a QR with the amount and memo filled in, and receivers confirm by hand (Epic 7, E7-S5/S6). Money handed
+to a treasurer before the trip is recorded as an ordinary payment (E7-S10). The draft below is kept for reference.
+
+---
 
 ## Goal
 

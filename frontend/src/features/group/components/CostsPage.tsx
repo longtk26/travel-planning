@@ -11,22 +11,26 @@ import { TripWorkspaceHeader } from "@/features/trips/components/TripWorkspaceHe
 import type { TLocale } from "@/i18n/config";
 import { routes } from "@/i18n/routes";
 import { useCosts } from "../hooks/use-costs";
+import { useSettle } from "../hooks/use-settle";
 import type { TCostStrings } from "../strings";
 import type { TCostNote } from "../types";
 import { BillsView } from "./BillsView";
 import { ConfirmDialog, type TConfirm } from "./ConfirmDialog";
 import { CostNoteDialog } from "./CostNoteDialog";
 import { CostNotesList } from "./CostNotesList";
+import { SettleView } from "./SettleView";
 
 type CostsPageProps = { lang: TLocale; tripId: string; strings: TCostStrings };
 
-/** Group costs (E5-S8) and member bills (E5-S9). */
+/** Group costs (E5-S8), member bills (E5-S9) and settling up (Epic 7). */
 export function CostsPage({ lang, tripId, strings: s }: CostsPageProps) {
   const c = useCosts(tripId, lang, { saved: s.saved, deleted: s.deleted, error: s.error });
   const { user } = useMe();
   const [editing, setEditing] = useState<TCostNote | null>(null);
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState<TConfirm>(null);
+  const [tab, setTab] = useState("notes");
+  const settle = useSettle(tripId, lang, { saved: s.saved, error: s.error, qrUnreadable: s.settle.qrUnreadable });
 
   if (c.isLoading) return <div className="h-96 animate-pulse rounded-2xl bg-muted" aria-hidden />;
   if (c.notGroup) {
@@ -80,13 +84,19 @@ export function CostsPage({ lang, tripId, strings: s }: CostsPageProps) {
         strings={s.workspace}
       />
 
-      <Tabs defaultValue="notes" className="flex flex-col gap-5">
-        <TabsList className="w-fit rounded-xl bg-muted p-1">
-          <TabsTrigger value="notes" className="rounded-lg px-4 data-active:bg-card">
+      <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-5">
+        <TabsList className="grid w-full grid-cols-3 rounded-xl bg-muted p-1 sm:flex sm:w-fit">
+          <TabsTrigger value="notes" className="rounded-lg px-2 data-active:bg-card sm:px-4">
             {s.notes}
           </TabsTrigger>
-          <TabsTrigger value="bills" className="rounded-lg px-4 data-active:bg-card">
+          <TabsTrigger value="bills" className="rounded-lg px-2 data-active:bg-card sm:px-4">
             {s.bills}
+          </TabsTrigger>
+          <TabsTrigger value="settle" className="gap-1.5 rounded-lg px-2 data-active:bg-card sm:px-4">
+            {s.settle.tab}
+            {costs.settle.length > 0 && (
+              <span className="rounded-full bg-primary px-1.5 font-mono text-[0.65rem] font-semibold text-primary-foreground">{costs.settle.length}</span>
+            )}
           </TabsTrigger>
         </TabsList>
         <TabsContent value="notes" className="mt-0">
@@ -102,7 +112,10 @@ export function CostsPage({ lang, tripId, strings: s }: CostsPageProps) {
           />
         </TabsContent>
         <TabsContent value="bills" className="mt-0">
-          <BillsView costs={costs} strings={s} />
+          <BillsView costs={costs} strings={s} onSettle={() => setTab("settle")} />
+        </TabsContent>
+        <TabsContent value="settle" className="mt-0">
+          <SettleView costs={costs} lang={lang} settle={settle} onConfirm={setConfirm} strings={s} />
         </TabsContent>
       </Tabs>
 

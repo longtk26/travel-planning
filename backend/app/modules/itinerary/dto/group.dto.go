@@ -182,4 +182,64 @@ type CostsDto struct {
 	Places    []TripPlaceDto    `json:"places"`
 	Estimate  *rules.PriceRange `json:"estimate_per_person"` // E2-S8 estimate, to compare
 	CanManage bool              `json:"can_manage"`          // owner or treasurer: edit any note
+
+	// Settle up (Epic 7). Payouts are shown to the group's members only.
+	Settle   []SettleTransferDto `json:"settle"` // the bill's transfers, ready to pay
+	Payments []PaymentViewDto    `json:"payments"`
+	Payouts  []PayoutViewDto     `json:"payouts"`
+	Settled  bool                `json:"settled"`
+}
+
+// PayoutDto sets where a member is paid back: the text of their bank QR, or a bank and account typed by hand.
+type PayoutDto struct {
+	QR            string `json:"qr" binding:"omitempty,max=512"`
+	BankBIN       string `json:"bank_bin" binding:"omitempty,len=6,numeric"`
+	AccountNumber string `json:"account_number" binding:"omitempty,max=19"`
+	AccountName   string `json:"account_name" binding:"omitempty,max=100"`
+	Lang          string `json:"lang" binding:"omitempty,oneof=vi en"`
+}
+
+// PaymentDto records money one member gave another.
+type PaymentDto struct {
+	From      string `json:"from_member_id" binding:"required,uuid"`
+	To        string `json:"to_member_id" binding:"required,uuid"`
+	AmountVnd int64  `json:"amount_vnd" binding:"required,min=1,max=10000000000"`
+	Note      string `json:"note" binding:"max=200"`
+	Lang      string `json:"lang" binding:"omitempty,oneof=vi en"`
+}
+
+type PayoutViewDto struct {
+	MemberID      string    `json:"member_id"`
+	Kind          string    `json:"kind"` // bank | image
+	BankBIN       string    `json:"bank_bin,omitempty"`
+	BankName      string    `json:"bank_name,omitempty"`
+	AccountNumber string    `json:"account_number,omitempty"`
+	AccountName   string    `json:"account_name,omitempty"`
+	ImageURL      string    `json:"image_url,omitempty"`
+	ExpiresAt     time.Time `json:"expires_at"`
+	CanEdit       bool      `json:"can_edit"`
+}
+
+type PaymentViewDto struct {
+	ID          string     `json:"id"`
+	From        string     `json:"from_member_id"`
+	To          string     `json:"to_member_id"`
+	AmountVnd   int64      `json:"amount_vnd"`
+	Status      string     `json:"status"` // sent | confirmed
+	Note        string     `json:"note"`
+	CreatedAt   time.Time  `json:"created_at"`
+	ConfirmedAt *time.Time `json:"confirmed_at"`
+	CanConfirm  bool       `json:"can_confirm"`
+	CanDelete   bool       `json:"can_delete"`
+}
+
+// SettleTransferDto is a transfer left to make, with the receiver's QR drawn for exactly this amount and memo.
+type SettleTransferDto struct {
+	From      string `json:"from_member_id"`
+	To        string `json:"to_member_id"`
+	AmountVnd int64  `json:"amount_vnd"`
+	Memo      string `json:"memo"`
+	QR        string `json:"qr,omitempty"`        // VietQR payload when the receiver shared a bank account
+	ImageURL  string `json:"image_url,omitempty"` // the receiver's own QR image otherwise
+	CanRecord bool   `json:"can_record"`          // the caller may mark it as sent
 }

@@ -31,7 +31,7 @@ Without `GOOGLE_PLACES_API_KEY`, discovery is skipped.
 |---|---|
 | `make test` | All unit tests (`go test ./...`); single test: `go test ./app/modules/discovery/domain/rules -run TestFewReviews` |
 | `make sync` | Refresh Google snapshots once (E1-S4) |
-| `make worker every=6h` | Run the sync on an interval (long-running) |
+| `make worker every=6h` | Run the sync on an interval (long-running); each pass also deletes expired bank details (Epic 7) |
 | `make recompute destination=da-lat` | Recompute ranking scores (all destinations when omitted) |
 | `make usage` | This month's Google calls per SKU vs. caps |
 | `make newmg name=add_x` | New SQL migration pair |
@@ -41,6 +41,7 @@ Without `GOOGLE_PLACES_API_KEY`, discovery is skipped.
 | `make providers destination=da-lat force=1` | Find rental providers on Google (3 Text Search calls per destination, refreshed every 25 days; the worker also runs it) |
 
 The CLI behind these is `go run ./cmd/cli <command>`; it shares the API's Fx container without starting HTTP.
+`go run ./cmd/cli purge-payouts` deletes members' bank details past their expiry on its own.
 
 ## Discovery API (Epic 1, public)
 
@@ -126,6 +127,27 @@ it.
 Every trip endpoint also returns `access` on the trip page (`role`, `can_edit`, `can_manage`, `is_group`): members see
 the plan and may edit it only when the owner chose "all members". Cost notes keep only the place id (its Google name
 is read live). Amounts are whole VND; an equal split's remainder goes 1 ₫ at a time to the first members by code.
+
+## Settle up (Epic 7)
+
+The app never holds or moves money and never connects to a bank (Epic 6 / SePay was cut). Members share where they
+want to be paid back for this trip only, transfer with their own banking apps, and record it here.
+
+| Endpoint | Who | Notes |
+|---|---|---|
+| `PUT /api/v1/trips/:id/payouts/:memberId` | that member, or owner/treasurer for a member without an account | `{qr}`: the text the browser read from a bank QR (422 when it is not a VietQR), or `{bank_bin, account_number, account_name}` typed by hand. Only bank + account are kept |
+| `PUT /api/v1/trips/:id/payouts/:memberId/image` | same | Raw image body (PNG/JPEG/WebP, ≤ 1 MB, type sniffed): a QR that is not a bank QR, shown as is |
+| `DELETE /api/v1/trips/:id/payouts/:memberId` | same | |
+| `GET /api/v1/trips/:id/payouts/:memberId/image` | members | `Cache-Control: private, no-store` |
+| `POST /api/v1/trips/:id/payments` | payer, receiver, owner/treasurer | `{from_member_id, to_member_id, amount_vnd, note}`; confirmed at once when the receiver records it |
+| `POST /api/v1/trips/:id/payments/:paymentId/confirm` | receiver (owner/treasurer for a member without an account) | |
+| `DELETE /api/v1/trips/:id/payments/:paymentId` | receiver, owner/treasurer; payer until confirmed | |
+| `GET /api/v1/banks` | anyone | NAPAS banks (BIN, name) for typing an account by hand |
+
+The costs view (`GET /trips/:id/costs`) adds `settle` (transfers left, each with a VietQR payload for exactly that
+amount and the memo `DIDAU <code> <name>`), `payments`, `payouts` (members only) and `settled`. Sent payments count in
+balances at once so a transfer is not suggested twice. Bank details expire 30 days after the trip (at least a week
+after they were added) and are deleted as soon as the group is settled.
 
 ## Google Places rules baked into the code
 

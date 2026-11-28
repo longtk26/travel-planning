@@ -5,8 +5,8 @@
 ## Goal
 
 Turn a trip into a **group trip**: invite friends, assign roles (owner, treasurer, member), plan together, **note what the
-group actually spends at each place**, and end the trip with **a bill for each member**. The shared bank fund (Epic 6)
-and full settlement tooling (Epic 7) build on these cost notes.
+group actually spends at each place**, and end the trip with **a bill for each member**. Settling up with bank QRs
+(Epic 7) builds on these cost notes; the shared bank fund (Epic 6) was cut.
 
 ## Key decisions
 
@@ -25,7 +25,7 @@ and full settlement tooling (Epic 7) build on these cost notes.
 | Role | Can |
 |------|-----|
 | **Owner** | Everything: edit trip, manage members & roles, delete trip |
-| **Treasurer** | Edit or delete any cost note; later: connect the group bank account (Epic 6), confirm contributions |
+| **Treasurer** | Edit or delete any cost note and payment; record and confirm payments for members without an account (Epic 7) |
 | **Member** | View trip, edit it when the owner allows "all members", note costs, edit/delete their own notes |
 | **Guest** | A member added by email who has no account yet; shown with a placeholder avatar, appears in splits and bills, becomes a normal member the first time they sign in with Google using that email |
 
@@ -83,7 +83,7 @@ even before they open the app.
 **Acceptance criteria**
 - Owner can assign/unassign Treasurer, remove members, transfer ownership.
 - Removing a member with non-zero balance (Epic 7) requires confirmation and keeps their ledger history.
-- Every member has a unique short `member_code` used for payment matching (Epic 6).
+- Every member has a unique short `member_code`, used in transfer memos (Epic 7).
 
 ### E5-S5 — Collaborative planning (P1)
 
@@ -160,4 +160,4 @@ when the plan changed on the road.
 - E5-S2 owner notification on join: the activity feed records it; notifications come with E5-S7 / E8-S5.
 - E5-S5 comments on itinerary items; activity for itinerary edits (versions do not record who saved them yet).
 - E5-S6 polls (P2), E5-S7 notifications (P1).
-- Linking cost notes to the group fund (Epic 6) and Epic 7's extra split methods, receipts and VietQR settlement.
+- Epic 7's extra split methods, cost breakdown, export and receipts (settling up with VietQR is built in Epic 7).

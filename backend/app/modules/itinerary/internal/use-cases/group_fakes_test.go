@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	accountin "github.com/longtk26/travel-planning/backend/app/modules/account/ports/in"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain"
@@ -17,11 +18,13 @@ type fakeGroups struct {
 	members    []*entity.Member
 	activities []entity.Activity
 	notes      map[string]*entity.CostNote
+	payouts    map[string]entity.Payout // by member id
+	payments   []entity.Payment
 	n          int
 }
 
 func newFakeGroups() *fakeGroups {
-	return &fakeGroups{groups: map[string]*entity.Group{}, notes: map[string]*entity.CostNote{}}
+	return &fakeGroups{groups: map[string]*entity.Group{}, notes: map[string]*entity.CostNote{}, payouts: map[string]entity.Payout{}}
 }
 
 func (f *fakeGroups) id(prefix string) string {
@@ -177,6 +180,11 @@ func (f *fakeGroups) CountMemberNotes(_ context.Context, memberID string) (int64
 			n++
 		}
 	}
+	for _, p := range f.payments {
+		if p.From == memberID || p.To == memberID {
+			n++
+		}
+	}
 	return n, nil
 }
 
@@ -211,4 +219,94 @@ func (f fakeUsers) FindByEmail(_ context.Context, email string) (*accountin.User
 		return &u, nil
 	}
 	return nil, nil
+}
+
+func (f *fakeGroups) ListPayouts(_ context.Context, tripID string, now time.Time) ([]entity.Payout, error) {
+	out := []entity.Payout{}
+	for _, p := range f.payouts {
+		if p.TripID == tripID && p.ExpiresAt.After(now) {
+			p.Image = nil
+			out = append(out, p)
+		}
+	}
+	return out, nil
+}
+
+func (f *fakeGroups) FindPayout(_ context.Context, tripID, memberID string, now time.Time) (*entity.Payout, error) {
+	p, ok := f.payouts[memberID]
+	if !ok || p.TripID != tripID || !p.ExpiresAt.After(now) {
+		return nil, domain.ErrNotFound
+	}
+	return &p, nil
+}
+
+func (f *fakeGroups) SavePayout(_ context.Context, p *entity.Payout) error {
+	cp := *p
+	cp.UpdatedAt = time.Now()
+	f.payouts[p.MemberID] = cp
+	return nil
+}
+
+func (f *fakeGroups) DeletePayout(_ context.Context, tripID, memberID string) error {
+	delete(f.payouts, memberID)
+	return nil
+}
+
+func (f *fakeGroups) DeleteTripPayouts(_ context.Context, tripID string) error {
+	for id, p := range f.payouts {
+		if p.TripID == tripID {
+			delete(f.payouts, id)
+		}
+	}
+	return nil
+}
+
+func (f *fakeGroups) PurgeExpiredPayouts(_ context.Context, now time.Time) (int64, error) {
+	var n int64
+	for id, p := range f.payouts {
+		if !p.ExpiresAt.After(now) {
+			delete(f.payouts, id)
+			n++
+		}
+	}
+	return n, nil
+}
+
+func (f *fakeGroups) ListPayments(_ context.Context, tripID string) ([]entity.Payment, error) {
+	out := []entity.Payment{}
+	for _, p := range f.payments {
+		if p.TripID == tripID {
+			out = append(out, p)
+		}
+	}
+	return out, nil
+}
+
+func (f *fakeGroups) FindPayment(_ context.Context, tripID, paymentID string) (*entity.Payment, error) {
+	for _, p := range f.payments {
+		if p.TripID == tripID && p.ID == paymentID {
+			return &p, nil
+		}
+	}
+	return nil, domain.ErrNotFound
+}
+
+func (f *fakeGroups) AddPayment(_ context.Context, p *entity.Payment) error {
+	p.ID, p.CreatedAt = f.id("p"), time.Now()
+	f.payments = append(f.payments, *p)
+	return nil
+}
+
+func (f *fakeGroups) ConfirmPayment(_ context.Context, tripID, paymentID string, at time.Time) error {
+	for i := range f.payments {
+		if f.payments[i].ID == paymentID {
+			f.payments[i].Status, f.payments[i].ConfirmedAt = entity.PaymentConfirmed, &at
+		}
+	}
+	return nil
+}
+
+func (f *fakeGroups) DeletePayment(_ context.Context, tripID, paymentID string) error {
+	f.payments = slices.DeleteFunc(f.payments, func(p entity.Payment) bool { return p.ID == paymentID })
+	return nil
 }

@@ -1,5 +1,5 @@
-import { apiGet, apiSend } from "@/lib/api-client";
-import type { TCostNoteInput, TCosts, TGroup, TInvitePreview, TJoinResult } from "../types";
+import { ApiError, apiGet, apiSend } from "@/lib/api-client";
+import type { TBank, TCostNoteInput, TCosts, TGroup, TInvitePreview, TJoinResult, TPaymentInput } from "../types";
 
 // Group trips (Epic 5): browser calls; the session cookie identifies the member.
 
@@ -36,3 +36,35 @@ export const updateCost = (tripId: string, noteId: string, body: TCostNoteInput)
   apiSend<TCosts>("PUT", `${trip(tripId)}/costs/${noteId}`, body);
 export const deleteCost = (tripId: string, noteId: string, lang: string) =>
   apiSend<TCosts>("DELETE", `${trip(tripId)}/costs/${noteId}?lang=${lang}`, undefined);
+
+// Epic 7: settle up.
+export const fetchBanks = (signal?: AbortSignal) => apiGet<{ items: TBank[] }>("/api/v1/banks", signal);
+export const setPayoutQR = (tripId: string, memberId: string, qr: string, lang: string) =>
+  apiSend<TCosts>("PUT", `${trip(tripId)}/payouts/${memberId}`, { qr, lang });
+export const setPayoutBank = (
+  tripId: string,
+  memberId: string,
+  body: { bank_bin: string; account_number: string; account_name: string },
+  lang: string,
+) => apiSend<TCosts>("PUT", `${trip(tripId)}/payouts/${memberId}`, { ...body, lang });
+export const deletePayout = (tripId: string, memberId: string, lang: string) =>
+  apiSend<TCosts>("DELETE", `${trip(tripId)}/payouts/${memberId}?lang=${lang}`, undefined);
+/** The image itself is the request body (already downsized and re-encoded by the browser). */
+export async function setPayoutImage(tripId: string, memberId: string, image: Blob, lang: string): Promise<TCosts> {
+  const response = await fetch(`${trip(tripId)}/payouts/${memberId}/image?lang=${lang}`, {
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { Accept: "application/json", "Content-Type": image.type },
+    body: image,
+  });
+  if (!response.ok) {
+    const body = (await response.json().catch(() => ({}))) as { message?: string };
+    throw new ApiError(response.status, body.message ?? response.statusText);
+  }
+  return response.json() as Promise<TCosts>;
+}
+export const recordPayment = (tripId: string, body: TPaymentInput) => apiSend<TCosts>("POST", `${trip(tripId)}/payments`, body);
+export const confirmPayment = (tripId: string, paymentId: string, lang: string) =>
+  apiSend<TCosts>("POST", `${trip(tripId)}/payments/${paymentId}/confirm?lang=${lang}`, {});
+export const deletePayment = (tripId: string, paymentId: string, lang: string) =>
+  apiSend<TCosts>("DELETE", `${trip(tripId)}/payments/${paymentId}?lang=${lang}`, undefined);

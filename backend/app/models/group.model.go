@@ -81,3 +81,35 @@ type CostNoteShare struct {
 }
 
 func (CostNoteShare) TableName() string { return "cost_note_shares" }
+
+// TripPayout is where a member wants to be paid back, for one trip only (Epic 7).
+type TripPayout struct {
+	MemberID      string `gorm:"type:uuid;primaryKey"`
+	TripID        string `gorm:"type:uuid"`
+	Kind          string
+	BankBin       *string
+	AccountNumber *string
+	AccountName   string
+	Image         []byte
+	ImageType     *string
+	ExpiresAt     time.Time
+	UpdatedAt     time.Time
+}
+
+func (TripPayout) TableName() string { return "trip_payouts" }
+
+// TripPayment is money one member gave another (Epic 7).
+type TripPayment struct {
+	ID                string `gorm:"type:uuid;primaryKey;default:gen_random_uuid()"`
+	TripID            string `gorm:"type:uuid"`
+	FromMemberID      string `gorm:"type:uuid"`
+	ToMemberID        string `gorm:"type:uuid"`
+	AmountVnd         int64
+	Status            string
+	Note              string
+	CreatedByMemberID *string   `gorm:"type:uuid"`
+	CreatedAt         time.Time `gorm:"autoCreateTime"`
+	ConfirmedAt       *time.Time
+}
+
+func (TripPayment) TableName() string { return "trip_payments" }

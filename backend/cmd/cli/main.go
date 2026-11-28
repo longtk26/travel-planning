@@ -11,6 +11,7 @@
 //	go run ./cmd/cli discover-providers [--destination da-lat] [--force]
 //	go run ./cmd/cli seed-areas --file seeds/accommodation.json
 //	go run ./cmd/cli discover-stays [--destination da-lat] [--force]
+//	go run ./cmd/cli purge-payouts   (members' bank details past their expiry; sync-places runs it too)
 package main
 
 import (
@@ -52,6 +53,7 @@ commands:
   discover-providers [--destination <slug>] [--force]   rental providers on Google (~3 calls per destination)
   seed-areas         --file seeds/accommodation.json   curated areas to stay in, with typical prices
   discover-stays     [--destination <slug>] [--force]   places to stay on Google (~6 calls per destination)
+  purge-payouts      delete members' bank details past their expiry (30 days after the trip)
 `
 
 func main() {
@@ -102,7 +104,7 @@ func run(command string, args []string) error {
 		}
 		return printJSON(result)
 	case "sync-places":
-		return syncPlaces(ctx, jobs, transportJobs, stayJobs, *every)
+		return syncPlaces(ctx, jobs, transportJobs, stayJobs, itineraryJobs, *every)
 	case "recompute-scores":
 		if err := jobs.RecomputeScores(ctx, *destination); err != nil {
 			return err
@@ -139,6 +141,13 @@ func run(command string, args []string) error {
 			fmt.Fprintln(os.Stderr, "GOOGLE_PLACES_API_KEY is not set: skipping stay discovery")
 		}
 		return printJSON(result)
+	case "purge-payouts":
+		n, err := itineraryJobs.PurgePayouts(ctx)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("%d expired payout(s) deleted\n", n)
+		return nil
 	default:
 		fmt.Fprint(os.Stderr, usage)
 		return fmt.Errorf("unknown command %q", command)
@@ -259,8 +268,14 @@ func seedAreas(ctx context.Context, jobs stayin.IAccommodationJobs, path string)
 	return printJSON(result)
 }
 
-func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, transportJobs transportin.ITransportJobs, stayJobs stayin.IAccommodationJobs, every time.Duration) error {
+func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, transportJobs transportin.ITransportJobs, stayJobs stayin.IAccommodationJobs, itineraryJobs itineraryin.IItineraryJobs, every time.Duration) error {
 	runOnce := func() error {
+		// Members' bank details (Epic 7) are personal data: delete them once expired (reads already skip them).
+		if n, err := itineraryJobs.PurgePayouts(ctx); err != nil {
+			return err
+		} else if n > 0 {
+			fmt.Printf("%d expired payout(s) deleted\n", n)
+		}
 		discovered, err := jobs.DiscoverPlaces(ctx, "", false)
 		switch {
 		case errors.Is(err, discoveryout.ErrNotConfigured):

@@ -59,6 +59,15 @@ type IItineraryUseCases interface {
 	CreateCost(ctx context.Context, tripID string, caller Caller, in dto.CostNoteDto) (dto.CostsDto, error)
 	UpdateCost(ctx context.Context, tripID, noteID string, caller Caller, in dto.CostNoteDto) (dto.CostsDto, error)
 	DeleteCost(ctx context.Context, tripID, noteID string, caller Caller, lang string) (dto.CostsDto, error)
+
+	// Epic 7: settle up (no SePay; the app never holds money).
+	SetPayout(ctx context.Context, tripID, memberID string, caller Caller, in dto.PayoutDto) (dto.CostsDto, error)
+	SetPayoutImage(ctx context.Context, tripID, memberID string, caller Caller, image []byte, lang string) (dto.CostsDto, error)
+	DeletePayout(ctx context.Context, tripID, memberID string, caller Caller, lang string) (dto.CostsDto, error)
+	PayoutImage(ctx context.Context, tripID, memberID string, caller Caller) ([]byte, string, error)
+	RecordPayment(ctx context.Context, tripID string, caller Caller, in dto.PaymentDto) (dto.CostsDto, error)
+	ConfirmPayment(ctx context.Context, tripID, paymentID string, caller Caller, lang string) (dto.CostsDto, error)
+	DeletePayment(ctx context.Context, tripID, paymentID string, caller Caller, lang string) (dto.CostsDto, error)
 }
 
 var (

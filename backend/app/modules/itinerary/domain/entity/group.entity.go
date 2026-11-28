@@ -108,3 +108,49 @@ type CostNote struct {
 	CreatedAt time.Time
 	UpdatedAt time.Time
 }
+
+// Settle up (Epic 7). The app never holds or moves money: members pay each other by bank transfer and record it.
+
+type PayoutKind string
+
+const (
+	PayoutBank  PayoutKind = "bank"  // bank and account read from the member's VietQR or typed by hand
+	PayoutImage PayoutKind = "image" // a QR image we could not read (e.g. an e-wallet): shown as uploaded
+)
+
+// Payout is where a member wants to be paid back, for this trip only (E7-S6). It expires 30 days after the trip
+// ends and is deleted as soon as the group is settled.
+type Payout struct {
+	TripID        string
+	MemberID      string
+	Kind          PayoutKind
+	BankBIN       string
+	AccountNumber string
+	AccountName   string
+	Image         []byte // only for PayoutImage; not loaded when listing
+	ImageType     string
+	ExpiresAt     time.Time
+	UpdatedAt     time.Time
+}
+
+type PaymentStatus string
+
+const (
+	PaymentSent      PaymentStatus = "sent"      // the payer says they transferred it
+	PaymentConfirmed PaymentStatus = "confirmed" // the receiver got it
+)
+
+// Payment is money one member gave another (a settle-up transfer, or cash handed to the treasurer). Sent payments
+// already count in balances so the same transfer is not suggested twice; the receiver can reject a wrong one.
+type Payment struct {
+	ID          string
+	TripID      string
+	From        string // member id
+	To          string // member id
+	AmountVnd   int64
+	Status      PaymentStatus
+	Note        string
+	CreatedBy   string // member id
+	CreatedAt   time.Time
+	ConfirmedAt *time.Time
+}

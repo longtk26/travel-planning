@@ -1,12 +1,14 @@
 package internal
 
 import (
+	"io"
 	"net/http"
 	"strconv"
 	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/longtk26/travel-planning/backend/app/middlewares"
+	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/rules"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/dto"
 	usecases "github.com/longtk26/travel-planning/backend/app/modules/itinerary/internal/use-cases"
 	"github.com/longtk26/travel-planning/backend/configs"
@@ -241,4 +243,60 @@ func (p *ItineraryPresenter) UpdateCost(c *gin.Context) {
 func (p *ItineraryPresenter) DeleteCost(c *gin.Context) {
 	data, err := p.uc.DeleteCost(c.Request.Context(), c.Param("id"), c.Param("noteId"), caller(c), lang(c))
 	respond(c, http.StatusOK, data, err)
+}
+
+// Epic 7: settle up.
+
+func (p *ItineraryPresenter) SetPayout(c *gin.Context) {
+	body := pkg.MustGetBody[dto.PayoutDto](c)
+	data, err := p.uc.SetPayout(c.Request.Context(), c.Param("id"), c.Param("memberId"), caller(c), body)
+	respond(c, http.StatusOK, data, err)
+}
+
+// SetPayoutImage takes the image itself as the request body (the browser downsizes it first).
+func (p *ItineraryPresenter) SetPayoutImage(c *gin.Context) {
+	image, err := io.ReadAll(http.MaxBytesReader(c.Writer, c.Request.Body, usecases.MaxPayoutImageLen+1))
+	if err != nil {
+		_ = c.Error(exceptions.ErrBadRequest("the image must be at most 1 MB", err))
+		return
+	}
+	data, err := p.uc.SetPayoutImage(c.Request.Context(), c.Param("id"), c.Param("memberId"), caller(c), image, lang(c))
+	respond(c, http.StatusOK, data, err)
+}
+
+func (p *ItineraryPresenter) DeletePayout(c *gin.Context) {
+	data, err := p.uc.DeletePayout(c.Request.Context(), c.Param("id"), c.Param("memberId"), caller(c), lang(c))
+	respond(c, http.StatusOK, data, err)
+}
+
+func (p *ItineraryPresenter) PayoutImage(c *gin.Context) {
+	image, kind, err := p.uc.PayoutImage(c.Request.Context(), c.Param("id"), c.Param("memberId"), caller(c))
+	if err != nil {
+		_ = c.Error(err)
+		return
+	}
+	c.Header("Cache-Control", "private, no-store") // personal data: never kept by caches
+	c.Header("X-Content-Type-Options", "nosniff")
+	c.Data(http.StatusOK, kind, image)
+}
+
+func (p *ItineraryPresenter) RecordPayment(c *gin.Context) {
+	body := pkg.MustGetBody[dto.PaymentDto](c)
+	data, err := p.uc.RecordPayment(c.Request.Context(), c.Param("id"), caller(c), body)
+	respond(c, http.StatusCreated, data, err)
+}
+
+func (p *ItineraryPresenter) ConfirmPayment(c *gin.Context) {
+	data, err := p.uc.ConfirmPayment(c.Request.Context(), c.Param("id"), c.Param("paymentId"), caller(c), lang(c))
+	respond(c, http.StatusOK, data, err)
+}
+
+func (p *ItineraryPresenter) DeletePayment(c *gin.Context) {
+	data, err := p.uc.DeletePayment(c.Request.Context(), c.Param("id"), c.Param("paymentId"), caller(c), lang(c))
+	respond(c, http.StatusOK, data, err)
+}
+
+func (p *ItineraryPresenter) ListBanks(c *gin.Context) {
+	c.Header("Cache-Control", "public, max-age=86400")
+	c.JSON(http.StatusOK, gin.H{"items": rules.Banks})
 }

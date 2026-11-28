@@ -17,8 +17,8 @@ function balanceText(b: TMemberBill, s: TCostStrings): string {
   return s.settled;
 }
 
-/** E5-S9: every member's bill, the group total against the estimate, and the transfers that settle up. */
-export function BillsView({ costs, strings: s }: { costs: TCosts; strings: TCostStrings }) {
+/** E5-S9: every member's bill and the group total against the estimate; the transfers live in the settle-up tab. */
+export function BillsView({ costs, strings: s, onSettle }: { costs: TCosts; strings: TCostStrings; onSettle: () => void }) {
   const members = new Map(costs.members.map((m) => [m.id, m]));
   const notes = new Map(costs.notes.map((n) => [n.id, n]));
   const bill = costs.bill;
@@ -73,25 +73,21 @@ export function BillsView({ costs, strings: s }: { costs: TCosts; strings: TCost
         <p className="rounded-xl bg-ochre-soft px-3.5 py-2.5 text-sm text-foreground">{t(s.untracked, { amount: formatVnd(bill.untracked_vnd) })}</p>
       )}
 
-      <section className="flex flex-col gap-3" aria-labelledby="transfers-title">
-        <h2 id="transfers-title" className="font-display text-xl font-semibold tracking-tight text-foreground">
-          {s.transfers}
-        </h2>
-        {bill.transfers.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{s.noTransfers}</p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {bill.transfers.map((tr, i) => (
-              <li key={i} className="flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm">
-                <span className="font-medium text-foreground">{members.get(tr.from_member_id)?.name}</span>
-                <ArrowRight className="size-4 text-muted-foreground" aria-hidden />
-                <span className="flex-1 font-medium text-foreground">{members.get(tr.to_member_id)?.name}</span>
-                <span className="font-mono font-semibold tabular-nums text-foreground">{formatVnd(tr.amount_vnd)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {(bill.transfers.length > 0 || costs.settled) && (
+        <button
+          type="button"
+          onClick={onSettle}
+          className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-left text-sm transition-colors hover:border-primary/40"
+        >
+          <span className="flex-1 font-medium text-foreground">
+            {costs.settled ? s.settle.settledBadge : t(s.settle.left, { count: bill.transfers.length })}
+          </span>
+          <span className="inline-flex items-center gap-1 font-semibold text-primary">
+            {s.settle.goSettle}
+            <ArrowRight className="size-4" aria-hidden />
+          </span>
+        </button>
+      )}
 
       <ul className="grid gap-3 md:grid-cols-2">
         {bills.map((b) => {
@@ -124,6 +120,16 @@ export function BillsView({ costs, strings: s }: { costs: TCosts; strings: TCost
                   </dd>
                 </div>
               </dl>
+              {(b.sent_vnd > 0 || b.received_vnd > 0) && (
+                <p className="font-mono text-xs tabular-nums text-muted-foreground">
+                  {[
+                    b.sent_vnd > 0 && t(s.settle.sentLine, { amount: formatVnd(b.sent_vnd) }),
+                    b.received_vnd > 0 && t(s.settle.receivedLine, { amount: formatVnd(b.received_vnd) }),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              )}
               {b.lines.length > 0 && (
                 <details className="ticket-divider pt-3 text-xs">
                   <summary className="cursor-pointer font-medium text-foreground">

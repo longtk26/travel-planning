@@ -84,11 +84,13 @@ type BillLine struct {
 
 // MemberBill is what one member's trip cost (E5-S9). Paid and Balance count only notes that record a payer.
 type MemberBill struct {
-	MemberID   string     `json:"member_id"`
-	Lines      []BillLine `json:"lines"`
-	ShareVnd   int64      `json:"share_vnd"`   // my trip cost: my part of every note
-	PaidVnd    int64      `json:"paid_vnd"`    // what I paid for the group
-	BalanceVnd int64      `json:"balance_vnd"` // paid − my part of paid notes: > 0 receive, < 0 owe
+	MemberID    string     `json:"member_id"`
+	Lines       []BillLine `json:"lines"`
+	ShareVnd    int64      `json:"share_vnd"`    // my trip cost: my part of every note
+	PaidVnd     int64      `json:"paid_vnd"`     // what I paid for the group
+	SentVnd     int64      `json:"sent_vnd"`     // what I transferred to other members (E7-S5)
+	ReceivedVnd int64      `json:"received_vnd"` // what other members transferred to me
+	BalanceVnd  int64      `json:"balance_vnd"`  // still to settle: > 0 receive, < 0 owe
 }
 
 type Transfer struct {
@@ -101,11 +103,13 @@ type Bill struct {
 	TotalVnd     int64        `json:"total_vnd"`
 	UntrackedVnd int64        `json:"untracked_vnd"` // notes without a payer: in everyone's cost, not in balances
 	Members      []MemberBill `json:"members"`
-	Transfers    []Transfer   `json:"transfers"`
+	Transfers    []Transfer   `json:"transfers"` // what is left to settle, after the payments already made
 }
 
-// BuildBill totals the notes per member; members are listed in the given order (member-code order).
-func BuildBill(memberIDs []string, notes []entity.CostNote) Bill {
+// BuildBill totals the notes per member and subtracts the payments members made to each other; members are listed
+// in the given order (member-code order). Sent payments count too, so a transfer is not suggested twice while the
+// receiver has not confirmed it yet.
+func BuildBill(memberIDs []string, notes []entity.CostNote, payments []entity.Payment) Bill {
 	idx := map[string]int{}
 	bill := Bill{Members: make([]MemberBill, len(memberIDs)), Transfers: []Transfer{}}
 	for i, id := range memberIDs {
@@ -133,12 +137,37 @@ func BuildBill(memberIDs []string, notes []entity.CostNote) Bill {
 			}
 		}
 	}
+	for _, p := range payments {
+		from, okFrom := idx[p.From]
+		to, okTo := idx[p.To]
+		if !okFrom || !okTo {
+			continue
+		}
+		bill.Members[from].SentVnd += p.AmountVnd
+		bill.Members[from].BalanceVnd += p.AmountVnd
+		bill.Members[to].ReceivedVnd += p.AmountVnd
+		bill.Members[to].BalanceVnd -= p.AmountVnd
+	}
 	balances := make([]int64, len(bill.Members))
 	for i := range bill.Members {
 		balances[i] = bill.Members[i].BalanceVnd
 	}
 	bill.Transfers = Settle(memberIDs, balances)
 	return bill
+}
+
+// Settled reports whether nothing is left to pay: money was spent, every balance is zero and every payment is
+// confirmed.
+func Settled(bill Bill, payments []entity.Payment) bool {
+	if bill.TotalVnd == 0 || len(bill.Transfers) > 0 {
+		return false
+	}
+	for _, p := range payments {
+		if p.Status != entity.PaymentConfirmed {
+			return false
+		}
+	}
+	return true
 }
 
 // Settle returns the transfers that bring every balance to zero, few in number: repeatedly the largest debtor pays

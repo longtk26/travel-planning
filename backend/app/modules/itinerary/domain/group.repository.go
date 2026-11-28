@@ -2,6 +2,7 @@ package domain
 
 import (
 	"context"
+	"time"
 
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/entity"
 )
@@ -34,6 +35,25 @@ type IGroupRepository interface {
 	// SaveNote inserts or updates a note and replaces its shares. Run inside a transaction.
 	SaveNote(ctx context.Context, n *entity.CostNote) error
 	DeleteNote(ctx context.Context, tripID, noteID string) error
-	// CountMemberNotes counts notes a member paid, created or shares in (to protect their ledger on removal).
+	// CountMemberNotes counts the notes a member paid, created or shares in, and the payments they sent or received
+	// (to protect their ledger on removal).
 	CountMemberNotes(ctx context.Context, memberID string) (int64, error)
+
+	// ListPayouts returns the trip's unexpired payouts without their images.
+	ListPayouts(ctx context.Context, tripID string, now time.Time) ([]entity.Payout, error)
+	// FindPayout returns one unexpired payout with its image.
+	FindPayout(ctx context.Context, tripID, memberID string, now time.Time) (*entity.Payout, error)
+	// SavePayout inserts or replaces a member's payout.
+	SavePayout(ctx context.Context, p *entity.Payout) error
+	DeletePayout(ctx context.Context, tripID, memberID string) error
+	// DeleteTripPayouts forgets every payout of the trip (once the group is settled).
+	DeleteTripPayouts(ctx context.Context, tripID string) error
+	// PurgeExpiredPayouts deletes payouts past their expiry; returns how many.
+	PurgeExpiredPayouts(ctx context.Context, now time.Time) (int64, error)
+
+	ListPayments(ctx context.Context, tripID string) ([]entity.Payment, error)
+	FindPayment(ctx context.Context, tripID, paymentID string) (*entity.Payment, error)
+	AddPayment(ctx context.Context, p *entity.Payment) error
+	ConfirmPayment(ctx context.Context, tripID, paymentID string, at time.Time) error
+	DeletePayment(ctx context.Context, tripID, paymentID string) error
 }

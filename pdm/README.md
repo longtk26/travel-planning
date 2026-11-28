@@ -5,8 +5,9 @@
 ## 1. Product vision
 
 A web app where a user (or a group of friends) picks a destination in Vietnam and gets a **ready-to-follow trip plan**:
-a time-blocked itinerary (e.g. 2 days 1 night), how to get there and get around, where to stay — and a **shared group fund**
-backed by a real bank account (via SePay) so the group can see every contribution and expense, and know **exactly how much each person spent**.
+a time-blocked itinerary (e.g. 2 days 1 night), how to get there and get around, where to stay — and, for groups, a
+**shared cost book**: note what was really spent at each place, get **a bill for each person**, and pay each other back
+with bank QRs that have the amount filled in. The app never holds money.
 
 ## 2. Epics
 
@@ -17,11 +18,11 @@ backed by a real bank account (via SePay) so the group can see every contributio
 | 3 | [Transportation](epic3_transportation/epic3_transportation.md) | Intercity (bus/limousine, flight, train) + local (motorbike, car, taxi) | ✅ (info + deep links) |
 | 4 | [Accommodation](epic4_accommodation/epic4_accommodation.md) | Recommend stays by area/budget/group size; booking via partners | ✅ (info + deep links) |
 | 5 | [Group Trip](epic5_group_trip/epic5_group_trip.md) | Create group, invite members, roles, shared plan | ✅ |
-| 6 | [Group Fund (SePay)](epic6_group_fund_sepay/epic6_group_fund_sepay.md) | Link treasurer's bank account, VietQR contributions, auto-reconcile | ✅ |
-| 7 | [Expenses & Settlement](epic7_expense_settlement/epic7_expense_settlement.md) | Log/split expenses, exact cost per user, settle up | ✅ |
+| 6 | ~~[Group Fund (SePay)](epic6_group_fund_sepay/epic6_group_fund_sepay.md)~~ | **Cut 2026-11-28**: replaced by settling up with members' own bank QRs (Epic 7) | ❌ |
+| 7 | [Settle Up](epic7_expense_settlement/epic7_expense_settlement.md) | Who pays whom, VietQR with amount filled in, confirmations; bank details per trip only | ✅ |
 | 8 | [Platform Foundation](epic8_platform_foundation/epic8_platform_foundation.md) | Auth, admin CMS, notifications, i18n, observability | ✅ (partial) |
 
-Suggested build order: **8 (auth only) → 1 → 2 → 5 → 6 → 7 → 3 → 4**, then remaining items of 8.
+Suggested build order: **8 (auth only) → 1 → 2 → 5 → 7 → 3 → 4**, then remaining items of 8 (Epic 6 was cut).
 
 Story ID convention: `E{epic}-S{n}`. Priority: **P0** = MVP must-have, **P1** = MVP nice-to-have, **P2** = later.
 
@@ -70,7 +71,12 @@ violate hard constraints** (opening hours, travel time). Recommended architectur
    meal windows, check-in/check-out times, sunrise/sunset spots, day length.
 4. Repair loop if invalid; fall back to **curated templates** (e.g. "Đà Lạt 2N1Đ classic") when generation fails.
 
-### 3.3 Group fund with SePay
+### 3.3 Group fund with SePay (researched; Epic 6 cut on 2026-11-28)
+
+> Outcome: we do **not** run a fund. Members pay each other directly; each shares their bank QR for the trip, and we
+> draw a VietQR (NAPAS EMVCo payload, built in our backend) per transfer with the amount and memo filled in. The legal
+> point below still holds: the app never holds or moves money. Bank details are personal data (Decree 13/2023): kept
+> for the trip only and deleted once settled or 30 days after.
 
 - SePay links a **real bank account** and pushes a **webhook for each transaction** (amount, content/memo, reference,
   account, sub-account/VA). It has a test mode that can simulate transactions.
@@ -94,7 +100,7 @@ violate hard constraints** (opening hours, travel time). Recommended architectur
 ## 4. Open questions for review
 
 1. **Map provider:** Google Maps for display (simplest ToS-wise, higher cost) vs. Goong/VietMap for maps and Google only for data (need to keep Google content off non-Google maps)?
-2. **Treasurer model:** OK that the group fund is the treasurer's **personal** bank account linked via their own SePay account? (Our recommendation; avoids licensing.) Does the treasurer pay for a SePay plan, or do we?
+2. ~~**Treasurer model:** group fund in the treasurer's own bank account via SePay?~~ **Decided 2026-11-28: no fund and no SePay**; members settle with their own bank QRs (Epic 7).
 3. **LLM provider** for itinerary generation and budget per plan generation.
 4. ~~**Auth:** Google + phone OTP? Zalo login (very common in VN)?~~ **Decided 2026-11-28: Google accounts only.**
 5. **Monetisation:** affiliate commissions (hotels/transport), premium plans, or free?

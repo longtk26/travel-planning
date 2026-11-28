@@ -61,7 +61,19 @@ func (r *ItineraryRouter) Register(router *gin.Engine) {
 		trips.POST("/:id/costs", middlewares.ValidateRequestBody[dto.CostNoteDto](), p.CreateCost)
 		trips.PUT("/:id/costs/:noteId", middlewares.ValidateRequestBody[dto.CostNoteDto](), p.UpdateCost)
 		trips.DELETE("/:id/costs/:noteId", lang, p.DeleteCost)
+
+		// Epic 7: settle up. Bank details are for this trip only; payments are recorded, never made, by the app.
+		trips.PUT("/:id/payouts/:memberId", middlewares.ValidateRequestBody[dto.PayoutDto](), p.SetPayout)
+		trips.PUT("/:id/payouts/:memberId/image", lang, p.SetPayoutImage)
+		trips.DELETE("/:id/payouts/:memberId", lang, p.DeletePayout)
+		trips.GET("/:id/payouts/:memberId/image", p.PayoutImage)
+		trips.POST("/:id/payments", middlewares.ValidateRequestBody[dto.PaymentDto](), p.RecordPayment)
+		trips.POST("/:id/payments/:paymentId/confirm", lang, p.ConfirmPayment)
+		trips.DELETE("/:id/payments/:paymentId", lang, p.DeletePayment)
 	}
+
+	// Banks a member can pick when typing an account by hand.
+	router.GET("api/v1/banks", r.presenter.ListBanks)
 
 	invites := router.Group("api/v1/invites")
 	{

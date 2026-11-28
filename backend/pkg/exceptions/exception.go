@@ -21,6 +21,10 @@ var (
 	ErrConflict = func(message string, err error) *AppError {
 		return NewException(http.StatusConflict, "CONFLICT", message, err)
 	}
+	// ErrUnprocessable: the request is well-formed but its content cannot be used (e.g. a QR that is not a bank QR).
+	ErrUnprocessable = func(message string, err error) *AppError {
+		return NewException(http.StatusUnprocessableEntity, "UNPROCESSABLE_ENTITY", message, err)
+	}
 	ErrServiceUnavailable = func(message string, err error) *AppError {
 		return NewException(http.StatusServiceUnavailable, "SERVICE_UNAVAILABLE", message, err)
 	}

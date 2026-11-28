@@ -10,7 +10,7 @@ observability, cost controls and compliance.
 ## Assumed stack (to confirm)
 
 Repo already contains agent skills for **Go + Gin** (backend) and **Next.js** (frontend) → assume Gin REST API + PostgreSQL,
-Next.js (SSR for SEO pages), background worker for sync/webhook processing, Redis for cache/queues. To be finalised in a tech design.
+Next.js (SSR for SEO pages), background worker for sync jobs, Redis for cache/queues if needed (no webhooks since Epic 6 was cut). To be finalised in a tech design.
 
 ---
 
@@ -69,11 +69,11 @@ Next.js (SSR for SEO pages), background worker for sync/webhook processing, Redi
 
 ### E8-S7 — Observability & reliability (P1)
 
-**As an** engineer **I want** logs, metrics, traces and alerts **so that** we detect issues (e.g. missed SePay webhooks) quickly.
+**As an** engineer **I want** logs, metrics, traces and alerts **so that** we detect issues (e.g. failed Google sync jobs) quickly.
 
 **Acceptance criteria**
-- Structured logs with request id; metrics for API latency, webhook lag, matching rate, generation success rate.
-- Alerts: webhook failures, sync job failures, budget caps reached.
+- Structured logs with request id; metrics for API latency, sync job duration, generation success rate.
+- Alerts: sync job failures, budget caps reached.
 - Daily DB backups; restore tested.
 
 ### E8-S8 — Legal & compliance (P0)

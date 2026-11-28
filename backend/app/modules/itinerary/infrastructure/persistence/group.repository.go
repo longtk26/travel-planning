@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"strings"
+	"time"
 
 	"github.com/longtk26/travel-planning/backend/app/models"
 	"github.com/longtk26/travel-planning/backend/app/modules/database"
@@ -11,6 +12,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary/domain/entity"
 	"github.com/longtk26/travel-planning/backend/pkg/jsonb"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 var _ domain.IGroupRepository = (*GroupRepository)(nil)
@@ -262,7 +264,13 @@ func (r *GroupRepository) CountMemberNotes(ctx context.Context, memberID string)
 	err := r.conn(ctx).Model(&models.CostNote{}).
 		Where("paid_by_member_id = ? OR created_by_member_id = ? OR id IN (SELECT note_id FROM cost_note_shares WHERE member_id = ? AND amount_vnd > 0)",
 			memberID, memberID, memberID).Count(&n).Error
-	return n, err
+	if err != nil {
+		return 0, err
+	}
+	var payments int64
+	err = r.conn(ctx).Model(&models.TripPayment{}).
+		Where("from_member_id = ? OR to_member_id = ?", memberID, memberID).Count(&payments).Error
+	return n + payments, err
 }
 
 func (r *GroupRepository) LinkEmail(ctx context.Context, userID, email, name string) (int64, error) {
@@ -272,4 +280,128 @@ func (r *GroupRepository) LinkEmail(ctx context.Context, userID, email, name str
 		  AND NOT EXISTS (SELECT 1 FROM trip_members o WHERE o.trip_id = m.trip_id AND o.user_id = ? AND o.status = 'joined')`,
 		userID, name, name, email, userID)
 	return res.RowsAffected, res.Error
+}
+
+func payoutEntity(m *models.TripPayout) entity.Payout {
+	p := entity.Payout{TripID: m.TripID, MemberID: m.MemberID, Kind: entity.PayoutKind(m.Kind), AccountName: m.AccountName,
+		Image: m.Image, ExpiresAt: m.ExpiresAt, UpdatedAt: m.UpdatedAt}
+	if m.BankBin != nil {
+		p.BankBIN = *m.BankBin
+	}
+	if m.AccountNumber != nil {
+		p.AccountNumber = *m.AccountNumber
+	}
+	if m.ImageType != nil {
+		p.ImageType = *m.ImageType
+	}
+	return p
+}
+
+func (r *GroupRepository) ListPayouts(ctx context.Context, tripID string, now time.Time) ([]entity.Payout, error) {
+	var rows []models.TripPayout
+	err := r.conn(ctx).Omit("image").Where("trip_id = ? AND expires_at > ?", tripID, now).Find(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	out := make([]entity.Payout, 0, len(rows))
+	for i := range rows {
+		out = append(out, payoutEntity(&rows[i]))
+	}
+	return out, nil
+}
+
+func (r *GroupRepository) FindPayout(ctx context.Context, tripID, memberID string, now time.Time) (*entity.Payout, error) {
+	var row models.TripPayout
+	err := r.conn(ctx).Where("trip_id = ? AND member_id = ? AND expires_at > ?", tripID, memberID, now).First(&row).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, domain.ErrNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+	p := payoutEntity(&row)
+	return &p, nil
+}
+
+func (r *GroupRepository) SavePayout(ctx context.Context, p *entity.Payout) error {
+	row := models.TripPayout{MemberID: p.MemberID, TripID: p.TripID, Kind: string(p.Kind), AccountName: p.AccountName,
+		ExpiresAt: p.ExpiresAt, UpdatedAt: time.Now()}
+	if p.Kind == entity.PayoutBank {
+		row.BankBin, row.AccountNumber = &p.BankBIN, &p.AccountNumber
+	} else {
+		row.Image, row.ImageType = p.Image, &p.ImageType
+	}
+	return r.conn(ctx).Clauses(clause.OnConflict{
+		Columns:   []clause.Column{{Name: "member_id"}},
+		DoUpdates: clause.AssignmentColumns([]string{"kind", "bank_bin", "account_number", "account_name", "image", "image_type", "expires_at", "updated_at"}),
+	}).Create(&row).Error
+}
+
+func (r *GroupRepository) DeletePayout(ctx context.Context, tripID, memberID string) error {
+	return r.conn(ctx).Where("trip_id = ? AND member_id = ?", tripID, memberID).Delete(&models.TripPayout{}).Error
+}
+
+func (r *GroupRepository) DeleteTripPayouts(ctx context.Context, tripID string) error {
+	return r.conn(ctx).Where("trip_id = ?", tripID).Delete(&models.TripPayout{}).Error
+}
+
+func (r *GroupRepository) PurgeExpiredPayouts(ctx context.Context, now time.Time) (int64, error) {
+	res := r.conn(ctx).Where("expires_at <= ?", now).Delete(&models.TripPayout{})
+	return res.RowsAffected, res.Error
+}
+
+func paymentEntity(m *models.TripPayment) entity.Payment {
+	p := entity.Payment{ID: m.ID, TripID: m.TripID, From: m.FromMemberID, To: m.ToMemberID, AmountVnd: m.AmountVnd,
+		Status: entity.PaymentStatus(m.Status), Note: m.Note, CreatedAt: m.CreatedAt, ConfirmedAt: m.ConfirmedAt}
+	if m.CreatedByMemberID != nil {
+		p.CreatedBy = *m.CreatedByMemberID
+	}
+	return p
+}
+
+func (r *GroupRepository) ListPayments(ctx context.Context, tripID string) ([]entity.Payment, error) {
+	var rows []models.TripPayment
+	if err := r.conn(ctx).Where("trip_id = ?", tripID).Order("created_at").Find(&rows).Error; err != nil {
+		return nil, err
+	}
+	out := make([]entity.Payment, 0, len(rows))
+	for i := range rows {
+		out = append(out, paymentEntity(&rows[i]))
+	}
+	return out, nil
+}
+
+func (r *GroupRepository) FindPayment(ctx context.Context, tripID, paymentID string) (*entity.Payment, error) {
+	var row models.TripPayment
+	err := r.conn(ctx).Where("trip_id = ? AND id = ?", tripID, paymentID).First(&row).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, domain.ErrNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+	p := paymentEntity(&row)
+	return &p, nil
+}
+
+func (r *GroupRepository) AddPayment(ctx context.Context, p *entity.Payment) error {
+	row := models.TripPayment{TripID: p.TripID, FromMemberID: p.From, ToMemberID: p.To, AmountVnd: p.AmountVnd,
+		Status: string(p.Status), Note: p.Note, ConfirmedAt: p.ConfirmedAt}
+	if p.CreatedBy != "" {
+		row.CreatedByMemberID = &p.CreatedBy
+	}
+	if err := r.conn(ctx).Create(&row).Error; err != nil {
+		return err
+	}
+	p.ID, p.CreatedAt = row.ID, row.CreatedAt
+	return nil
+}
+
+func (r *GroupRepository) ConfirmPayment(ctx context.Context, tripID, paymentID string, at time.Time) error {
+	return r.conn(ctx).Model(&models.TripPayment{}).Where("trip_id = ? AND id = ?", tripID, paymentID).
+		Updates(map[string]any{"status": string(entity.PaymentConfirmed), "confirmed_at": at}).Error
+}
+
+func (r *GroupRepository) DeletePayment(ctx context.Context, tripID, paymentID string) error {
+	return r.conn(ctx).Where("trip_id = ? AND id = ?", tripID, paymentID).Delete(&models.TripPayment{}).Error
 }

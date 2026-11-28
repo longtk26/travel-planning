@@ -74,7 +74,9 @@ export type TMemberBill = {
   lines: { note_id: string; amount_vnd: number }[];
   share_vnd: number;
   paid_vnd: number;
-  balance_vnd: number;
+  sent_vnd: number;
+  received_vnd: number;
+  balance_vnd: number; // still to settle: > 0 receive, < 0 owe
 };
 
 export type TBill = {
@@ -93,7 +95,54 @@ export type TCosts = {
   places: { day_index: number; place_id: string; name: string }[];
   estimate_per_person: { min: number; max: number } | null;
   can_manage: boolean;
+  settle: TSettleTransfer[];
+  payments: TPayment[];
+  payouts: TPayout[];
+  settled: boolean;
 };
+
+// Epic 7: settle up. The app never moves money: members transfer with their banking app and record it here.
+
+/** Where a member is paid back, for this trip only (members see it; deleted once settled or 30 days after). */
+export type TPayout = {
+  member_id: string;
+  kind: "bank" | "image";
+  bank_bin?: string;
+  bank_name?: string;
+  account_number?: string;
+  account_name?: string;
+  image_url?: string;
+  expires_at: string;
+  can_edit: boolean;
+};
+
+export type TPayment = {
+  id: string;
+  from_member_id: string;
+  to_member_id: string;
+  amount_vnd: number;
+  status: "sent" | "confirmed";
+  note: string;
+  created_at: string;
+  confirmed_at: string | null;
+  can_confirm: boolean;
+  can_delete: boolean;
+};
+
+/** A transfer left to make; `qr` is a VietQR payload with the amount and memo filled in. */
+export type TSettleTransfer = {
+  from_member_id: string;
+  to_member_id: string;
+  amount_vnd: number;
+  memo: string;
+  qr?: string;
+  image_url?: string;
+  can_record: boolean;
+};
+
+export type TBank = { bin: string; short_name: string; name: string };
+
+export type TPaymentInput = { from_member_id: string; to_member_id: string; amount_vnd: number; note: string; lang: string };
 
 export type TCostNoteInput = {
   day_index: number | null;

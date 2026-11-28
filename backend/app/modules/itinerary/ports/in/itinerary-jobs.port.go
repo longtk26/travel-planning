@@ -10,4 +10,6 @@ import (
 type IItineraryJobs interface {
 	// SeedTemplates upserts curated templates, resolving places by name and validating each one (E2-S2).
 	SeedTemplates(ctx context.Context, seeds []dto.TemplateSeedDto) ([]dto.TemplateSeedResultDto, error)
+	// PurgePayouts deletes members' bank details past their expiry (Epic 7); returns how many.
+	PurgePayouts(ctx context.Context) (int64, error)
 }

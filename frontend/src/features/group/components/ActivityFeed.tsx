@@ -14,6 +14,8 @@ function message(a: TActivity, s: TGroupStrings): string {
     actor: a.actor,
     member: p.member ?? "",
     user: p.user ?? "",
+    from: p.from ?? "",
+    to: p.to ?? "",
     role: p.role ? (s.roles as Record<string, string>)[p.role]?.toLowerCase() ?? p.role : "",
     amount: p.amount ? formatVnd(Number(p.amount)) : "",
     where: p.title ? t(s.atPlace, { place: p.title }) : "",
