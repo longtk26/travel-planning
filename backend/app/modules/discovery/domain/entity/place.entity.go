@@ -45,11 +45,21 @@ func (t TimeOfDay) IsValid() bool {
 	return false
 }
 
-// Place is a curated point of interest. Curated fields are ours and stored permanently;
-// Google content lives only in Snapshot and expires after at most 30 days.
+type PlaceSource string
+
+const (
+	// SourceCurated places come from a CSV; their editorial fields are ours and never overwritten by discovery.
+	SourceCurated PlaceSource = "curated"
+	// SourceGoogle places were found by discovery; name/address are Google content refreshed on every run.
+	SourceGoogle PlaceSource = "google"
+)
+
+// Place is a point of interest. Editorial fields are ours and stored permanently;
+// Google ratings, hours, location and photos live only in Snapshot and expire after at most 30 days.
 type Place struct {
 	ID                   string
 	DestinationID        string
+	Source               PlaceSource
 	GooglePlaceID        *string
 	Name                 string
 	SearchKey            string

@@ -10,6 +10,7 @@ import (
 type Place struct {
 	ID                   string `gorm:"type:uuid;primaryKey"`
 	DestinationID        string `gorm:"type:uuid"`
+	Source               string
 	GooglePlaceID        *string
 	Name                 string
 	SearchKey            string

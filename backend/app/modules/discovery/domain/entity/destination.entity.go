@@ -1,5 +1,7 @@
 package entity
 
+import "time"
+
 type DestinationStatus string
 
 const (
@@ -38,7 +40,8 @@ type Destination struct {
 	Intro              LocalizedText
 	Province           string
 	Center             GeoPoint
-	Bounds             GeoBounds // restricts Google Text Search during place import
+	Bounds             GeoBounds // restricts Google Text Search during discovery and import
+	RadiusKm           float64   // search radius around Center; Bounds are derived from it when not curated
 	HeroImageURL       string
 	BestMonths         []int
 	TypicalWeather     []MonthlyWeather
@@ -48,4 +51,7 @@ type Destination struct {
 	Status             DestinationStatus
 	SortOrder          int
 	SearchKey          string // diacritic-free key derived from names, see rules.DestinationSearchKey
+
+	PlacesDiscoveredAt *time.Time // last successful Google discovery run; nil = never
+	PlaceCount         int        // read model: visible places (filled by List)
 }

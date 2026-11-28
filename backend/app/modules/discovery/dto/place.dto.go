@@ -101,6 +101,7 @@ type PlaceDetailDto struct {
 	EditorialNote        *string           `json:"editorial_note"`
 	Location             *GeoPointDto      `json:"location"`
 	Photos               []PhotoDto        `json:"photos"`
+	GooglePlaceID        *string           `json:"google_place_id"` // for the Maps Embed API iframe on the detail page
 	GoogleMapsURL        *string           `json:"google_maps_url"`
 	Attribution          *AttributionDto   `json:"attribution"`
 }
@@ -136,6 +137,21 @@ type ImportResultDto struct {
 	GoogleCalls int           `json:"google_calls"`
 	Errors      []RowErrorDto `json:"errors"`
 	Warnings    []string      `json:"warnings"`
+}
+
+// DiscoveryResultDto reports one discovery run (places found on Google per destination).
+type DiscoveryResultDto struct {
+	Destinations   []DestinationDiscoveryDto `json:"destinations"`
+	GoogleCalls    int                       `json:"google_calls"`
+	StoppedByQuota string                    `json:"stopped_by_quota,omitempty"`
+}
+
+type DestinationDiscoveryDto struct {
+	Slug    string `json:"slug"`
+	Skipped string `json:"skipped,omitempty"` // e.g. "fresh" when discovered recently
+	Found   int    `json:"found"`
+	Created int    `json:"created"`
+	Updated int    `json:"updated"`
 }
 
 type SyncResultDto struct {

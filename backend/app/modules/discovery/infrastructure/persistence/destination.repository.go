@@ -3,6 +3,7 @@ package persistence
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/longtk26/travel-planning/backend/app/models"
@@ -32,7 +33,8 @@ func (r *DestinationRepository) conn(ctx context.Context) *gorm.DB {
 }
 
 func (r *DestinationRepository) List(ctx context.Context, filter domain.DestinationFilter) ([]entity.Destination, error) {
-	q := r.conn(ctx).Model(&models.Destination{})
+	q := r.conn(ctx).Model(&models.Destination{}).
+		Select("destinations.*, (SELECT count(*) FROM places p WHERE p.destination_id = destinations.id AND p.hidden = false) AS place_count")
 	if len(filter.Statuses) > 0 {
 		q = q.Where("status IN ?", filter.Statuses)
 	}
@@ -80,12 +82,17 @@ func (r *DestinationRepository) Upsert(ctx context.Context, d *entity.Destinatio
 		Columns: []clause.Column{{Name: "slug"}},
 		DoUpdates: clause.AssignmentColumns([]string{
 			"slug_en", "name_vi", "name_en", "tagline_vi", "tagline_en", "intro_vi", "intro_en", "province",
-			"center_lat", "center_lng", "bounds_low_lat", "bounds_low_lng", "bounds_high_lat", "bounds_high_lng",
+			"center_lat", "center_lng", "bounds_low_lat", "bounds_low_lng", "bounds_high_lat", "bounds_high_lng", "radius_km",
 			"hero_image_url", "best_months", "typical_weather", "top_areas",
 			"budget_per_day_min_vnd", "budget_per_day_max_vnd", "status", "search_key", "sort_order", "updated_at",
 		}),
 	}).Create(&model).Error
 	return created, err
+}
+
+func (r *DestinationRepository) MarkPlacesDiscovered(ctx context.Context, destinationID string, at time.Time) error {
+	return r.conn(ctx).Model(&models.Destination{}).Where("id = ?", destinationID).
+		Update("places_discovered_at", at).Error
 }
 
 func (r *DestinationRepository) first(ctx context.Context, query string, args ...any) (*entity.Destination, error) {

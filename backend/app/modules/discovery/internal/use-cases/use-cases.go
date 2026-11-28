@@ -52,6 +52,9 @@ type Settings struct {
 	SyncBatchSize   int
 	DailyCallBudget int
 	MonthlyCaps     map[discoveryout.SKU]int // 0 or missing = no cap
+
+	DiscoveryRefreshAfter    time.Duration
+	DiscoveryResultsPerQuery int
 }
 
 type DiscoveryUseCases struct {
@@ -98,6 +101,8 @@ func NewDiscoveryUseCases(
 				discoveryout.SKUPlaceDetailsEnterprise: cfg.GooglePlaces.MonthlyCapPlaceDetailsEnterprise,
 				discoveryout.SKUPlacePhoto:             cfg.GooglePlaces.MonthlyCapPlacePhotos,
 			},
+			DiscoveryRefreshAfter:    cfg.Discovery.RefreshAfter,
+			DiscoveryResultsPerQuery: cfg.Discovery.ResultsPerQuery,
 		},
 		logger: logger,
 		now:    time.Now,

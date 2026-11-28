@@ -19,7 +19,8 @@ func NewTransaction(db *gorm.DB, logger zerolog.Logger) *TransactionStruct {
 }
 
 func (ts *TransactionStruct) Execute(ctx context.Context, fc func(ctx context.Context) error) error {
-	ts.logger.Info().Msg("Starting transaction")
+	// Debug, not Info: jobs run one small transaction per record (e.g. ~950 places in a discovery run).
+	ts.logger.Debug().Msg("Starting transaction")
 	tx := ts.db.Begin()
 	if err := tx.Error; err != nil {
 		ts.logger.Error().Err(err).Msg("Failed to begin transaction")
@@ -42,7 +43,7 @@ func (ts *TransactionStruct) Execute(ctx context.Context, fc func(ctx context.Co
 		return err
 	}
 
-	ts.logger.Info().Msg("Committing transaction")
+	ts.logger.Debug().Msg("Committing transaction")
 	return tx.Commit().Error
 }
 

@@ -4,19 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Travel planning web app for Vietnam destinations (MVP = Đà Lạt): a time-blocked itinerary, transport and stay suggestions, and a shared group fund backed by a real bank account via SePay.
+Travel planning web app for Vietnam destinations (MVP = 16 popular destinations): a time-blocked itinerary, transport and stay suggestions, and a shared group fund backed by a real bank account via SePay.
 
-Built so far: the Epic 1 backend, traveller side only (admin parts are deferred to Epic 8; see the "Deferred" section of the epic). There is no frontend yet.
+Built so far: Epic 1 (Destination Discovery), traveller side only, backend and frontend. Admin parts are deferred to Epic 8; see the "Deferred" section of the epic.
 
-## Commands (run in `backend/`)
+## Commands
+
+Day to day, from the repo root (needs `backend/.env` and `frontend/.env`, copied from their `.env.example`):
 
 ```bash
-cp .env.example .env && make db && make up   # Postgres via docker compose + migrations (golang-migrate CLI)
-make seed && make import                     # seed destinations + import Đà Lạt places CSV
-make run                                     # API on :8080
-make test                                    # go test ./...
+make be        # create DB in the Postgres container (PG_CONTAINER, default "postgres") if missing, migrate, seed the
+               # 16 destinations, discover places on Google for stale destinations, then run the API on :8080
+make fe        # pnpm install if needed, then Next.js dev server on :3000 (uses the API on :8080)
+make test      # backend go test + frontend tsc and eslint
+make discover  # destination=da-nang force=1 to redo one | make import: optional curated CSV | make usage: Google calls vs. caps
+```
+
+Backend only (in `backend/`):
+
+```bash
 go test ./app/modules/discovery/domain/rules -run TestFewReviews   # single test
 make sync | make worker every=6h | make recompute destination=da-lat   # Google sync / ranking jobs
+make newmg name=add_x                                              # new SQL migration pair
 ```
 
 The CLI (`go run ./cmd/cli <command>`) builds the same Fx container as the API via `app.BuildCLIContainer` but never starts HTTP. Without `GOOGLE_PLACES_API_KEY`, Google calls are skipped and places carry curated data only.
@@ -30,11 +39,18 @@ The CLI (`go run ./cmd/cli <command>`) builds the same Fx container as the API v
   - Suggested build order: **8 (auth only) → 1 → 2 → 5 → 6 → 7 → 3 → 4**, then the rest of 8.
 - `backend/` — Go + Gin API, bootstrapped from the template (module `github.com/longtk26/travel-planning/backend`). `backend/README.md` lists endpoints and env vars.
   - `app/modules/discovery/` — Epic 1. Destinations and places live in **one** module because each needs the other (overview needs top places, place import needs destination bounds); two Fx modules would form a dependency cycle. `ports/in.IDiscoveryJobs` is what the CLI (and later the admin CMS) calls; `ports/out.IGooglePlacesProvider` is the Google adapter.
-  - `domain/rules/` holds the pure, unit-tested logic: ranking, opening hours → minute-of-week intervals, validation.
+  - Places are **discovered from Google** (`internal/use-cases/discover-places.go`, categories/type mapping in `domain/rules/discovery.go`), never seeded by hand: destinations are a short list in `seeds/destinations.json`. A fully automatic destination list was tested and rejected (Google has no "popular cities" ranking; see Epic 1 key decisions). Discovery runs from the CLI/worker only, never per request. Curated CSV places (`source = curated`) are never overwritten by discovery.
+  - `domain/rules/` holds the pure, unit-tested logic: ranking, top-places diversification, discovery classification, opening hours → minute-of-week intervals, validation.
   - Use-case tests run against in-memory fakes (`internal/use-cases/fakes_test.go`); repository SQL has no automated tests, so verify it against a real Postgres when you change queries.
   - `auth`/`users` are template leftovers (sign-in is a stub). Epic 8 replaces them.
+- `frontend/` — Next.js 16 (App Router, **Cache Components on**), Tailwind v4, shadcn/ui (radix-nova), TanStack Query. Next 16 differs from older versions: read `frontend/AGENTS.md` and the bundled docs in `frontend/node_modules/next/dist/docs/` before changing routing, caching or data fetching.
+  - i18n: every route lives under `app/[lang]` (vi, en). `src/proxy.ts` serves Vietnamese **without** a prefix (`/da-lat/dia-diem/...` is rewritten to `/vi/da-lat/places/...`) and English under `/en`. Build links with `src/i18n/routes.ts`, never by hand. Strings live in `src/i18n/dictionaries/{vi,en}.json`; client components receive the slice they need as props.
+  - Data: server components fetch the Go API inside `<Suspense>` and call `connection()` first so `next build` never needs the API. The browser uses same-origin `/api/v1/*` (rewritten to the API in `next.config.ts`), so there is no CORS and photo URLs work. With Cache Components, a mid-stream `notFound()`/redirect keeps HTTP 200 (Next adds `noindex` / a client redirect); this is expected.
+  - Google photos: each one shown is a billable call, so only the first photo loads with the detail page and lists show none. `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY` is public by design: it must be a separate key restricted to the Maps Embed API and HTTP referrers.
+  - Design tokens are in `src/app/globals.css` (slate neutrals, single terracotta accent, dark mode via `prefers-color-scheme`). Use tokens, never raw colors; cards `rounded-2xl`, controls pills. If a CSS change does not show up after `pnpm build`, delete `frontend/.next` (Turbopack cache).
 - `.agents/skills/gin-skills/` — backend conventions (Go + Gin). Read `SKILL.md` before any backend work.
 - `.agents/skills/nextjs-skills/` — frontend conventions (Next.js). Read `SKILL.md` before any frontend work.
+- `.agents/skills/impeccable/` — design guidance, used in **markdown-only mode**: never run `scripts/impeccable` (it downloads and executes a prebuilt binary; the user declined that). Follow its "Launcher unavailable" path.
 
 ## Planned stack (from Epic 8, still to be confirmed in a tech design)
 

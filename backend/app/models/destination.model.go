@@ -24,6 +24,7 @@ type Destination struct {
 	BoundsLowLng       float64
 	BoundsHighLat      float64
 	BoundsHighLng      float64
+	RadiusKm           float64
 	HeroImageURL       string
 	BestMonths         jsonb.JSONB[[]int]
 	TypicalWeather     jsonb.JSONB[[]entity.MonthlyWeather]
@@ -33,6 +34,8 @@ type Destination struct {
 	Status             string
 	SearchKey          string
 	SortOrder          int
+	PlacesDiscoveredAt *time.Time
+	PlaceCount         int `gorm:"->;-:migration"` // read-only, selected by DestinationRepository.List
 
 	CreatedAt time.Time `gorm:"autoCreateTime"`
 	UpdatedAt time.Time `gorm:"autoUpdateTime"`

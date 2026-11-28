@@ -9,15 +9,21 @@ Go + Gin REST API (Uber Fx, GORM, PostgreSQL). Bootstrapped from the `feat/go-gi
 cp .env.example .env
 make db                 # Postgres via docker compose (set DB_PORT in .env if 5432 is taken)
 make up                 # apply migrations (needs the golang-migrate CLI, see below)
-make seed               # destinations from seeds/destinations.json
-make import             # Đà Lạt places from seeds/places/da-lat.csv (destination=… file=… to override)
+make seed               # the 16 destinations from seeds/destinations.json (no Google calls)
+go run ./cmd/cli discover-places   # find places on Google for every destination (~7 calls each, skips fresh ones)
 make run                # API on :8080
 ```
 
+Or from the repo root: `make be` does all of the above.
+
 Install the migration CLI once: `go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest`.
 
-Without `GOOGLE_PLACES_API_KEY`, places are imported with curated data only (no rating, hours, photos, location),
-so they are not auto-recommended until Google data is synced.
+**Where places come from.** Destinations are a short curated list (name, province, center, `radius_km`). Places are
+discovered from Google: one Text Search per category inside the destination's area, Google's place type decides the
+category, hotels/spas/services are skipped, and each place gets a default tag and visit duration. Discovery runs from
+the CLI/worker only (never on a visitor request) and refreshes a destination after 25 days. A curated CSV
+(`make import`, e.g. `seeds/places/da-lat.csv`) is an optional editorial layer that discovery never overwrites.
+Without `GOOGLE_PLACES_API_KEY`, discovery is skipped.
 
 ## Commands
 

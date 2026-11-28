@@ -19,8 +19,9 @@ func LoadConfig() *Config {
 	day := 24 * time.Hour
 	return &Config{
 		Server: ServerConfig{
-			Port: getEnv("PORT", "8080"),
-			Env:  getEnv("ENV", "development"),
+			Port:     getEnv("PORT", "8080"),
+			Env:      getEnv("ENV", "development"),
+			LogLevel: getEnv("LOG_LEVEL", "info"),
 		},
 		Database: DatabaseConfig{
 			Host:     getEnv("DB_HOST", "localhost"),
@@ -47,6 +48,10 @@ func LoadConfig() *Config {
 			ReviewCountPercentile: getEnvFloat("RANKING_REVIEW_COUNT_PERCENTILE", 70),
 			BoostStep:             getEnvFloat("RANKING_BOOST_STEP", 0.25),
 		},
+		Discovery: DiscoveryConfig{
+			RefreshAfter:    time.Duration(min(getEnvInt("GOOGLE_DISCOVERY_REFRESH_DAYS", 25), maxSnapshotTTLDays-1)) * day,
+			ResultsPerQuery: min(getEnvInt("GOOGLE_DISCOVERY_RESULTS_PER_QUERY", 10), 20),
+		},
 		Sync: SyncConfig{
 			SnapshotTTL:   time.Duration(min(getEnvInt("GOOGLE_SNAPSHOT_TTL_DAYS", maxSnapshotTTLDays), maxSnapshotTTLDays)) * day,
 			RefreshBefore: time.Duration(getEnvInt("GOOGLE_SNAPSHOT_REFRESH_BEFORE_DAYS", 5)) * day,
@@ -55,8 +60,13 @@ func LoadConfig() *Config {
 	}
 }
 
-func InitLoggerConfig() zerolog.Logger {
-	zerolog.SetGlobalLevel(zerolog.DebugLevel)
+// InitLoggerConfig takes the config so .env is loaded before LOG_LEVEL is read (debug | info | warn | error).
+func InitLoggerConfig(cfg *Config) zerolog.Logger {
+	level, err := zerolog.ParseLevel(cfg.Server.LogLevel)
+	if err != nil || cfg.Server.LogLevel == "" {
+		level = zerolog.InfoLevel
+	}
+	zerolog.SetGlobalLevel(level)
 	zerolog.TimeFieldFormat = zerolog.TimeFormatUnix
 	// set log output to console
 	consoleLogger := zerolog.ConsoleWriter{Out: os.Stdout}

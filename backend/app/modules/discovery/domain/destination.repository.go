@@ -3,6 +3,7 @@ package domain
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 )
@@ -22,4 +23,5 @@ type IDestinationRepository interface {
 	FindByID(ctx context.Context, id string) (*entity.Destination, error)
 	// Upsert inserts or updates by slug and reports whether a new row was created.
 	Upsert(ctx context.Context, destination *entity.Destination) (created bool, err error)
+	MarkPlacesDiscovered(ctx context.Context, destinationID string, at time.Time) error
 }

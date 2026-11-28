@@ -25,8 +25,8 @@ const (
 	// Fixed Place Details field mask (E1-S4); keep it minimal to control cost.
 	detailsFieldMask = "rating,userRatingCount,regularOpeningHours,location,priceLevel,photos,businessStatus"
 	searchFieldMask  = "places.id,places.displayName,places.formattedAddress,places.rating,places.userRatingCount," +
-		"places.regularOpeningHours,places.location,places.priceLevel,places.photos,places.businessStatus"
-	searchPageSize   = 5
+		"places.regularOpeningHours,places.location,places.priceLevel,places.photos,places.businessStatus," +
+		"places.primaryType,places.types"
 	maxResponseBytes = 4 << 20
 )
 
@@ -67,7 +67,7 @@ func (c *PlacesClient) Enabled() bool {
 	return c.apiKey != ""
 }
 
-func (c *PlacesClient) SearchText(ctx context.Context, query string, bounds entity.GeoBounds) ([]out.PlaceDetails, error) {
+func (c *PlacesClient) SearchText(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]out.PlaceDetails, error) {
 	if !c.Enabled() {
 		return nil, out.ErrNotConfigured
 	}
@@ -75,7 +75,7 @@ func (c *PlacesClient) SearchText(ctx context.Context, query string, bounds enti
 		"textQuery":    query,
 		"languageCode": c.languageCode,
 		"regionCode":   "VN",
-		"pageSize":     searchPageSize,
+		"pageSize":     min(max(maxResults, 1), 20),
 		"locationRestriction": map[string]any{
 			"rectangle": map[string]any{
 				"low":  map[string]float64{"latitude": bounds.Low.Lat, "longitude": bounds.Low.Lng},
@@ -226,6 +226,8 @@ type place struct {
 		Text string `json:"text"`
 	} `json:"displayName"`
 	FormattedAddress    string        `json:"formattedAddress"`
+	PrimaryType         string        `json:"primaryType"`
+	Types               []string      `json:"types"`
 	Rating              *float64      `json:"rating"`
 	UserRatingCount     *int          `json:"userRatingCount"`
 	PriceLevel          *string       `json:"priceLevel"`
@@ -270,6 +272,8 @@ func (p place) toDetails(placeID string) out.PlaceDetails {
 		PriceLevel:       p.PriceLevel,
 		BusinessStatus:   p.BusinessStatus,
 		Photos:           []entity.PhotoRef{},
+		PrimaryType:      p.PrimaryType,
+		Types:            p.Types,
 	}
 	if p.DisplayName != nil {
 		d.DisplayName = p.DisplayName.Text

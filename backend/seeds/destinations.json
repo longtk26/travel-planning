@@ -1,8 +1,163 @@
 [
   {
+    "slug": "ha-noi",
+    "slug_en": "hanoi",
+    "name": {
+      "vi": "Hà Nội",
+      "en": "Hanoi"
+    },
+    "tagline": {
+      "vi": "Thủ đô nghìn năm tuổi với phố cổ và ẩm thực đường phố",
+      "en": "A thousand-year-old capital of old streets and street food"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Hà Nội",
+    "center": {
+      "lat": 21.0285,
+      "lng": 105.8542
+    },
+    "radius_km": 10,
+    "hero_image_url": "",
+    "best_months": [
+      10,
+      11,
+      12,
+      3,
+      4
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 1
+  },
+  {
+    "slug": "ha-long",
+    "slug_en": "halong-bay",
+    "name": {
+      "vi": "Hạ Long",
+      "en": "Ha Long Bay"
+    },
+    "tagline": {
+      "vi": "Vịnh di sản với hàng nghìn đảo đá vôi",
+      "en": "A heritage bay of thousands of limestone islands"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Quảng Ninh",
+    "center": {
+      "lat": 20.93,
+      "lng": 107.08
+    },
+    "radius_km": 20,
+    "hero_image_url": "",
+    "best_months": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 2
+  },
+  {
+    "slug": "da-nang",
+    "slug_en": "da-nang",
+    "name": {
+      "vi": "Đà Nẵng",
+      "en": "Da Nang"
+    },
+    "tagline": {
+      "vi": "Thành phố biển với bán đảo Sơn Trà và những cây cầu sông Hàn",
+      "en": "A beach city with the Son Tra peninsula and Han River bridges"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Đà Nẵng",
+    "center": {
+      "lat": 16.0544,
+      "lng": 108.2022
+    },
+    "radius_km": 14,
+    "hero_image_url": "",
+    "best_months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 3
+  },
+  {
+    "slug": "hoi-an",
+    "slug_en": "hoi-an",
+    "name": {
+      "vi": "Hội An",
+      "en": "Hoi An"
+    },
+    "tagline": {
+      "vi": "Phố cổ đèn lồng bên sông Hoài",
+      "en": "The lantern-lit ancient town on the Hoai River"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Đà Nẵng",
+    "center": {
+      "lat": 15.8801,
+      "lng": 108.338
+    },
+    "radius_km": 8,
+    "hero_image_url": "",
+    "best_months": [
+      2,
+      3,
+      4
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 4
+  },
+  {
     "slug": "da-lat",
     "slug_en": "dalat",
-    "name": { "vi": "Đà Lạt", "en": "Da Lat" },
+    "name": {
+      "vi": "Đà Lạt",
+      "en": "Da Lat"
+    },
     "tagline": {
       "vi": "Thành phố ngàn hoa, se lạnh quanh năm",
       "en": "The cool, flower-filled city of the Central Highlands"
@@ -12,86 +167,623 @@
       "en": "Da Lat sits on the Lang Biang plateau with a cool climate all year, pine forests, lakes, tea hills and valley-view cafés."
     },
     "province": "Lâm Đồng",
-    "center": { "lat": 11.9404, "lng": 108.4583 },
+    "center": {
+      "lat": 11.9404,
+      "lng": 108.4583
+    },
     "bounds": {
-      "low": { "lat": 11.85, "lng": 108.33 },
-      "high": { "lat": 12.08, "lng": 108.58 }
+      "low": {
+        "lat": 11.85,
+        "lng": 108.33
+      },
+      "high": {
+        "lat": 12.08,
+        "lng": 108.58
+      }
     },
     "hero_image_url": "",
-    "best_months": [12, 1, 2, 3],
+    "best_months": [
+      12,
+      1,
+      2,
+      3
+    ],
     "typical_weather": [
-      { "month": 1, "temp_min_c": 12, "temp_max_c": 23, "rainfall_mm": 10, "note": { "vi": "Mùa khô, se lạnh, mai anh đào nở cuối tháng", "en": "Dry and chilly; cherry blossoms late in the month" } },
-      { "month": 2, "temp_min_c": 13, "temp_max_c": 24, "rainfall_mm": 20, "note": { "vi": "Mùa khô, nắng đẹp", "en": "Dry and sunny" } },
-      { "month": 3, "temp_min_c": 14, "temp_max_c": 25, "rainfall_mm": 60, "note": { "vi": "Cuối mùa khô", "en": "End of the dry season" } },
-      { "month": 4, "temp_min_c": 15, "temp_max_c": 25, "rainfall_mm": 150, "note": { "vi": "Bắt đầu có mưa chiều", "en": "Afternoon showers begin" } },
-      { "month": 5, "temp_min_c": 16, "temp_max_c": 24, "rainfall_mm": 200, "note": { "vi": "Mùa mưa", "en": "Rainy season" } },
-      { "month": 6, "temp_min_c": 16, "temp_max_c": 23, "rainfall_mm": 190, "note": { "vi": "Mùa mưa", "en": "Rainy season" } },
-      { "month": 7, "temp_min_c": 16, "temp_max_c": 22, "rainfall_mm": 220, "note": { "vi": "Mùa mưa", "en": "Rainy season" } },
-      { "month": 8, "temp_min_c": 16, "temp_max_c": 22, "rainfall_mm": 230, "note": { "vi": "Mùa mưa", "en": "Rainy season" } },
-      { "month": 9, "temp_min_c": 16, "temp_max_c": 22, "rainfall_mm": 270, "note": { "vi": "Mưa nhiều nhất", "en": "Wettest month" } },
-      { "month": 10, "temp_min_c": 15, "temp_max_c": 22, "rainfall_mm": 230, "note": { "vi": "Cuối mùa mưa", "en": "End of the rainy season" } },
-      { "month": 11, "temp_min_c": 14, "temp_max_c": 22, "rainfall_mm": 90, "note": { "vi": "Mùa hoa dã quỳ", "en": "Wild sunflower season" } },
-      { "month": 12, "temp_min_c": 13, "temp_max_c": 22, "rainfall_mm": 30, "note": { "vi": "Mùa khô, lạnh nhất năm", "en": "Dry season, coldest month" } }
+      {
+        "month": 1,
+        "temp_min_c": 12,
+        "temp_max_c": 23,
+        "rainfall_mm": 10,
+        "note": {
+          "vi": "Mùa khô, se lạnh, mai anh đào nở cuối tháng",
+          "en": "Dry and chilly; cherry blossoms late in the month"
+        }
+      },
+      {
+        "month": 2,
+        "temp_min_c": 13,
+        "temp_max_c": 24,
+        "rainfall_mm": 20,
+        "note": {
+          "vi": "Mùa khô, nắng đẹp",
+          "en": "Dry and sunny"
+        }
+      },
+      {
+        "month": 3,
+        "temp_min_c": 14,
+        "temp_max_c": 25,
+        "rainfall_mm": 60,
+        "note": {
+          "vi": "Cuối mùa khô",
+          "en": "End of the dry season"
+        }
+      },
+      {
+        "month": 4,
+        "temp_min_c": 15,
+        "temp_max_c": 25,
+        "rainfall_mm": 150,
+        "note": {
+          "vi": "Bắt đầu có mưa chiều",
+          "en": "Afternoon showers begin"
+        }
+      },
+      {
+        "month": 5,
+        "temp_min_c": 16,
+        "temp_max_c": 24,
+        "rainfall_mm": 200,
+        "note": {
+          "vi": "Mùa mưa",
+          "en": "Rainy season"
+        }
+      },
+      {
+        "month": 6,
+        "temp_min_c": 16,
+        "temp_max_c": 23,
+        "rainfall_mm": 190,
+        "note": {
+          "vi": "Mùa mưa",
+          "en": "Rainy season"
+        }
+      },
+      {
+        "month": 7,
+        "temp_min_c": 16,
+        "temp_max_c": 22,
+        "rainfall_mm": 220,
+        "note": {
+          "vi": "Mùa mưa",
+          "en": "Rainy season"
+        }
+      },
+      {
+        "month": 8,
+        "temp_min_c": 16,
+        "temp_max_c": 22,
+        "rainfall_mm": 230,
+        "note": {
+          "vi": "Mùa mưa",
+          "en": "Rainy season"
+        }
+      },
+      {
+        "month": 9,
+        "temp_min_c": 16,
+        "temp_max_c": 22,
+        "rainfall_mm": 270,
+        "note": {
+          "vi": "Mưa nhiều nhất",
+          "en": "Wettest month"
+        }
+      },
+      {
+        "month": 10,
+        "temp_min_c": 15,
+        "temp_max_c": 22,
+        "rainfall_mm": 230,
+        "note": {
+          "vi": "Cuối mùa mưa",
+          "en": "End of the rainy season"
+        }
+      },
+      {
+        "month": 11,
+        "temp_min_c": 14,
+        "temp_max_c": 22,
+        "rainfall_mm": 90,
+        "note": {
+          "vi": "Mùa hoa dã quỳ",
+          "en": "Wild sunflower season"
+        }
+      },
+      {
+        "month": 12,
+        "temp_min_c": 13,
+        "temp_max_c": 22,
+        "rainfall_mm": 30,
+        "note": {
+          "vi": "Mùa khô, lạnh nhất năm",
+          "en": "Dry season, coldest month"
+        }
+      }
     ],
     "top_areas": [
-      { "name": { "vi": "Trung tâm & Hồ Xuân Hương", "en": "City centre & Xuan Huong Lake" }, "description": { "vi": "Chợ Đà Lạt, quảng trường Lâm Viên, đi bộ quanh hồ", "en": "Da Lat market, Lam Vien square, lakeside walks" } },
-      { "name": { "vi": "Hồ Tuyền Lâm", "en": "Tuyen Lam Lake" }, "description": { "vi": "Thiền viện Trúc Lâm, thác Datanla, rừng thông", "en": "Truc Lam monastery, Datanla falls, pine forest" } },
-      { "name": { "vi": "Cầu Đất", "en": "Cau Dat" }, "description": { "vi": "Đồi chè, săn mây lúc bình minh", "en": "Tea hills, sunrise cloud-hunting" } },
-      { "name": { "vi": "Lạc Dương", "en": "Lac Duong" }, "description": { "vi": "Núi Langbiang, trekking", "en": "Lang Biang mountain, trekking" } }
+      {
+        "name": {
+          "vi": "Trung tâm & Hồ Xuân Hương",
+          "en": "City centre & Xuan Huong Lake"
+        },
+        "description": {
+          "vi": "Chợ Đà Lạt, quảng trường Lâm Viên, đi bộ quanh hồ",
+          "en": "Da Lat market, Lam Vien square, lakeside walks"
+        }
+      },
+      {
+        "name": {
+          "vi": "Hồ Tuyền Lâm",
+          "en": "Tuyen Lam Lake"
+        },
+        "description": {
+          "vi": "Thiền viện Trúc Lâm, thác Datanla, rừng thông",
+          "en": "Truc Lam monastery, Datanla falls, pine forest"
+        }
+      },
+      {
+        "name": {
+          "vi": "Cầu Đất",
+          "en": "Cau Dat"
+        },
+        "description": {
+          "vi": "Đồi chè, săn mây lúc bình minh",
+          "en": "Tea hills, sunrise cloud-hunting"
+        }
+      },
+      {
+        "name": {
+          "vi": "Lạc Dương",
+          "en": "Lac Duong"
+        },
+        "description": {
+          "vi": "Núi Langbiang, trekking",
+          "en": "Lang Biang mountain, trekking"
+        }
+      }
     ],
-    "budget_per_person_per_day": { "min_vnd": 500000, "max_vnd": 1500000 },
+    "budget_per_person_per_day": {
+      "min_vnd": 500000,
+      "max_vnd": 1500000
+    },
     "status": "published",
-    "sort_order": 1
-  },
-  {
-    "slug": "hoi-an",
-    "slug_en": "hoian",
-    "name": { "vi": "Hội An", "en": "Hoi An" },
-    "tagline": { "vi": "Phố cổ đèn lồng", "en": "The lantern-lit ancient town" },
-    "intro": { "vi": "", "en": "" },
-    "province": "Quảng Nam",
-    "center": { "lat": 15.8801, "lng": 108.338 },
-    "bounds": { "low": { "lat": 15.8, "lng": 108.25 }, "high": { "lat": 15.96, "lng": 108.45 } },
-    "hero_image_url": "",
-    "best_months": [2, 3, 4],
-    "typical_weather": [],
-    "top_areas": [],
-    "budget_per_person_per_day": { "min_vnd": 0, "max_vnd": 0 },
-    "status": "coming_soon",
-    "sort_order": 2
-  },
-  {
-    "slug": "sa-pa",
-    "slug_en": "sapa",
-    "name": { "vi": "Sa Pa", "en": "Sa Pa" },
-    "tagline": { "vi": "Ruộng bậc thang và đỉnh Fansipan", "en": "Rice terraces and Fansipan peak" },
-    "intro": { "vi": "", "en": "" },
-    "province": "Lào Cai",
-    "center": { "lat": 22.3364, "lng": 103.8438 },
-    "bounds": { "low": { "lat": 22.2, "lng": 103.7 }, "high": { "lat": 22.45, "lng": 103.95 } },
-    "hero_image_url": "",
-    "best_months": [9, 10, 3, 4],
-    "typical_weather": [],
-    "top_areas": [],
-    "budget_per_person_per_day": { "min_vnd": 0, "max_vnd": 0 },
-    "status": "coming_soon",
-    "sort_order": 3
+    "sort_order": 5,
+    "radius_km": 15
   },
   {
     "slug": "phu-quoc",
     "slug_en": "phu-quoc",
-    "name": { "vi": "Phú Quốc", "en": "Phu Quoc" },
-    "tagline": { "vi": "Đảo ngọc phương Nam", "en": "The pearl island of the south" },
-    "intro": { "vi": "", "en": "" },
-    "province": "Kiên Giang",
-    "center": { "lat": 10.2899, "lng": 103.984 },
-    "bounds": { "low": { "lat": 9.95, "lng": 103.8 }, "high": { "lat": 10.45, "lng": 104.1 } },
+    "name": {
+      "vi": "Phú Quốc",
+      "en": "Phu Quoc"
+    },
+    "tagline": {
+      "vi": "Đảo ngọc phương Nam",
+      "en": "The pearl island of the south"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "An Giang",
+    "center": {
+      "lat": 10.2899,
+      "lng": 103.984
+    },
+    "radius_km": 25,
     "hero_image_url": "",
-    "best_months": [11, 12, 1, 2, 3],
+    "best_months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "typical_weather": [],
     "top_areas": [],
-    "budget_per_person_per_day": { "min_vnd": 0, "max_vnd": 0 },
-    "status": "coming_soon",
-    "sort_order": 4
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 6
+  },
+  {
+    "slug": "tp-ho-chi-minh",
+    "slug_en": "ho-chi-minh-city",
+    "name": {
+      "vi": "TP. Hồ Chí Minh",
+      "en": "Ho Chi Minh City"
+    },
+    "tagline": {
+      "vi": "Thành phố sôi động nhất Việt Nam",
+      "en": "Vietnam's liveliest city"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "TP. Hồ Chí Minh",
+    "center": {
+      "lat": 10.7769,
+      "lng": 106.7009
+    },
+    "radius_km": 10,
+    "hero_image_url": "",
+    "best_months": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 7
+  },
+  {
+    "slug": "sa-pa",
+    "slug_en": "sapa",
+    "name": {
+      "vi": "Sa Pa",
+      "en": "Sa Pa"
+    },
+    "tagline": {
+      "vi": "Ruộng bậc thang và đỉnh Fansipan",
+      "en": "Rice terraces and Fansipan peak"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Lào Cai",
+    "center": {
+      "lat": 22.3364,
+      "lng": 103.8438
+    },
+    "radius_km": 15,
+    "hero_image_url": "",
+    "best_months": [
+      9,
+      10,
+      11,
+      3,
+      4,
+      5
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 8
+  },
+  {
+    "slug": "ninh-binh",
+    "slug_en": "ninh-binh",
+    "name": {
+      "vi": "Ninh Bình",
+      "en": "Ninh Binh"
+    },
+    "tagline": {
+      "vi": "Tràng An, Tam Cốc và những dòng sông giữa núi đá",
+      "en": "Trang An, Tam Coc and rivers between karst peaks"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Ninh Bình",
+    "center": {
+      "lat": 20.24,
+      "lng": 105.93
+    },
+    "radius_km": 15,
+    "hero_image_url": "",
+    "best_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 9
+  },
+  {
+    "slug": "hue",
+    "slug_en": "hue",
+    "name": {
+      "vi": "Huế",
+      "en": "Hue"
+    },
+    "tagline": {
+      "vi": "Cố đô với lăng tẩm và chùa chiền bên sông Hương",
+      "en": "The old imperial capital on the Perfume River"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Huế",
+    "center": {
+      "lat": 16.4637,
+      "lng": 107.5909
+    },
+    "radius_km": 12,
+    "hero_image_url": "",
+    "best_months": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 10
+  },
+  {
+    "slug": "nha-trang",
+    "slug_en": "nha-trang",
+    "name": {
+      "vi": "Nha Trang",
+      "en": "Nha Trang"
+    },
+    "tagline": {
+      "vi": "Vịnh biển xanh và những hòn đảo",
+      "en": "A blue bay and its islands"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Khánh Hòa",
+    "center": {
+      "lat": 12.2388,
+      "lng": 109.1967
+    },
+    "radius_km": 15,
+    "hero_image_url": "",
+    "best_months": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 11
+  },
+  {
+    "slug": "quy-nhon",
+    "slug_en": "quy-nhon",
+    "name": {
+      "vi": "Quy Nhơn",
+      "en": "Quy Nhon"
+    },
+    "tagline": {
+      "vi": "Biển hoang sơ, Kỳ Co và Eo Gió",
+      "en": "Unspoiled beaches, Ky Co and Eo Gio"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Gia Lai",
+    "center": {
+      "lat": 13.782,
+      "lng": 109.2196
+    },
+    "radius_km": 18,
+    "hero_image_url": "",
+    "best_months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 12
+  },
+  {
+    "slug": "mui-ne",
+    "slug_en": "mui-ne",
+    "name": {
+      "vi": "Mũi Né",
+      "en": "Mui Ne"
+    },
+    "tagline": {
+      "vi": "Đồi cát, làng chài và gió biển",
+      "en": "Sand dunes, fishing villages and sea breeze"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Lâm Đồng",
+    "center": {
+      "lat": 10.95,
+      "lng": 108.25
+    },
+    "radius_km": 12,
+    "hero_image_url": "",
+    "best_months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 13
+  },
+  {
+    "slug": "phong-nha",
+    "slug_en": "phong-nha",
+    "name": {
+      "vi": "Phong Nha",
+      "en": "Phong Nha"
+    },
+    "tagline": {
+      "vi": "Hang động kỳ vĩ trong vườn quốc gia di sản",
+      "en": "Spectacular caves in a heritage national park"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Quảng Trị",
+    "center": {
+      "lat": 17.6,
+      "lng": 106.28
+    },
+    "radius_km": 20,
+    "hero_image_url": "",
+    "best_months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 14
+  },
+  {
+    "slug": "can-tho",
+    "slug_en": "can-tho",
+    "name": {
+      "vi": "Cần Thơ",
+      "en": "Can Tho"
+    },
+    "tagline": {
+      "vi": "Chợ nổi Cái Răng và sông nước miền Tây",
+      "en": "Cai Rang floating market and Mekong waterways"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "Cần Thơ",
+    "center": {
+      "lat": 10.0452,
+      "lng": 105.7469
+    },
+    "radius_km": 10,
+    "hero_image_url": "",
+    "best_months": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 15
+  },
+  {
+    "slug": "vung-tau",
+    "slug_en": "vung-tau",
+    "name": {
+      "vi": "Vũng Tàu",
+      "en": "Vung Tau"
+    },
+    "tagline": {
+      "vi": "Biển gần Sài Gòn với hải đăng và tượng Chúa Kitô",
+      "en": "A seaside escape near Saigon, with its lighthouse and Christ statue"
+    },
+    "intro": {
+      "vi": "",
+      "en": ""
+    },
+    "province": "TP. Hồ Chí Minh",
+    "center": {
+      "lat": 10.346,
+      "lng": 107.0843
+    },
+    "radius_km": 8,
+    "hero_image_url": "",
+    "best_months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "typical_weather": [],
+    "top_areas": [],
+    "budget_per_person_per_day": {
+      "min_vnd": 0,
+      "max_vnd": 0
+    },
+    "status": "published",
+    "sort_order": 16
   }
 ]

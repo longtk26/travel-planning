@@ -58,6 +58,11 @@ func (f *fakeDestinations) FindByID(_ context.Context, id string) (*entity.Desti
 	return nil, domain.ErrNotFound
 }
 
+func (f *fakeDestinations) MarkPlacesDiscovered(_ context.Context, id string, at time.Time) error {
+	f.byID[id].PlacesDiscoveredAt = &at
+	return nil
+}
+
 func (f *fakeDestinations) Upsert(ctx context.Context, d *entity.Destination) (bool, error) {
 	existing, err := f.FindBySlug(ctx, d.Slug)
 	if err == nil {
@@ -112,7 +117,21 @@ func (f *fakePlaces) List(_ context.Context, filter domain.PlaceListFilter) ([]e
 		}
 		out = append(out, f.withLiveSnapshot(*p, filter.Now))
 	}
-	return out, int64(len(out)), nil
+	slices.SortFunc(out, func(a, b entity.Place) int {
+		as, bs := f.scores[a.ID], f.scores[b.ID]
+		if as.Eligible != bs.Eligible {
+			return map[bool]int{true: -1, false: 1}[as.Eligible]
+		}
+		if as.Final != bs.Final {
+			return map[bool]int{true: -1, false: 1}[as.Final > bs.Final]
+		}
+		return strings.Compare(a.ID, b.ID)
+	})
+	total := int64(len(out))
+	if filter.Limit > 0 && len(out) > filter.Limit {
+		out = out[:filter.Limit]
+	}
+	return out, total, nil
 }
 
 func (f *fakePlaces) FindVisibleByID(_ context.Context, id string, now time.Time) (*entity.Place, error) {
@@ -286,7 +305,7 @@ type fakeGoogle struct {
 
 func (f *fakeGoogle) Enabled() bool { return f.enabled }
 
-func (f *fakeGoogle) SearchText(_ context.Context, query string, _ entity.GeoBounds) ([]discoveryout.PlaceDetails, error) {
+func (f *fakeGoogle) SearchText(_ context.Context, query string, _ entity.GeoBounds, _ int) ([]discoveryout.PlaceDetails, error) {
 	f.calls++
 	return f.search[query], nil
 }
@@ -340,11 +359,13 @@ func newFixture() *fixture {
 		tx:           fakeTx{},
 		mapper:       mapper.NewDiscoveryMapper(),
 		settings: Settings{
-			Ranking:         rules.DefaultRankingParams(),
-			SnapshotTTL:     30 * 24 * time.Hour,
-			RefreshBefore:   5 * 24 * time.Hour,
-			SyncBatchSize:   100,
-			DailyCallBudget: 100,
+			Ranking:                  rules.DefaultRankingParams(),
+			SnapshotTTL:              30 * 24 * time.Hour,
+			RefreshBefore:            5 * 24 * time.Hour,
+			SyncBatchSize:            100,
+			DailyCallBudget:          100,
+			DiscoveryRefreshAfter:    25 * 24 * time.Hour,
+			DiscoveryResultsPerQuery: 10,
 			MonthlyCaps: map[discoveryout.SKU]int{
 				discoveryout.SKUTextSearchEnterprise:   950,
 				discoveryout.SKUPlaceDetailsEnterprise: 950,
@@ -358,7 +379,7 @@ func newFixture() *fixture {
 }
 
 func (f *fixture) addPlace(id, googleID string, category entity.PlaceCategory) *entity.Place {
-	p := &entity.Place{ID: id, DestinationID: "dest-da-lat", Name: id, SearchKey: id, Category: category, Tags: []string{"tag"}}
+	p := &entity.Place{ID: id, DestinationID: "dest-da-lat", Source: entity.SourceCurated, Name: id, SearchKey: id, Category: category, Tags: []string{"tag"}}
 	if googleID != "" {
 		p.GooglePlaceID = &googleID
 	}

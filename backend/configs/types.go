@@ -3,8 +3,9 @@ package configs
 import "time"
 
 type ServerConfig struct {
-	Port string `mapstructure:"PORT"`
-	Env  string `mapstructure:"ENV"`
+	Port     string `mapstructure:"PORT"`
+	Env      string `mapstructure:"ENV"`
+	LogLevel string `mapstructure:"LOG_LEVEL"`
 }
 
 type DatabaseConfig struct {
@@ -43,10 +44,16 @@ type SyncConfig struct {
 	BatchSize     int           // max places refreshed per run
 }
 
+type DiscoveryConfig struct {
+	RefreshAfter    time.Duration // re-run Google discovery for a destination after this long (< 30 days)
+	ResultsPerQuery int           // places requested per category search (max 20)
+}
+
 type Config struct {
 	Server       ServerConfig
 	Database     DatabaseConfig
 	GooglePlaces GooglePlacesConfig
 	Ranking      RankingConfig
 	Sync         SyncConfig
+	Discovery    DiscoveryConfig
 }

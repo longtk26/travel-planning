@@ -32,6 +32,7 @@ func (m *DiscoveryMapper) DestinationModelToEntity(d *models.Destination) *entit
 		Province:           d.Province,
 		Center:             entity.GeoPoint{Lat: d.CenterLat, Lng: d.CenterLng},
 		Bounds:             entity.GeoBounds{Low: entity.GeoPoint{Lat: d.BoundsLowLat, Lng: d.BoundsLowLng}, High: entity.GeoPoint{Lat: d.BoundsHighLat, Lng: d.BoundsHighLng}},
+		RadiusKm:           d.RadiusKm,
 		HeroImageURL:       d.HeroImageURL,
 		BestMonths:         nonNil(d.BestMonths.Data),
 		TypicalWeather:     nonNil(d.TypicalWeather.Data),
@@ -41,6 +42,8 @@ func (m *DiscoveryMapper) DestinationModelToEntity(d *models.Destination) *entit
 		Status:             entity.DestinationStatus(d.Status),
 		SortOrder:          d.SortOrder,
 		SearchKey:          d.SearchKey,
+		PlacesDiscoveredAt: d.PlacesDiscoveredAt,
+		PlaceCount:         d.PlaceCount,
 	}
 }
 
@@ -62,6 +65,7 @@ func (m *DiscoveryMapper) DestinationEntityToModel(d *entity.Destination) models
 		BoundsLowLng:       d.Bounds.Low.Lng,
 		BoundsHighLat:      d.Bounds.High.Lat,
 		BoundsHighLng:      d.Bounds.High.Lng,
+		RadiusKm:           d.RadiusKm,
 		HeroImageURL:       d.HeroImageURL,
 		BestMonths:         jsonb.Of(nonNil(d.BestMonths)),
 		TypicalWeather:     jsonb.Of(nonNil(d.TypicalWeather)),
@@ -84,6 +88,7 @@ func (m *DiscoveryMapper) DestinationSeedToEntity(s *dto.DestinationSeedDto) *en
 		Province:           s.Province,
 		Center:             s.Center,
 		Bounds:             s.Bounds,
+		RadiusKm:           s.RadiusKm,
 		HeroImageURL:       s.HeroImageURL,
 		BestMonths:         nonNil(s.BestMonths),
 		TypicalWeather:     nonNil(s.TypicalWeather),
@@ -101,6 +106,7 @@ func (m *DiscoveryMapper) PlaceModelToEntity(p *models.Place) *entity.Place {
 	place := &entity.Place{
 		ID:                   p.ID,
 		DestinationID:        p.DestinationID,
+		Source:               entity.PlaceSource(p.Source),
 		GooglePlaceID:        p.GooglePlaceID,
 		Name:                 p.Name,
 		SearchKey:            p.SearchKey,
@@ -145,6 +151,7 @@ func (m *DiscoveryMapper) PlaceEntityToModel(p *entity.Place) models.Place {
 	model := models.Place{
 		ID:                   p.ID,
 		DestinationID:        p.DestinationID,
+		Source:               string(p.Source),
 		GooglePlaceID:        p.GooglePlaceID,
 		Name:                 p.Name,
 		SearchKey:            p.SearchKey,
@@ -172,6 +179,7 @@ func (m *DiscoveryMapper) PlaceEntityToModel(p *entity.Place) models.Place {
 func (m *DiscoveryMapper) ImportRowToPlace(row *dto.PlaceImportRowDto, destinationID string) *entity.Place {
 	place := &entity.Place{
 		DestinationID:        destinationID,
+		Source:               entity.SourceCurated,
 		GooglePlaceID:        optional(strings.TrimSpace(row.GooglePlaceID)),
 		Name:                 strings.TrimSpace(row.Name),
 		Category:             entity.PlaceCategory(strings.ToLower(strings.TrimSpace(row.Category))),
@@ -240,6 +248,7 @@ func (m *DiscoveryMapper) DestinationToCard(d *entity.Destination, lang entity.L
 		HeroImageURL: d.HeroImageURL,
 		BestMonths:   nonNil(d.BestMonths),
 		Status:       string(d.Status),
+		PlaceCount:   d.PlaceCount,
 	}
 }
 
@@ -334,6 +343,7 @@ func (m *DiscoveryMapper) PlaceToDetail(p *entity.Place, d *entity.Destination, 
 	if p.GooglePlaceID != nil {
 		u := GoogleMapsURL(p.Name, *p.GooglePlaceID)
 		detail.GoogleMapsURL = &u
+		detail.GooglePlaceID = p.GooglePlaceID
 	}
 	if s := p.Snapshot; s != nil {
 		detail.Rating = s.Rating

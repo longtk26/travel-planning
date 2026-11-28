@@ -1,8 +1,9 @@
 // Command cli runs discovery data jobs: seeding, CSV import, Google sync and score recompute.
 //
 //	go run ./cmd/cli seed-destinations --file seeds/destinations.json
+//	go run ./cmd/cli discover-places [--destination da-nang] [--force]
 //	go run ./cmd/cli import-places --destination da-lat --file seeds/places/da-lat.csv
-//	go run ./cmd/cli sync-places [--every 6h]
+//	go run ./cmd/cli sync-places [--every 6h]   (discovery for stale destinations + snapshot refresh)
 //	go run ./cmd/cli recompute-scores [--destination da-lat]
 //	go run ./cmd/cli google-usage
 package main
@@ -10,6 +11,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -21,6 +23,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
 	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
+	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	"go.uber.org/fx"
 )
 
@@ -28,8 +31,9 @@ const usage = `usage: cli <command> [flags]
 
 commands:
   seed-destinations  --file seeds/destinations.json
+  discover-places    [--destination <slug>] [--force]   find places on Google (skips fresh destinations)
   import-places      --destination <slug> --file <csv>
-  sync-places        [--every 6h]   refresh Google snapshots once, or repeatedly
+  sync-places        [--every 6h]   discover stale destinations + refresh Google snapshots, once or repeatedly
   recompute-scores   [--destination <slug>]   all destinations when omitted
   google-usage       this month's Google calls per SKU vs. the configured caps
 `
@@ -50,6 +54,7 @@ func run(command string, args []string) error {
 	file := fs.String("file", "", "input file")
 	destination := fs.String("destination", "", "destination slug")
 	every := fs.Duration("every", 0, "repeat interval for sync-places (0 = run once)")
+	force := fs.Bool("force", false, "discover-places: ignore the refresh window")
 	_ = fs.Parse(args)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -71,6 +76,12 @@ func run(command string, args []string) error {
 			return fmt.Errorf("import-places requires --destination and --file")
 		}
 		return importPlaces(ctx, jobs, *destination, *file)
+	case "discover-places":
+		result, err := jobs.DiscoverPlaces(ctx, *destination, *force)
+		if err != nil {
+			return err
+		}
+		return printJSON(result)
 	case "sync-places":
 		return syncPlaces(ctx, jobs, *every)
 	case "recompute-scores":
@@ -135,6 +146,17 @@ func importPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, destinat
 
 func syncPlaces(ctx context.Context, jobs discoveryin.IDiscoveryJobs, every time.Duration) error {
 	runOnce := func() error {
+		discovered, err := jobs.DiscoverPlaces(ctx, "", false)
+		switch {
+		case errors.Is(err, discoveryout.ErrNotConfigured):
+			fmt.Fprintln(os.Stderr, "GOOGLE_PLACES_API_KEY is not set: skipping place discovery")
+		case err != nil:
+			return err
+		default:
+			if err := printJSON(discovered); err != nil {
+				return err
+			}
+		}
 		result, err := jobs.SyncGoogleSnapshots(ctx)
 		if err != nil {
 			return err

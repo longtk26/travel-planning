@@ -28,7 +28,7 @@ const (
 
 // Curated columns that an import may overwrite; scores, hidden and review flags are left alone.
 var curatedColumns = []string{
-	"google_place_id", "name", "search_key", "category", "tags", "suggested_duration_min", "best_time_of_day",
+	"source", "google_place_id", "name", "search_key", "category", "tags", "suggested_duration_min", "best_time_of_day",
 	"ticket_price_vnd", "avg_spend_vnd", "area", "address", "editorial_note_vi", "editorial_note_en",
 	"editorial_boost", "updated_at",
 }

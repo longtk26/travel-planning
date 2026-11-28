@@ -3,12 +3,12 @@ package usecases
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 	"testing"
 	"time"
 
-	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/rules"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
@@ -60,7 +60,18 @@ func TestDestinationOverviewOnlyForPublishedAndShowsEligibleTopPlaces(t *testing
 	_, err = f.uc.GetDestinationOverview(ctx, "hoi-an", "vi")
 	requireStatus(t, err, http.StatusNotFound)
 
-	// Reachable by the English slug too; top places must come from eligible-only ranking.
+	// Six highly rated cafés, one museum and one place that is not eligible.
+	for i := 0; i < 6; i++ {
+		id := fmt.Sprintf("cafe-%d", i)
+		f.addPlace(id, "g-"+id, entity.CategoryCafe)
+		f.places.scores[id] = entity.PlaceScore{Final: 4.9 - float64(i)/100, Eligible: true}
+	}
+	f.addPlace("museum", "g-museum", entity.CategoryAttraction)
+	f.places.scores["museum"] = entity.PlaceScore{Final: 4.2, Eligible: true}
+	f.addPlace("few-reviews", "g-few", entity.CategoryAttraction)
+	f.places.scores["few-reviews"] = entity.PlaceScore{Final: 5, Eligible: false}
+
+	// Reachable by the English slug too.
 	overview, err := f.uc.GetDestinationOverview(ctx, "dalat", "en")
 	if err != nil {
 		t.Fatal(err)
@@ -68,8 +79,19 @@ func TestDestinationOverviewOnlyForPublishedAndShowsEligibleTopPlaces(t *testing
 	if overview.Name != "Da Lat" || overview.Seo.CanonicalSlug != "dalat" || overview.Seo.Alternates["vi"] != "da-lat" {
 		t.Fatalf("unexpected overview %+v", overview)
 	}
-	if !f.places.lastFilter.EligibleOnly || f.places.lastFilter.Limit != topPlacesLimit || f.places.lastFilter.Sort != domain.SortByScore {
-		t.Fatalf("top places filter = %+v", f.places.lastFilter)
+	if overview.PlaceCount != 8 {
+		t.Fatalf("place count = %d, want all visible places", overview.PlaceCount)
+	}
+	cafes, museum := 0, false
+	for _, p := range overview.TopPlaces {
+		cafes += map[bool]int{true: 1}[p.Category == "cafe"]
+		museum = museum || p.ID == "museum"
+		if p.ID == "few-reviews" {
+			t.Fatal("top places must only include eligible places")
+		}
+	}
+	if cafes != topPlacesPerCategory || !museum {
+		t.Fatalf("top places must be spread across categories: cafes=%d museum=%v", cafes, museum)
 	}
 }
 

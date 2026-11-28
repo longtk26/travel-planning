@@ -21,6 +21,7 @@ type DestinationCardDto struct {
 	HeroImageURL string `json:"hero_image_url"`
 	BestMonths   []int  `json:"best_months"`
 	Status       string `json:"status"` // published | coming_soon
+	PlaceCount   int    `json:"place_count"`
 }
 
 type DestinationListResponseDto struct {
@@ -67,6 +68,7 @@ type DestinationOverviewDto struct {
 	TopAreas       []AreaDto           `json:"top_areas"`
 	BudgetPerDay   BudgetDto           `json:"budget_per_person_per_day"`
 	TopPlaces      []PlaceCardDto      `json:"top_places"`
+	PlaceCount     int                 `json:"place_count"`
 	Seo            SeoDto              `json:"seo"`
 }
 
@@ -79,7 +81,8 @@ type DestinationSeedDto struct {
 	Intro          entity.LocalizedText     `json:"intro"`
 	Province       string                   `json:"province"`
 	Center         entity.GeoPoint          `json:"center"`
-	Bounds         entity.GeoBounds         `json:"bounds"`
+	Bounds         entity.GeoBounds         `json:"bounds"`    // optional: derived from center + radius_km
+	RadiusKm       float64                  `json:"radius_km"` // search radius for place discovery (default 12)
 	HeroImageURL   string                   `json:"hero_image_url"`
 	BestMonths     []int                    `json:"best_months"`
 	TypicalWeather []entity.MonthlyWeather  `json:"typical_weather"`

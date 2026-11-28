@@ -34,12 +34,14 @@ type PlaceDetails struct {
 	OpeningHours     *entity.OpeningHours
 	Location         *entity.GeoPoint
 	Photos           []entity.PhotoRef
+	PrimaryType      string   // Text Search only
+	Types            []string // Text Search only
 }
 
 type IGooglePlacesProvider interface {
 	Enabled() bool
-	// SearchText runs Text Search restricted to bounds; results are best match first.
-	SearchText(ctx context.Context, query string, bounds entity.GeoBounds) ([]PlaceDetails, error)
+	// SearchText runs Text Search restricted to bounds and returns up to maxResults (1-20), best match first.
+	SearchText(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]PlaceDetails, error)
 	// GetPlaceDetails uses the fixed sync field mask; returns ErrPlaceNotFound for unknown IDs.
 	GetPlaceDetails(ctx context.Context, googlePlaceID string) (*PlaceDetails, error)
 	// GetPhotoURI resolves a short-lived photo URL without exposing the API key.

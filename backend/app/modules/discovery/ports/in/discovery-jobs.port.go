@@ -12,6 +12,9 @@ type IDiscoveryJobs interface {
 	SeedDestinations(ctx context.Context, seeds []dto.DestinationSeedDto) (dto.SeedResultDto, error)
 	ImportPlaces(ctx context.Context, destinationSlug string, rows []dto.PlaceImportRowDto) (dto.ImportResultDto, error)
 	SyncGoogleSnapshots(ctx context.Context) (dto.SyncResultDto, error)
+	// DiscoverPlaces finds places on Google for one destination (or all when slug is empty).
+	// Destinations discovered within the refresh window are skipped unless force is set.
+	DiscoverPlaces(ctx context.Context, destinationSlug string, force bool) (dto.DiscoveryResultDto, error)
 	// RecomputeScores recomputes one destination, or all destinations when slug is empty.
 	RecomputeScores(ctx context.Context, destinationSlug string) error
 	GoogleUsageReport(ctx context.Context) (dto.GoogleUsageReportDto, error)

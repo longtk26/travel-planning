@@ -1,6 +1,6 @@
 # Travel Planning — Product Definition (PDM)
 
-> Status: **DRAFT for review** · Created 2026-11-26 · Scope: Vietnam destinations, MVP = Đà Lạt
+> Status: **DRAFT for review** · Created 2026-11-26 · Scope: Vietnam destinations, MVP = 16 popular destinations (places discovered from Google Maps)
 
 ## 1. Product vision
 

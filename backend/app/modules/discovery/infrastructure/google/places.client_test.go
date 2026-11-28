@@ -126,18 +126,18 @@ func TestSearchTextRestrictsToBounds(t *testing.T) {
 		var body map[string]any
 		_ = json.NewDecoder(r.Body).Decode(&body)
 		rect := body["locationRestriction"].(map[string]any)["rectangle"].(map[string]any)
-		if rect["low"].(map[string]any)["latitude"].(float64) != 11.85 || body["textQuery"] != "Hồ Xuân Hương" {
+		if rect["low"].(map[string]any)["latitude"].(float64) != 11.85 || body["textQuery"] != "Hồ Xuân Hương" || body["pageSize"].(float64) != 10 {
 			t.Errorf("unexpected body %v", body)
 		}
-		_, _ = w.Write([]byte(`{"places": [{"id": "ChIJlake", "displayName": {"text": "Hồ Xuân Hương"}, "rating": 4.5, "userRatingCount": 30000}]}`))
+		_, _ = w.Write([]byte(`{"places": [{"id": "ChIJlake", "displayName": {"text": "Hồ Xuân Hương"}, "rating": 4.5, "userRatingCount": 30000, "primaryType": "lake", "types": ["lake", "tourist_attraction"]}]}`))
 	})
 	results, err := c.SearchText(context.Background(), "Hồ Xuân Hương", entity.GeoBounds{
 		Low: entity.GeoPoint{Lat: 11.85, Lng: 108.33}, High: entity.GeoPoint{Lat: 12.08, Lng: 108.58},
-	})
+	}, 10)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(results) != 1 || results[0].PlaceID != "ChIJlake" || results[0].DisplayName != "Hồ Xuân Hương" {
+	if len(results) != 1 || results[0].PlaceID != "ChIJlake" || results[0].DisplayName != "Hồ Xuân Hương" || results[0].PrimaryType != "lake" || len(results[0].Types) != 2 {
 		t.Fatalf("results = %+v", results)
 	}
 }
