@@ -17,7 +17,7 @@ var (
 // free-tier caps.
 // Implemented by DiscoveryUseCases. Results are Google content: store them at most 30 days.
 type IBusinessSearch interface {
-	// ListPlanningDestinations returns the published destinations.
+	// ListPlanningDestinations returns the published curated destinations (not the ones prepared on request).
 	ListPlanningDestinations(ctx context.Context) ([]PlanningDestination, error)
 	// SearchBusinesses runs one reserved Text Search (Enterprise SKU) inside the destination's bounds.
 	SearchBusinesses(ctx context.Context, destinationID, query string, maxResults int) ([]Business, error)

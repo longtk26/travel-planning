@@ -2,6 +2,7 @@ package usecases
 
 import (
 	"context"
+	"errors"
 
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
@@ -42,5 +43,30 @@ func (uc *DiscoveryUseCases) GetDestinationOverview(ctx context.Context, slug, l
 	top := rules.DiversifyTop(candidates, topPlacesLimit, topPlacesPerCategory)
 	overview := uc.mapper.DestinationToOverview(d, entity.ParseLang(lang), uc.placeCards(top, now, nil))
 	overview.PlaceCount = int(total)
+	if d.IsRequested() {
+		if err := uc.requestedOverview(ctx, d.ID, &overview); err != nil {
+			return dto.DestinationOverviewDto{}, exceptions.ErrInternalServerError("Failed to load the destination request", err)
+		}
+	}
 	return overview, nil
+}
+
+// requestedOverview adds the preparation state of a destination prepared on request, and notes that it was viewed so
+// the preparer refreshes its places when they get old (requested destinations are refreshed on use, not on a schedule).
+func (uc *DiscoveryUseCases) requestedOverview(ctx context.Context, destinationID string, overview *dto.DestinationOverviewDto) error {
+	req, err := uc.destinations.FindRequest(ctx, destinationID)
+	if errors.Is(err, domain.ErrNotFound) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	overview.PrepState, overview.PrepError, overview.PlaceID = string(req.PrepState), req.PrepError, req.GooglePlaceID
+	now := uc.now()
+	if req.LastViewedAt == nil || now.Sub(*req.LastViewedAt) > viewedTouchInterval {
+		if err := uc.destinations.TouchRequestViewed(ctx, destinationID, now); err != nil {
+			uc.logger.Warn().Err(err).Msg("Failed to record a destination view")
+		}
+	}
+	return nil
 }

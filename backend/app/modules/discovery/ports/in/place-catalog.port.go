@@ -27,6 +27,8 @@ type PlanningDestination struct {
 	SlugEn string
 	NameVi string
 	NameEn string
+	// Requested: prepared on a traveller's request, with places only (no curated stays, transport or templates).
+	Requested bool
 }
 
 type GeoPoint struct {

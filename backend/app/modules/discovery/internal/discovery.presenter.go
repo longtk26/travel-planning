@@ -5,6 +5,7 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/longtk26/travel-planning/backend/app/middlewares"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
 	usecases "github.com/longtk26/travel-planning/backend/app/modules/discovery/internal/use-cases"
 	"github.com/longtk26/travel-planning/backend/pkg"
@@ -74,4 +75,25 @@ func (p *DiscoveryPresenter) GetPlacePhoto(c *gin.Context) {
 	}
 	c.Header("Cache-Control", "public, max-age=3600")
 	c.Redirect(http.StatusFound, uri)
+}
+
+func (p *DiscoveryPresenter) LookupDestination(c *gin.Context) {
+	query, _ := pkg.GetQuery[dto.DestinationLookupQueryDto](c)
+	data, err := p.uc.LookupDestination(c.Request.Context(), query.Q, query.Lang)
+	if err != nil {
+		_ = c.Error(err)
+		return
+	}
+	c.JSON(http.StatusOK, data)
+}
+
+func (p *DiscoveryPresenter) RequestDestination(c *gin.Context) {
+	body := pkg.MustGetBody[dto.RequestDestinationDto](c)
+	user, _ := middlewares.CurrentUser(c) // RequireUser guarantees one
+	data, err := p.uc.RequestDestination(c.Request.Context(), user.UserID, body)
+	if err != nil {
+		_ = c.Error(err)
+		return
+	}
+	c.JSON(http.StatusAccepted, data)
 }

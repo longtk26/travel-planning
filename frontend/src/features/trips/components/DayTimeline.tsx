@@ -40,7 +40,8 @@ type DayTimelineProps = {
   onRegenerateDay: () => void;
   /** Ride-hailing apps to book legs with (when the trip gets around by ride-hailing or taxi). */
   rideApps: TProvider[];
-  transportHref: string;
+  /** Where to choose transport; null = none for this destination (prepared on request: places only). */
+  transportHref: string | null;
   stay?: TStayBlock;
   strings: TTripStrings;
 };

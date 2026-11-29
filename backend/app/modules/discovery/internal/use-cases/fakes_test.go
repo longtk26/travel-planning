@@ -23,7 +23,9 @@ type fakeTx struct{}
 func (fakeTx) Execute(ctx context.Context, fn func(ctx context.Context) error) error { return fn(ctx) }
 
 type fakeDestinations struct {
-	byID map[string]*entity.Destination
+	byID     map[string]*entity.Destination
+	requests map[string]*entity.DestinationRequest // destination id → request
+	geocodes map[string]*entity.GeocodedArea       // query key → result
 }
 
 func (f *fakeDestinations) List(_ context.Context, filter domain.DestinationFilter) ([]entity.Destination, error) {
@@ -33,6 +35,16 @@ func (f *fakeDestinations) List(_ context.Context, filter domain.DestinationFilt
 			continue
 		}
 		if filter.SearchKey != "" && !strings.Contains(d.SearchKey, filter.SearchKey) {
+			continue
+		}
+		origin := d.Origin
+		if origin == "" {
+			origin = entity.OriginCurated
+		}
+		if len(filter.Origins) > 0 && !slices.Contains(filter.Origins, origin) {
+			continue
+		}
+		if r := f.requests[d.ID]; filter.ReadyOnly && r != nil && r.PrepState != entity.PrepReady {
 			continue
 		}
 		out = append(out, *d)
@@ -266,7 +278,9 @@ func (f *fakeUsage) TryReserve(ctx context.Context, day time.Time, sku string, l
 		if u.SKU == sku {
 			monthCalls = u.MonthCalls
 		}
-		dayCalls += u.DayCalls
+		if strings.SplitN(u.SKU, ".", 2)[0] == strings.SplitN(sku, ".", 2)[0] { // daily budget per SKU family
+			dayCalls += u.DayCalls
+		}
 	}
 	if limits.MonthlyCap > 0 && monthCalls >= limits.MonthlyCap {
 		return fmt.Errorf("%w: %s", domain.ErrMonthlyFreeCapReached, sku)
@@ -339,6 +353,170 @@ func (f *fakeGoogle) GetPhotoURI(_ context.Context, name string, _ int) (string,
 	return "https://photos.example/" + name, nil
 }
 
+// Destinations on request.
+
+func (f *fakeDestinations) CreateRequested(_ context.Context, d *entity.Destination, r *entity.DestinationRequest) error {
+	for _, req := range f.requests {
+		if req.GooglePlaceID == r.GooglePlaceID {
+			return fmt.Errorf("duplicate google place id")
+		}
+	}
+	d.ID = "dest-" + d.Slug
+	c := *d
+	f.byID[d.ID] = &c
+	r.DestinationID, r.CreatedAt = d.ID, testNow
+	rc := *r
+	f.requests[d.ID] = &rc
+	return nil
+}
+
+func (f *fakeDestinations) FindRequest(_ context.Context, id string) (*entity.DestinationRequest, error) {
+	if r, ok := f.requests[id]; ok {
+		c := *r
+		return &c, nil
+	}
+	return nil, domain.ErrNotFound
+}
+
+func (f *fakeDestinations) FindRequestByPlace(_ context.Context, placeID string) (*entity.DestinationRequest, error) {
+	for _, r := range f.requests {
+		if r.GooglePlaceID == placeID {
+			c := *r
+			return &c, nil
+		}
+	}
+	return nil, domain.ErrNotFound
+}
+
+func (f *fakeDestinations) UpdateRequest(_ context.Context, r *entity.DestinationRequest) error {
+	cur := f.requests[r.DestinationID]
+	cur.PrepState, cur.PrepError, cur.PrepStartedAt = r.PrepState, r.PrepError, r.PrepStartedAt
+	return nil
+}
+
+func (f *fakeDestinations) TouchRequestViewed(_ context.Context, id string, at time.Time) error {
+	f.requests[id].LastViewedAt = &at
+	return nil
+}
+
+func (f *fakeDestinations) UpdateGeometry(_ context.Context, id string, center entity.GeoPoint, b entity.GeoBounds, radius float64, fetched, expires time.Time) error {
+	d := f.byID[id]
+	d.Center, d.Bounds, d.RadiusKm = center, b, radius
+	f.requests[id].GeoFetchedAt, f.requests[id].GeoExpiresAt = fetched, expires
+	return nil
+}
+
+func (f *fakeDestinations) ClaimRequest(_ context.Context, now, staleBefore, viewedAfter time.Time) (*entity.DestinationRequest, error) {
+	for _, state := range []entity.PrepState{entity.PrepQueued, entity.PrepRunning, entity.PrepReady} {
+		for id, r := range f.requests {
+			d := f.byID[id]
+			ok := false
+			switch state {
+			case entity.PrepQueued:
+				ok = r.PrepState == entity.PrepQueued
+			case entity.PrepRunning:
+				ok = r.PrepState == entity.PrepRunning && r.PrepStartedAt != nil && r.PrepStartedAt.Before(now.Add(-10*time.Minute))
+			case entity.PrepReady:
+				ok = r.PrepState == entity.PrepReady && d.PlacesDiscoveredAt != nil && d.PlacesDiscoveredAt.Before(staleBefore) &&
+					r.LastViewedAt != nil && r.LastViewedAt.After(viewedAfter) && (r.PrepStartedAt == nil || r.PrepStartedAt.Before(now.Add(-time.Hour)))
+			}
+			if !ok {
+				continue
+			}
+			t := now
+			r.PrepStartedAt = &t
+			if r.PrepState != entity.PrepReady {
+				r.PrepState = entity.PrepRunning
+			}
+			c := *r
+			return &c, nil
+		}
+	}
+	return nil, nil
+}
+
+func (f *fakeDestinations) GeoDue(_ context.Context, before time.Time, _ int) ([]entity.DestinationRequest, error) {
+	var out []entity.DestinationRequest
+	for _, r := range f.requests {
+		if r.GeoExpiresAt.Before(before) {
+			out = append(out, *r)
+		}
+	}
+	return out, nil
+}
+
+func (f *fakeDestinations) CountRequestsSince(_ context.Context, since time.Time) (int64, error) {
+	var n int64
+	for _, r := range f.requests {
+		if !r.CreatedAt.Before(since) {
+			n++
+		}
+	}
+	return n, nil
+}
+
+func (f *fakeDestinations) CountUserRequestsSince(_ context.Context, user string, since time.Time) (int64, error) {
+	var n int64
+	for _, r := range f.requests {
+		if r.RequestedBy != nil && *r.RequestedBy == user && !r.CreatedAt.Before(since) {
+			n++
+		}
+	}
+	return n, nil
+}
+
+func (f *fakeDestinations) FindGeocode(_ context.Context, key string, now time.Time) (*entity.GeocodedArea, error) {
+	if a, ok := f.geocodes[key]; ok && a.ExpiresAt.After(now) {
+		c := *a
+		return &c, nil
+	}
+	return nil, domain.ErrNotFound
+}
+
+func (f *fakeDestinations) FindGeocodeByPlace(_ context.Context, placeID string, now time.Time) (*entity.GeocodedArea, error) {
+	for _, a := range f.geocodes {
+		if a.Found && a.GooglePlaceID == placeID && a.ExpiresAt.After(now) {
+			c := *a
+			return &c, nil
+		}
+	}
+	return nil, domain.ErrNotFound
+}
+
+func (f *fakeDestinations) SaveGeocode(_ context.Context, a *entity.GeocodedArea) error {
+	c := *a
+	f.geocodes[a.QueryKey] = &c
+	return nil
+}
+
+func (f *fakeDestinations) PurgeGeocodes(_ context.Context, now time.Time) error {
+	for k, a := range f.geocodes {
+		if !a.ExpiresAt.After(now) {
+			delete(f.geocodes, k)
+		}
+	}
+	return nil
+}
+
+type fakeGeocoder struct {
+	enabled bool
+	byQuery map[string]*discoveryout.GeocodeResult
+	byPlace map[string]*discoveryout.GeocodeResult
+	calls   int
+}
+
+func (g *fakeGeocoder) Enabled() bool { return g.enabled }
+
+func (g *fakeGeocoder) Geocode(_ context.Context, q string) (*discoveryout.GeocodeResult, error) {
+	g.calls++
+	return g.byQuery[q], nil
+}
+
+func (g *fakeGeocoder) GeocodePlace(_ context.Context, id string) (*discoveryout.GeocodeResult, error) {
+	g.calls++
+	return g.byPlace[id], nil
+}
+
 // ---------- fixture ----------
 
 var testNow = time.Date(2026, 11, 30, 9, 0, 0, 0, vntime.Location) // Monday 09:00 in Vietnam
@@ -349,6 +527,7 @@ type fixture struct {
 	places       *fakePlaces
 	usage        *fakeUsage
 	google       *fakeGoogle
+	geocoder     *fakeGeocoder
 }
 
 func newFixture() *fixture {
@@ -362,16 +541,18 @@ func newFixture() *fixture {
 			},
 			"dest-hoi-an": {ID: "dest-hoi-an", Slug: "hoi-an", SlugEn: "hoian", Status: entity.DestinationComingSoon, SearchKey: "hoian|hoian|hoian"},
 			"dest-draft":  {ID: "dest-draft", Slug: "draft-city", SlugEn: "draft-city", Status: entity.DestinationDraft, SearchKey: "draftcity"},
-		}},
-		places: newFakePlaces(),
-		usage:  &fakeUsage{calls: map[string]int{}},
-		google: &fakeGoogle{enabled: true, details: map[string]*discoveryout.PlaceDetails{}, search: map[string][]discoveryout.PlaceDetails{}},
+		}, requests: map[string]*entity.DestinationRequest{}, geocodes: map[string]*entity.GeocodedArea{}},
+		places:   newFakePlaces(),
+		usage:    &fakeUsage{calls: map[string]int{}},
+		google:   &fakeGoogle{enabled: true, details: map[string]*discoveryout.PlaceDetails{}, search: map[string][]discoveryout.PlaceDetails{}},
+		geocoder: &fakeGeocoder{enabled: true, byQuery: map[string]*discoveryout.GeocodeResult{}, byPlace: map[string]*discoveryout.GeocodeResult{}},
 	}
 	f.uc = &DiscoveryUseCases{
 		destinations: f.destinations,
 		places:       f.places,
 		usage:        f.usage,
 		google:       f.google,
+		geocoder:     f.geocoder,
 		tx:           fakeTx{},
 		mapper:       mapper.NewDiscoveryMapper(),
 		settings: Settings{
@@ -386,7 +567,11 @@ func newFixture() *fixture {
 				discoveryout.SKUTextSearchEnterprise:   950,
 				discoveryout.SKUPlaceDetailsEnterprise: 950,
 				discoveryout.SKUPlacePhoto:             950,
+				discoveryout.SKUGeocoding:              9500,
 			},
+			DailyGeocodingBudget: 400,
+			MonthlyRequestCap:    50,
+			DailyRequestsPerUser: 5,
 		},
 		logger: zerolog.Nop(),
 		now:    func() time.Time { return testNow },

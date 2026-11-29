@@ -18,4 +18,7 @@ type IDiscoveryJobs interface {
 	// RecomputeScores recomputes one destination, or all destinations when slug is empty.
 	RecomputeScores(ctx context.Context, destinationSlug string) error
 	GoogleUsageReport(ctx context.Context) (dto.GoogleUsageReportDto, error)
+	// PrepareDestinations is one pass of the preparer for destinations requested by travellers: refreshes expiring
+	// Google coordinates, then discovers places for at most one destination. Reports whether one was worked on.
+	PrepareDestinations(ctx context.Context) (bool, error)
 }

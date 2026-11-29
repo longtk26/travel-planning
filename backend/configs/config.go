@@ -42,6 +42,9 @@ func LoadConfig() *Config {
 			MonthlyCapTextSearchEnterprise:   getEnvInt("GOOGLE_PLACES_MONTHLY_CAP_TEXT_SEARCH", 950),
 			MonthlyCapPlaceDetailsEnterprise: getEnvInt("GOOGLE_PLACES_MONTHLY_CAP_PLACE_DETAILS", 950),
 			MonthlyCapPlacePhotos:            getEnvInt("GOOGLE_PLACES_MONTHLY_CAP_PHOTOS", 950),
+			GeocodingBaseURL:                 getEnv("GOOGLE_GEOCODING_BASE_URL", "https://maps.googleapis.com/maps/api/geocode/json"),
+			MonthlyCapGeocoding:              getEnvInt("GOOGLE_GEOCODING_MONTHLY_CAP", 9500),
+			DailyGeocodingBudget:             getEnvInt("GOOGLE_GEOCODING_DAILY_BUDGET", 400),
 		},
 		Ranking: RankingConfig{
 			MinReviewCount:        getEnvInt("RANKING_MIN_REVIEW_COUNT", 30),
@@ -49,8 +52,11 @@ func LoadConfig() *Config {
 			BoostStep:             getEnvFloat("RANKING_BOOST_STEP", 0.25),
 		},
 		Discovery: DiscoveryConfig{
-			RefreshAfter:    time.Duration(min(getEnvInt("GOOGLE_DISCOVERY_REFRESH_DAYS", 25), maxSnapshotTTLDays-1)) * day,
-			ResultsPerQuery: min(getEnvInt("GOOGLE_DISCOVERY_RESULTS_PER_QUERY", 10), 20),
+			RefreshAfter:         time.Duration(min(getEnvInt("GOOGLE_DISCOVERY_REFRESH_DAYS", 25), maxSnapshotTTLDays-1)) * day,
+			ResultsPerQuery:      min(getEnvInt("GOOGLE_DISCOVERY_RESULTS_PER_QUERY", 10), 20),
+			PrepareRequests:      getEnv("DESTINATION_REQUESTS_PREPARE", "true") == "true",
+			MonthlyRequestCap:    getEnvInt("DESTINATION_REQUESTS_MONTHLY_CAP", 50),
+			DailyRequestsPerUser: getEnvInt("DESTINATION_REQUESTS_PER_USER_DAILY", 5),
 		},
 		Auth: AuthConfig{
 			GoogleClientID:     getEnv("GOOGLE_OAUTH_CLIENT_ID", ""),

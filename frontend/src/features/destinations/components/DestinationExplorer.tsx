@@ -2,25 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, MapPin, Search, X } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import type { TLocale } from "@/i18n/config";
 import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { formatMonthRange, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { getDestinationArt, type TDestinationRegion } from "../art";
-import { useDestinationSearch } from "../hooks/use-destination-search";
 import type { TDestinationCard } from "../types";
 import { DestinationVisual } from "./DestinationVisual";
 
 export type TExplorerStrings = {
-  searchLabel: string;
-  searchPlaceholder: string;
-  clearSearch: string;
   comingSoon: string;
   bestTime: string;
-  noResults: string;
   noResultsHint: string;
   explore: string;
   allDestinations: string;
@@ -47,17 +41,18 @@ type DestinationExplorerProps = {
 const FEATURED = 3;
 
 export function DestinationExplorer({ lang, initialItems, currentMonth, strings }: DestinationExplorerProps) {
-  const { query, setQuery, published, comingSoon, isEmpty, isSearching } = useDestinationSearch(lang, initialItems);
+  // Searching lives in the finder above (it also finds places outside the notebook); this grid only filters.
+  const published = initialItems.filter((d) => d.status === "published");
+  const comingSoon = initialItems.filter((d) => d.status === "coming_soon");
+  const isEmpty = initialItems.length === 0;
   const [quickFilter, setQuickFilter] = useState<TQuickFilter>("all");
-
-  const searching = query.trim() !== "";
   const filteredPublished = published.filter((destination) => {
     if (quickFilter === "all") return true;
     if (quickFilter === "season") return destination.best_months.includes(currentMonth);
     return getDestinationArt(destination.slug).region === quickFilter;
   });
 
-  const showEditorialHero = !searching && quickFilter === "all" && filteredPublished.length >= FEATURED;
+  const showEditorialHero = quickFilter === "all" && filteredPublished.length >= FEATURED;
   const [first, ...secondary] = showEditorialHero ? filteredPublished.slice(0, FEATURED) : [];
   const rest = showEditorialHero ? filteredPublished.slice(FEATURED) : filteredPublished;
   const nothingToShow = isEmpty || (filteredPublished.length === 0 && comingSoon.length === 0);
@@ -72,38 +67,8 @@ export function DestinationExplorer({ lang, initialItems, currentMonth, strings 
 
   return (
     <div className="flex flex-col gap-10">
-      {/* Search + quick region/season rail */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full max-w-md">
-          <label htmlFor="destination-search" className="sr-only">
-            {strings.searchLabel}
-          </label>
-          <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden
-          />
-          <Input
-            id="destination-search"
-            type="search"
-            autoComplete="off"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={strings.searchPlaceholder}
-            aria-busy={isSearching}
-            className="h-11 rounded-xl border-border bg-card pr-9 pl-10 text-sm shadow-2xs"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              aria-label={strings.clearSearch}
-              className="absolute top-1/2 right-2.5 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <X className="size-3.5" aria-hidden />
-            </button>
-          )}
-        </div>
-
+      {/* Quick region/season filters */}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-end">
         <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
           {filterChips.map((chip) => {
             const active = quickFilter === chip.value;
@@ -136,7 +101,7 @@ export function DestinationExplorer({ lang, initialItems, currentMonth, strings 
       {nothingToShow ? (
         <div className="rounded-2xl border border-dashed border-input bg-card/60 px-6 py-12 text-center">
           <p className="font-display text-xl font-semibold text-foreground">
-            {searching ? t(strings.noResults, { q: query.trim() }) : strings.noResultsHint}
+            {strings.noResultsHint}
           </p>
           <p className="mt-1.5 text-sm text-muted-foreground">{strings.noResultsHint}</p>
         </div>

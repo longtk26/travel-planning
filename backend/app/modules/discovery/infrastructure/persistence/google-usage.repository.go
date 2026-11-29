@@ -26,7 +26,8 @@ func NewGoogleUsageRepository(db *gorm.DB) domain.IGoogleUsageRepository {
 }
 
 // TryReserve deliberately uses its own transaction (not the context one): a call made to Google is
-// billed even if the caller's write rolls back.
+// billed even if the caller's write rolls back. The daily budget counts the SKUs of the same family (the part before
+// the first "."): Places calls share one budget, Geocoding has its own.
 func (r *GoogleUsageRepository) TryReserve(ctx context.Context, billingDay time.Time, sku string, limits domain.GoogleUsageLimits) error {
 	date := billingDay.Format(dateLayout)
 	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
@@ -37,10 +38,10 @@ func (r *GoogleUsageRepository) TryReserve(ctx context.Context, billingDay time.
 		var monthCalls, dayCalls int
 		err := tx.Raw(`
 			SELECT COALESCE(SUM(calls) FILTER (WHERE sku = ?), 0),
-			       COALESCE(SUM(calls) FILTER (WHERE usage_date = ?::date), 0)
+			       COALESCE(SUM(calls) FILTER (WHERE usage_date = ?::date AND split_part(sku, '.', 1) = split_part(?, '.', 1)), 0)
 			FROM google_api_usage
 			WHERE usage_date BETWEEN date_trunc('month', ?::date)::date AND ?::date`,
-			sku, date, date, date).Row().Scan(&monthCalls, &dayCalls)
+			sku, date, sku, date, date).Row().Scan(&monthCalls, &dayCalls)
 		if err != nil {
 			return err
 		}

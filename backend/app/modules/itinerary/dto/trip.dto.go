@@ -53,6 +53,8 @@ type DestinationRefDto struct {
 	Slug   string `json:"slug"`
 	SlugEn string `json:"slug_en"`
 	Name   string `json:"name"`
+	// Requested: prepared on a traveller's request with places only (no stays or transport to choose).
+	Requested bool `json:"requested"`
 }
 
 type NoticeDto struct {

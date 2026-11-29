@@ -119,7 +119,9 @@ func stayChoiceDto(c entity.StayChoice) dto.StayChoiceDto {
 // stayInfo is the trip page's stay block: the chosen stay with its room split, else the top 3 (E4-S2).
 func (uc *ItineraryUseCases) stayInfo(ctx context.Context, pc *planningContext, days []entity.Day, lang string) dto.TripStayInfoDto {
 	trip := pc.trip
-	info := dto.TripStayInfoDto{Available: trip.Nights > 0, Booked: trip.Stay.Booked, Actual: trip.Stay.ActualTotalVnd, Top: []stayin.Stay{}}
+	// Destinations prepared on request have no stays to choose (places only).
+	info := dto.TripStayInfoDto{Available: trip.Nights > 0 && !pc.destination.Requested, Booked: trip.Stay.Booked,
+		Actual: trip.Stay.ActualTotalVnd, Top: []stayin.Stay{}}
 	if !info.Available || uc.stays == nil {
 		return info
 	}

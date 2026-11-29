@@ -23,13 +23,19 @@ type GooglePlacesConfig struct {
 	QPS             float64       // client-side rate limit
 	MaxRetries      int           // retries on 429/5xx/network errors, with exponential backoff
 	Timeout         time.Duration // per-request HTTP timeout
-	DailyCallBudget int           // max Google calls per billing day (Pacific Time) across all SKUs; 0 = no limit
+	DailyCallBudget int           // max Places calls per billing day (Pacific Time) across the Places SKUs; 0 = no limit
 
 	// Monthly caps per SKU (billing month, Pacific Time). Google gives 1,000 free calls/month for each of
 	// these SKUs; keeping caps at or below that means we never pay. 0 = no cap (pay as you go).
 	MonthlyCapTextSearchEnterprise   int
 	MonthlyCapPlaceDetailsEnterprise int
 	MonthlyCapPlacePhotos            int
+
+	// Geocoding API (destinations on request): an Essentials SKU with 10,000 free calls/month, budgeted apart from
+	// the Places calls so traveller searches can never use up place discovery.
+	GeocodingBaseURL     string
+	MonthlyCapGeocoding  int
+	DailyGeocodingBudget int
 }
 
 type RankingConfig struct {
@@ -47,6 +53,11 @@ type SyncConfig struct {
 type DiscoveryConfig struct {
 	RefreshAfter    time.Duration // re-run Google discovery for a destination after this long (< 30 days)
 	ResultsPerQuery int           // places requested per category search (max 20)
+
+	// Destinations on request: prepared in the background by the API process (never inside a request).
+	PrepareRequests      bool // run the background preparer in the API process
+	MonthlyRequestCap    int  // new requested destinations per calendar month (7 Text Search calls each)
+	DailyRequestsPerUser int
 }
 
 type ItineraryConfig struct {
@@ -71,7 +82,7 @@ type AccommodationConfig struct {
 
 // AuthConfig: Google sign-in (the only account type) and sessions.
 type AuthConfig struct {
-	GoogleClientID     string        // empty = sign-in disabled (the API reports "not configured")
+	GoogleClientID     string // empty = sign-in disabled (the API reports "not configured")
 	GoogleClientSecret string
 	AppBaseURL         string        // public site origin; the OAuth redirect URI is <AppBaseURL>/api/v1/auth/google/callback
 	SessionMaxAge      time.Duration // sliding: renewed when the session token rotates

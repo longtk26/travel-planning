@@ -14,7 +14,8 @@ export const interests: TInterest[] = ["nature", "food", "cafe", "photo", "cultu
 
 export type TPriceRange = { min: number; max: number };
 
-export type TDestinationRef = { id: string; slug: string; slug_en: string; name: string };
+/** requested: prepared on a traveller's request with places only (no stays or transport to choose). */
+export type TDestinationRef = { id: string; slug: string; slug_en: string; name: string; requested?: boolean };
 
 export type TNotice = {
   code: "must_visit_closed" | "must_visit_no_time" | "must_visit_unknown";

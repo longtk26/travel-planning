@@ -33,6 +33,9 @@ type IDiscoveryUseCases interface {
 	ListPlaces(ctx context.Context, destinationSlug string, query dto.ListPlacesQueryDto) (dto.PlacePageDto, error)
 	GetPlaceDetail(ctx context.Context, placeID, lang string) (dto.PlaceDetailDto, error)
 	GetPlacePhotoURL(ctx context.Context, placeID string, index, maxWidth int) (string, error)
+	// Destinations on request.
+	LookupDestination(ctx context.Context, q, lang string) (dto.DestinationLookupDto, error)
+	RequestDestination(ctx context.Context, userID string, in dto.RequestDestinationDto) (dto.RequestDestinationResultDto, error)
 }
 
 var (
@@ -52,6 +55,11 @@ type Settings struct {
 	SyncBatchSize   int
 	DailyCallBudget int
 	MonthlyCaps     map[discoveryout.SKU]int // 0 or missing = no cap
+	// Geocoding has its own daily budget (10,000 free calls/month, apart from the Places SKUs).
+	DailyGeocodingBudget int
+	// Destinations on request.
+	MonthlyRequestCap    int
+	DailyRequestsPerUser int
 
 	DiscoveryRefreshAfter    time.Duration
 	DiscoveryResultsPerQuery int
@@ -62,6 +70,7 @@ type DiscoveryUseCases struct {
 	places       domain.IPlaceRepository
 	usage        domain.IGoogleUsageRepository
 	google       discoveryout.IGooglePlacesProvider
+	geocoder     discoveryout.IGeocoder
 	tx           transactor
 	mapper       *mapper.DiscoveryMapper
 	settings     Settings
@@ -74,6 +83,7 @@ func NewDiscoveryUseCases(
 	places domain.IPlaceRepository,
 	usage domain.IGoogleUsageRepository,
 	google discoveryout.IGooglePlacesProvider,
+	geocoder discoveryout.IGeocoder,
 	tx *database.TransactionStruct,
 	m *mapper.DiscoveryMapper,
 	cfg *configs.Config,
@@ -84,6 +94,7 @@ func NewDiscoveryUseCases(
 		places:       places,
 		usage:        usage,
 		google:       google,
+		geocoder:     geocoder,
 		tx:           tx,
 		mapper:       m,
 		settings: Settings{
@@ -100,7 +111,11 @@ func NewDiscoveryUseCases(
 				discoveryout.SKUTextSearchEnterprise:   cfg.GooglePlaces.MonthlyCapTextSearchEnterprise,
 				discoveryout.SKUPlaceDetailsEnterprise: cfg.GooglePlaces.MonthlyCapPlaceDetailsEnterprise,
 				discoveryout.SKUPlacePhoto:             cfg.GooglePlaces.MonthlyCapPlacePhotos,
+				discoveryout.SKUGeocoding:              cfg.GooglePlaces.MonthlyCapGeocoding,
 			},
+			DailyGeocodingBudget:     cfg.GooglePlaces.DailyGeocodingBudget,
+			MonthlyRequestCap:        cfg.Discovery.MonthlyRequestCap,
+			DailyRequestsPerUser:     cfg.Discovery.DailyRequestsPerUser,
 			DiscoveryRefreshAfter:    cfg.Discovery.RefreshAfter,
 			DiscoveryResultsPerQuery: cfg.Discovery.ResultsPerQuery,
 		},
@@ -167,8 +182,12 @@ func (uc *DiscoveryUseCases) placeCards(places []entity.Place, now time.Time, ne
 // reserveGoogleCall must succeed before every Google call. It counts the call up front, so a failed
 // call still counts (conservative), and refuses once the daily budget or the SKU's monthly cap is hit.
 func (uc *DiscoveryUseCases) reserveGoogleCall(ctx context.Context, sku discoveryout.SKU) error {
+	daily := uc.settings.DailyCallBudget
+	if sku == discoveryout.SKUGeocoding {
+		daily = uc.settings.DailyGeocodingBudget
+	}
 	return uc.usage.TryReserve(ctx, rules.GoogleBillingDay(uc.now()), string(sku), domain.GoogleUsageLimits{
-		DailyCallBudget: uc.settings.DailyCallBudget,
+		DailyCallBudget: daily,
 		MonthlyCap:      uc.settings.MonthlyCaps[sku],
 	})
 }

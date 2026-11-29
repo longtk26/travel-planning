@@ -15,7 +15,7 @@ var _ discoveryin.IPlaceCatalog = (*DiscoveryUseCases)(nil)
 
 func (uc *DiscoveryUseCases) FindPlanningDestination(ctx context.Context, slug string) (discoveryin.PlanningDestination, error) {
 	d, err := uc.destinations.FindBySlug(ctx, slug)
-	return planningDestination(d, err)
+	return uc.planningDestination(ctx, d, err)
 }
 
 func (uc *DiscoveryUseCases) FindPlanningDestinationByID(ctx context.Context, id string) (discoveryin.PlanningDestination, error) {
@@ -23,10 +23,11 @@ func (uc *DiscoveryUseCases) FindPlanningDestinationByID(ctx context.Context, id
 		return discoveryin.PlanningDestination{}, discoveryin.ErrDestinationNotFound
 	}
 	d, err := uc.destinations.FindByID(ctx, id)
-	return planningDestination(d, err)
+	return uc.planningDestination(ctx, d, err)
 }
 
-func planningDestination(d *entity.Destination, err error) (discoveryin.PlanningDestination, error) {
+// planningDestination: a destination prepared on request can be planned once its places are ready.
+func (uc *DiscoveryUseCases) planningDestination(ctx context.Context, d *entity.Destination, err error) (discoveryin.PlanningDestination, error) {
 	if errors.Is(err, domain.ErrNotFound) {
 		return discoveryin.PlanningDestination{}, discoveryin.ErrDestinationNotFound
 	}
@@ -36,7 +37,17 @@ func planningDestination(d *entity.Destination, err error) (discoveryin.Planning
 	if d.Status != entity.DestinationPublished {
 		return discoveryin.PlanningDestination{}, discoveryin.ErrDestinationNotFound
 	}
-	return discoveryin.PlanningDestination{ID: d.ID, Slug: d.Slug, SlugEn: d.SlugEn, NameVi: d.Name.Vi, NameEn: d.Name.En}, nil
+	if d.IsRequested() {
+		req, err := uc.destinations.FindRequest(ctx, d.ID)
+		if err != nil && !errors.Is(err, domain.ErrNotFound) {
+			return discoveryin.PlanningDestination{}, err
+		}
+		if req != nil && req.PrepState != entity.PrepReady {
+			return discoveryin.PlanningDestination{}, discoveryin.ErrDestinationNotFound
+		}
+	}
+	return discoveryin.PlanningDestination{ID: d.ID, Slug: d.Slug, SlugEn: d.SlugEn, NameVi: d.Name.Vi, NameEn: d.Name.En,
+		Requested: d.IsRequested()}, nil
 }
 
 func (uc *DiscoveryUseCases) ListPlanningPlaces(ctx context.Context, destinationID string) ([]discoveryin.PlanningPlace, error) {

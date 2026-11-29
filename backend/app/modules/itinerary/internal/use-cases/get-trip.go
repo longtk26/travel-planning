@@ -213,7 +213,8 @@ func destinationRef(pc *planningContext, lang string) dto.DestinationRefDto {
 	if lang == "en" && pc.destination.NameEn != "" {
 		name = pc.destination.NameEn
 	}
-	return dto.DestinationRefDto{ID: pc.destination.ID, Slug: pc.destination.Slug, SlugEn: pc.destination.SlugEn, Name: name}
+	return dto.DestinationRefDto{ID: pc.destination.ID, Slug: pc.destination.Slug, SlugEn: pc.destination.SlugEn, Name: name,
+		Requested: pc.destination.Requested}
 }
 
 func placeDto(id string, p *entity.PlaceFacts) *dto.ItemPlaceDto {

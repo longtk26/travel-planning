@@ -21,13 +21,9 @@
   },
   "home": {
     "eyebrow": "Sổ tay du lịch",
-    "searchLabel": "Tìm điểm đến",
-    "searchPlaceholder": "Ví dụ: Đà Nẵng, hoi an, sapa",
-    "clearSearch": "Xóa tìm kiếm",
     "available": "Đang có",
     "comingSoon": "Sắp ra mắt",
     "bestTime": "Đẹp nhất",
-    "noResults": "Chưa có điểm đến nào khớp với \"{q}\".",
     "noResultsHint": "Thử gõ không dấu, ví dụ \"da lat\".",
     "explore": "Mở sổ tay",
     "allDestinations": "Tất cả điểm đến",
@@ -43,10 +39,30 @@
     "regionSouth": "Miền Nam",
     "featuredLabel": "Gợi ý nổi bật",
     "seasonCardTitle": "Lý tưởng trong {month}",
-    "seasonCardSubtitle": "{count} điểm đến đang vào mùa thời tiết đẹp nhất lúc này."
+    "seasonCardSubtitle": "{count} điểm đến đang vào mùa thời tiết đẹp nhất lúc này.",
+    "finder": {
+      "title": "Bạn muốn đi đâu?",
+      "label": "Tìm điểm đến",
+      "placeholder": "Tỉnh, thành phố hoặc địa danh, ví dụ: Bến Tre",
+      "search": "Tìm",
+      "searching": "Đang tìm…",
+      "hint": "Gõ nơi bạn muốn đến, bản đồ sẽ đưa bạn tới đó.",
+      "seePlaces": "Xem địa điểm",
+      "plan": "Lên lịch trình",
+      "newTitle": "Chưa có trong sổ tay",
+      "newHint": "Đi Đâu sẽ tìm những nơi đáng ghé ở {name} cho bạn, mất khoảng một phút. Lịch trình chưa gồm chỗ ở và di chuyển.",
+      "signIn": "Đăng nhập để chuẩn bị điểm đến mới",
+      "notFound": "Không tìm thấy “{q}” ở Việt Nam. Hãy thử tên tỉnh hoặc thành phố.",
+      "tooBroad": "Nơi này rộng quá. Hãy thử một tỉnh, thành phố hoặc địa danh.",
+      "mapUnavailable": "Lúc này chưa tìm trên bản đồ được. Hãy thử một điểm đến có trong sổ tay.",
+      "capReached": "Tháng này đã hết lượt tạo điểm đến mới. Hãy thử lại vào tháng sau.",
+      "userLimit": "Hôm nay bạn đã tạo nhiều điểm đến mới. Hãy thử lại vào ngày mai.",
+      "error": "Có lỗi xảy ra, hãy thử lại.",
+      "mapTitle": "Bản đồ điểm đến",
+      "requested": "Điểm đến mới"
+    }
   },
   "destination": {
-    "backHome": "Tất cả điểm đến",
     "overview": "Tổng quan",
     "seePlaces": "Xem địa điểm",
     "planTrip": "Lên lịch trình",
@@ -66,7 +82,18 @@
     "areas": "Các khu vực nên ghé",
     "noTopPlaces": "Chưa có đủ dữ liệu để xếp hạng địa điểm.",
     "placeCount": "{count} địa điểm",
-    "planTripCta": "Lên lịch trình"
+    "planTripCta": "Lên lịch trình",
+    "requested": {
+      "badge": "Dữ liệu tự động",
+      "badgeHint": "Điểm đến này được chuẩn bị tự động từ Google Maps: chưa có chỗ ở, di chuyển và ảnh.",
+      "preparingTitle": "Đang chuẩn bị {name}",
+      "preparingHint": "Đi Đâu đang tìm những nơi đáng ghé ở đây. Thường mất khoảng một phút; trang sẽ tự chuyển khi xong.",
+      "failedQuota": "Hôm nay đã hết lượt tìm địa điểm. Hãy thử lại vào ngày mai.",
+      "failedNoPlaces": "Không tìm thấy nơi nào đáng ghé ở đây. Hãy thử một nơi lớn hơn.",
+      "failedError": "Chưa chuẩn bị được điểm đến này.",
+      "retry": "Thử lại",
+      "searchElsewhere": "Tìm nơi khác"
+    }
   },
   "places": {
     "title": "Địa điểm ở {name}",

@@ -164,7 +164,58 @@ current places without anyone seeding them by hand.
 - Flag when review count grows > X% within one sync period with rating ≥ 4.8, or rating ≥ 4.9 with count < threshold.
 - Flagged places appear in an admin queue; admin can hide or clear the flag.
 
+### E1-S11 — Find any place in Vietnam and plan it (P0) ✅
+
+**As a** traveller **I want** to search any place in Vietnam on a map **so that** I can see what to do there and plan a
+trip, even when it is not one of the curated destinations.
+
+**Acceptance criteria**
+- The homepage has "Bạn muốn đi đâu?": a search box and a Google map (Maps Embed, free). Typing a place moves the map
+  there and offers **Xem địa điểm** and **Lên lịch trình**.
+- Curated or already-prepared destinations match by name without calling Google; a landmark inside a destination
+  leads to it (Hồ Gươm → Hà Nội); the whole country is refused as too broad.
+- Anything else is looked up with Google Geocoding (Vietnam only, reserved call, ≤ 30-day cache). A place not in the
+  notebook can be requested by a signed-in traveller: places only (7 Text Search calls), prepared in the background in
+  about a minute behind a "preparing" screen, then the traveller lands on its places or the planner.
+- Requested destinations have no stays, transport, template, weather, budget or photo; trips to them hide those parts.
+  Capped at 50 a month and 5 per traveller a day; off the homepage grid and out of scheduled jobs (refreshed on use).
+- Built 2026-11-29: see "Destinations on request" below and `backend/README.md`.
+
+### E1-S12 — Destinations outside Vietnam (P1, next)
+
+**As a** traveller **I want** to search places abroad (e.g. Bangkok, Singapore) **so that** I can see places and get a
+basic itinerary there too, the same way as E1-S11.
+
+**Acceptance criteria**
+- The Geocoding lookup is no longer restricted to Vietnam; each requested destination stores its **country** (ISO code)
+  and **time zone** (from Google's UTC offset or a lookup by country).
+- Place discovery works abroad: the Text Search region code follows the destination's country (results are already
+  fenced to the destination's area); consider English query terms outside Vietnam.
+- Itinerary times and opening hours stay local (already consistent); **"open now"** uses the destination's time zone
+  instead of Asia/Ho_Chi_Minh.
+- The **cost estimate is hidden** for destinations outside Vietnam (our price levels are Vietnamese, in VND) until
+  per-country prices exist; group cost notes and settling up are unchanged (friends pay each other back in VND).
+- Copy is neutral: the finder's placeholder and hints no longer say Vietnam only; "not found" no longer says "ở Việt
+  Nam".
+- Same caps as E1-S11 (each destination = 7 Text Search calls). Mainland China is expected to work poorly (Google is
+  blocked there and its data is thin): show a note when a result is in China.
+- Out of scope: curated content, stays, transport and photos for foreign destinations; per-country currencies.
+- Context (2026-11-29): dropping the restriction alone is small; the time-zone and cost points above are what keep
+  foreign trips correct. See `pdm/README.md` §4 for the wider "other countries" discussion.
+
 ---
+
+## Destinations on request (2026-11-29)
+
+- Travellers can look up **any place in Vietnam** from the homepage ("Bạn muốn đi đâu?", with a Google map). Known
+  destinations open directly; a landmark inside one of them (Hồ Gươm → Hà Nội) leads there; anything else is found
+  with the Google **Geocoding API** (≤ 30-day cache, separate free quota of 10,000 calls/month).
+- A place not in the notebook can be **requested** (Google sign-in): it becomes a destination with **places only**
+  (7 Text Search calls), prepared in the background in about a minute, then the traveller lands on its places or the
+  planner. No curated stays, transport, templates, weather, budget or photo; itineraries come from the rule-based
+  planner (or the LLM when configured). Capped at 50 new destinations a month and 5 per traveller a day.
+- Requested destinations stay off the homepage grid and out of scheduled jobs; they are refreshed when used. Their
+  coordinates are Google content: refreshed by place id before 30 days. Popular ones are candidates for curation.
 
 ## Destination photos (2026-11-29)
 

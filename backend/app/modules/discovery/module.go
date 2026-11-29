@@ -25,6 +25,7 @@ func NewDiscoveryModule() fx.Option {
 			persistence.NewPlaceRepository,
 			persistence.NewGoogleUsageRepository,
 			google.NewPlacesClient,
+			google.NewGeocodingClient,
 			mapper.NewDiscoveryMapper,
 		),
 		fx.Invoke(internal.RegisterRoutes),

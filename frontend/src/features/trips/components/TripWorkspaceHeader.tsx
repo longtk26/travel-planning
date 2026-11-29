@@ -20,7 +20,8 @@ type TripWorkspaceHeaderProps = {
   lang: TLocale;
   tripId: string;
   activeTab: TTripWorkspaceTab;
-  destination: { name: string; slug: string; slug_en: string };
+  /** requested = a destination prepared on request: places only, so no transport or stay tabs. */
+  destination: { name: string; slug: string; slug_en: string; requested?: boolean };
   title: string;
   subtitle?: string;
   chips?: { icon?: ReactNode; text: string }[];
@@ -49,8 +50,10 @@ export function TripWorkspaceHeader({
   const destinationSlug = lang === "en" ? destination.slug_en : destination.slug;
   const tabs: { id: TTripWorkspaceTab; href: string; label: string; icon: typeof CalendarDays }[] = [
     { id: "itinerary", href: routes.trip(lang, tripId), label: strings.tabs.itinerary, icon: CalendarDays },
-    { id: "transport", href: routes.tripTransport(lang, tripId), label: strings.tabs.transport, icon: Route },
-    ...(showStayTab
+    ...(destination.requested
+      ? []
+      : [{ id: "transport" as const, href: routes.tripTransport(lang, tripId), label: strings.tabs.transport, icon: Route }]),
+    ...(showStayTab && !destination.requested
       ? [{ id: "stay" as const, href: routes.tripStay(lang, tripId), label: strings.tabs.stay, icon: BedDouble }]
       : []),
     { id: "group", href: routes.tripGroup(lang, tripId), label: strings.tabs.group, icon: Users },
@@ -106,7 +109,7 @@ export function TripWorkspaceHeader({
         aria-label={title}
         className={cn(
           "grid gap-1 rounded-xl border border-border bg-muted/60 p-1 sm:inline-flex sm:w-fit",
-          tabs.length === 5 ? "grid-cols-5" : "grid-cols-4",
+          tabs.length === 5 ? "grid-cols-5" : tabs.length === 4 ? "grid-cols-4" : "grid-cols-3",
         )}
       >
         {tabs.map(({ id, href, label, icon: Icon }) => {

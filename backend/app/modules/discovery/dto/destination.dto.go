@@ -22,6 +22,7 @@ type DestinationCardDto struct {
 	HeroImageCredit *entity.ImageCredit `json:"hero_image_credit"`
 	BestMonths      []int               `json:"best_months"`
 	Status          string              `json:"status"` // published | coming_soon
+	Origin          string              `json:"origin"` // curated | requested
 	PlaceCount      int                 `json:"place_count"`
 }
 
@@ -72,6 +73,46 @@ type DestinationOverviewDto struct {
 	TopPlaces       []PlaceCardDto      `json:"top_places"`
 	PlaceCount      int                 `json:"place_count"`
 	Seo             SeoDto              `json:"seo"`
+
+	// Destinations on request: places only, prepared in the background.
+	Origin    string `json:"origin"`               // curated | requested
+	PrepState string `json:"prep_state"`           // queued | running | ready | failed (curated: ready)
+	PrepError string `json:"prep_error,omitempty"` // failed: quota (try again later) | no_places
+	PlaceID   string `json:"place_id,omitempty"`   // requested: the Google place id, to ask again after a failure
+}
+
+// DestinationLookupQueryDto is the homepage search ("where do you want to go?").
+type DestinationLookupQueryDto struct {
+	Q    string `form:"q" binding:"required,max=100"`
+	Lang string `form:"lang" binding:"omitempty,oneof=vi en"`
+}
+
+// DestinationLookupDto: destinations we know that match, or a place found on Google that is not in the notebook yet.
+type DestinationLookupDto struct {
+	Destinations []DestinationCardDto `json:"destinations"`
+	Area         *LookupAreaDto       `json:"area"`
+	MapSearch    bool                 `json:"map_search"` // Google lookup available (key set, quota left)
+	TooBroad     bool                 `json:"too_broad,omitempty"`
+}
+
+// LookupAreaDto is Google content (Geocoding): shown, never kept beyond 30 days.
+type LookupAreaDto struct {
+	PlaceID  string           `json:"place_id"`
+	Name     string           `json:"name"`
+	Province string           `json:"province"`
+	Center   GeoPointDto      `json:"center"`
+	Bounds   entity.GeoBounds `json:"bounds"`
+}
+
+type RequestDestinationDto struct {
+	PlaceID string `json:"place_id" binding:"required,max=255"`
+	Lang    string `json:"lang" binding:"omitempty,oneof=vi en"`
+}
+
+type RequestDestinationResultDto struct {
+	Slug      string `json:"slug"`
+	SlugEn    string `json:"slug_en"`
+	PrepState string `json:"prep_state"`
 }
 
 // DestinationSeedDto is one entry of seeds/destinations.json.

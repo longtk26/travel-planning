@@ -6,11 +6,14 @@ const SERVER_API_BASE_URL = process.env.API_BASE_URL ?? "http://localhost:8080";
 
 export class ApiError extends Error {
   readonly status: number;
+  /** The API's error code (e.g. REQUEST_CAP), when it sends one. */
+  readonly code: string;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, code = "") {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -20,13 +23,15 @@ function baseUrl(): string {
 
 async function toApiError(response: Response): Promise<ApiError> {
   let message = response.statusText;
+  let code = "";
   try {
-    const body: { message?: string; errors?: { field: string; message: string }[] } = await response.json();
+    const body: { message?: string; code?: string; errors?: { field: string; message: string }[] } = await response.json();
     message = body.message ?? body.errors?.map((e) => `${e.field}: ${e.message}`).join("; ") ?? message;
+    code = body.code ?? "";
   } catch {
     // Non-JSON error body: keep the status text.
   }
-  return new ApiError(response.status, message);
+  return new ApiError(response.status, message, code);
 }
 
 export async function apiGet<TData>(path: string, signal?: AbortSignal): Promise<TData> {

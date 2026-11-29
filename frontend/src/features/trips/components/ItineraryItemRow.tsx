@@ -78,17 +78,18 @@ type ItineraryItemRowProps = {
   /** Opens the quick place detail sheet (rating, address, how to get there). */
   onInspectPlace?: () => void;
   /** Link to the trip's transport page, shown on arrival/departure items without a chosen transport. */
-  transportHref?: string;
+  transportHref?: string | null;
   /** The stay block (Epic 4): link to the stay page, selected stay, and top picks to choose from on check-in. */
   stay?: TStayBlock;
   strings: TTripStrings;
 };
 
 /** Arrival / departure with the chosen intercity transport and the transfer (E3-S1/S5). */
-function TransportDetails({ item, href, strings: s }: { item: TItineraryItem; href?: string; strings: TTripStrings }) {
+function TransportDetails({ item, href, strings: s }: { item: TItineraryItem; href?: string | null; strings: TTripStrings }) {
   const tr = item.transport;
   const ts = s.transport;
   if (!tr) {
+    if (href === null) return null; // no transport to choose for this destination
     return href ? (
       <Link href={href} className="mt-0.5 inline-flex text-xs font-semibold text-primary hover:text-primary/80">
         {ts.item.choose} →

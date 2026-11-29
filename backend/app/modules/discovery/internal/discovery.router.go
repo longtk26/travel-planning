@@ -34,6 +34,16 @@ func (dr *DiscoveryRouter) Register(router *gin.Engine) {
 			middlewares.ValidateQueryParams[dto.ListPlacesQueryDto](),
 			dr.presenter.ListPlaces,
 		)
+		// Destinations on request: the homepage search, and asking for a place that is not in the notebook yet.
+		v1.GET("/destination-lookup",
+			middlewares.ValidateQueryParams[dto.DestinationLookupQueryDto](),
+			dr.presenter.LookupDestination,
+		)
+		v1.POST("/destination-requests",
+			middlewares.RequireUser(),
+			middlewares.ValidateRequestBody[dto.RequestDestinationDto](),
+			dr.presenter.RequestDestination,
+		)
 		v1.GET("/places/:id",
 			middlewares.ValidateQueryParams[dto.LangQueryDto](),
 			dr.presenter.GetPlace,

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { DestinationExplorer, DestinationExplorerSkeleton } from "@/features/destinations/components/DestinationExplorer";
+import { DestinationFinder } from "@/features/destinations/components/DestinationFinder";
 import { fetchDestinations } from "@/features/destinations/api/destinations-api";
 import type { TDestinationCard } from "@/features/destinations/types";
 import type { TLocale } from "@/i18n/config";
@@ -12,21 +13,31 @@ import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { formatNumber, monthName } from "@/lib/format";
 
-export default async function HomePage({ params }: PageProps<"/[lang]">) {
+export default async function HomePage({ params, searchParams }: PageProps<"/[lang]">) {
   const lang = (await params).lang as TLocale;
   const dict = await getDictionary(lang);
 
   return (
     <Container className="flex flex-col gap-12 pt-10 pb-8 sm:pt-14">
       <Suspense fallback={<HomeContentSkeleton dict={dict} />}>
-        <HomeContent lang={lang} dict={dict} />
+        <HomeContent lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>
     </Container>
   );
 }
 
-async function HomeContent({ lang, dict }: { lang: TLocale; dict: TDictionary }) {
+async function HomeContent({
+  lang,
+  dict,
+  searchParams,
+}: {
+  lang: TLocale;
+  dict: TDictionary;
+  searchParams: PageProps<"/[lang]">["searchParams"];
+}) {
   await connection(); // Live data: render at request time, never during `next build`.
+  const q = (await searchParams).q;
+  const initialQuery = typeof q === "string" ? q.slice(0, 100) : "";
   const { items } = await fetchDestinations(lang, "");
   const currentMonth = new Date().getMonth() + 1;
   const published = items.filter((d) => d.status === "published");
@@ -46,6 +57,9 @@ async function HomeContent({ lang, dict }: { lang: TLocale; dict: TDictionary })
           </span>
         </div>
 
+        {/* "Where do you want to go?": search + map; places outside the notebook can be prepared on request */}
+        <DestinationFinder lang={lang} initialQuery={initialQuery} strings={dict.home.finder} />
+
         {/* Seasonal field-guide ticket card */}
         {inSeason.length > 0 && (
           <SeasonalSpotlight
@@ -62,12 +76,8 @@ async function HomeContent({ lang, dict }: { lang: TLocale; dict: TDictionary })
         initialItems={items}
         currentMonth={currentMonth}
         strings={{
-          searchLabel: dict.home.searchLabel,
-          searchPlaceholder: dict.home.searchPlaceholder,
-          clearSearch: dict.home.clearSearch,
           comingSoon: dict.home.comingSoon,
           bestTime: dict.home.bestTime,
-          noResults: dict.home.noResults,
           noResultsHint: dict.home.noResultsHint,
           explore: dict.home.explore,
           allDestinations: dict.home.allDestinations,
@@ -138,7 +148,7 @@ function HomeContentSkeleton({ dict }: { dict: TDictionary }) {
           <span className="size-1.5 rounded-full bg-primary" aria-hidden />
           {dict.home.eyebrow}
         </h1>
-        <div className="h-36 animate-pulse rounded-2xl bg-muted" aria-hidden />
+        <div className="h-80 animate-pulse rounded-2xl bg-muted" aria-hidden />
       </section>
       <DestinationExplorerSkeleton />
     </>

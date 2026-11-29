@@ -41,6 +41,7 @@ func (m *DiscoveryMapper) DestinationModelToEntity(d *models.Destination) *entit
 		BudgetPerDayMinVnd: d.BudgetPerDayMinVnd,
 		BudgetPerDayMaxVnd: d.BudgetPerDayMaxVnd,
 		Status:             entity.DestinationStatus(d.Status),
+		Origin:             entity.DestinationOrigin(d.Origin),
 		SortOrder:          d.SortOrder,
 		SearchKey:          d.SearchKey,
 		PlacesDiscoveredAt: d.PlacesDiscoveredAt,
@@ -75,6 +76,7 @@ func (m *DiscoveryMapper) DestinationEntityToModel(d *entity.Destination) models
 		BudgetPerDayMinVnd: d.BudgetPerDayMinVnd,
 		BudgetPerDayMaxVnd: d.BudgetPerDayMaxVnd,
 		Status:             string(d.Status),
+		Origin:             originOrCurated(d.Origin),
 		SearchKey:          d.SearchKey,
 		SortOrder:          d.SortOrder,
 	}
@@ -252,6 +254,7 @@ func (m *DiscoveryMapper) DestinationToCard(d *entity.Destination, lang entity.L
 		HeroImageCredit: d.HeroImageCredit,
 		BestMonths:      nonNil(d.BestMonths),
 		Status:          string(d.Status),
+		Origin:          originOrCurated(d.Origin),
 		PlaceCount:      d.PlaceCount,
 	}
 }
@@ -293,6 +296,8 @@ func (m *DiscoveryMapper) DestinationToOverview(d *entity.Destination, lang enti
 			CanonicalSlug: canonical,
 			Alternates:    map[string]string{string(entity.LangVi): d.Slug, string(entity.LangEn): d.SlugEn},
 		},
+		Origin:    originOrCurated(d.Origin),
+		PrepState: string(entity.PrepReady),
 	}
 }
 
@@ -433,4 +438,11 @@ func creditToModel(c *entity.ImageCredit) *jsonb.JSONB[entity.ImageCredit] {
 	}
 	v := jsonb.Of(*c)
 	return &v
+}
+
+func originOrCurated(o entity.DestinationOrigin) string {
+	if o == "" {
+		return string(entity.OriginCurated)
+	}
+	return string(o)
 }

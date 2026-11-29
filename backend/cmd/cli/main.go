@@ -11,6 +11,7 @@
 //	go run ./cmd/cli discover-providers [--destination da-lat] [--force]
 //	go run ./cmd/cli seed-areas --file seeds/accommodation.json
 //	go run ./cmd/cli discover-stays [--destination da-lat] [--force]
+//	go run ./cmd/cli prepare-destinations   (destinations requested by travellers; the API also does it in the background)
 //	go run ./cmd/cli purge-payouts   (members' bank details past their expiry; sync-places runs it too)
 package main
 
@@ -54,6 +55,7 @@ commands:
   seed-areas         --file seeds/accommodation.json   curated areas to stay in, with typical prices
   discover-stays     [--destination <slug>] [--force]   places to stay on Google (~6 calls per destination)
   purge-payouts      delete members' bank details past their expiry (30 days after the trip)
+  prepare-destinations  prepare queued destinations requested by travellers (the API does it in the background too)
 `
 
 func main() {
@@ -141,6 +143,20 @@ func run(command string, args []string) error {
 			fmt.Fprintln(os.Stderr, "GOOGLE_PLACES_API_KEY is not set: skipping stay discovery")
 		}
 		return printJSON(result)
+	case "prepare-destinations":
+		n := 0
+		for {
+			worked, err := jobs.PrepareDestinations(ctx)
+			if err != nil {
+				return err
+			}
+			if !worked {
+				break
+			}
+			n++
+		}
+		fmt.Printf("%d destination(s) prepared\n", n)
+		return nil
 	case "purge-payouts":
 		n, err := itineraryJobs.PurgePayouts(ctx)
 		if err != nil {

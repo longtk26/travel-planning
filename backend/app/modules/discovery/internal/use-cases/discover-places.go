@@ -55,7 +55,10 @@ func (uc *DiscoveryUseCases) DiscoverPlaces(ctx context.Context, destinationSlug
 
 func (uc *DiscoveryUseCases) discoveryTargets(ctx context.Context, slug string) ([]entity.Destination, error) {
 	if slug == "" {
-		return uc.destinations.List(ctx, domain.DestinationFilter{Statuses: []entity.DestinationStatus{entity.DestinationPublished}})
+		// Scheduled runs refresh curated destinations; requested ones are refreshed on use (PrepareDestinations).
+		return uc.destinations.List(ctx, domain.DestinationFilter{
+			Statuses: []entity.DestinationStatus{entity.DestinationPublished}, Origins: []entity.DestinationOrigin{entity.OriginCurated},
+		})
 	}
 	d, err := uc.destinations.FindBySlug(ctx, slug)
 	if errors.Is(err, domain.ErrNotFound) {

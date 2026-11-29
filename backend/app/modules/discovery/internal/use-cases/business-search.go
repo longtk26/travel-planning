@@ -13,7 +13,10 @@ import (
 var _ discoveryin.IBusinessSearch = (*DiscoveryUseCases)(nil)
 
 func (uc *DiscoveryUseCases) ListPlanningDestinations(ctx context.Context) ([]discoveryin.PlanningDestination, error) {
-	list, err := uc.destinations.List(ctx, domain.DestinationFilter{Statuses: []entity.DestinationStatus{entity.DestinationPublished}})
+	// Curated only: stays, rental shops and transport seeds are not prepared for requested destinations.
+	list, err := uc.destinations.List(ctx, domain.DestinationFilter{
+		Statuses: []entity.DestinationStatus{entity.DestinationPublished}, Origins: []entity.DestinationOrigin{entity.OriginCurated},
+	})
 	if err != nil {
 		return nil, err
 	}

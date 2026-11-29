@@ -33,6 +33,7 @@ type Destination struct {
 	BudgetPerDayMinVnd int64
 	BudgetPerDayMaxVnd int64
 	Status             string
+	Origin             string
 	SearchKey          string
 	SortOrder          int
 	PlacesDiscoveredAt *time.Time
@@ -43,3 +44,40 @@ type Destination struct {
 }
 
 func (Destination) TableName() string { return "destinations" }
+
+// DestinationRequest tracks a destination prepared on a traveller's request.
+type DestinationRequest struct {
+	DestinationID string `gorm:"type:uuid;primaryKey"`
+	GooglePlaceID string
+	PrepState     string
+	PrepError     string
+	PrepStartedAt *time.Time
+	GeoFetchedAt  time.Time
+	GeoExpiresAt  time.Time
+	RequestedBy   *string `gorm:"type:uuid"`
+	LastViewedAt  *time.Time
+	CreatedAt     time.Time `gorm:"autoCreateTime"`
+	UpdatedAt     time.Time `gorm:"autoUpdateTime"`
+}
+
+func (DestinationRequest) TableName() string { return "destination_requests" }
+
+// GeocodeCache keeps Google Geocoding results by normalised query (≤ 30 days).
+type GeocodeCache struct {
+	QueryKey      string `gorm:"primaryKey"`
+	Found         bool
+	GooglePlaceID string
+	Name          string
+	Province      string
+	Types         jsonb.JSONB[[]string]
+	Lat           float64
+	Lng           float64
+	LowLat        float64
+	LowLng        float64
+	HighLat       float64
+	HighLng       float64
+	FetchedAt     time.Time
+	ExpiresAt     time.Time
+}
+
+func (GeocodeCache) TableName() string { return "geocode_cache" }

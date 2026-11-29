@@ -34,6 +34,8 @@ func BuildContainer() *fx.App {
 		coreOptions(),
 		fx.Provide(NewHTTPServer),
 		fx.Invoke(RunHTTPServer),
+		fx.Invoke(discovery.StartPreparer), // destinations on request, prepared in the background
+
 	)
 }
 

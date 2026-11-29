@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, BedDouble, BusFront, CalendarDays, CloudRain, Compass, MapPin, Route, Sparkles, Wallet } from "lucide-react";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { ArrowRight, BedDouble, BusFront, CalendarDays, CloudRain, Compass, MapPin, Route, Sparkles, Wallet } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
 import { fetchDestinationOverview } from "@/features/destinations/api/destinations-api";
 import { getDestinationArt } from "@/features/destinations/art";
 import { DestinationVisual } from "@/features/destinations/components/DestinationVisual";
+import { PreparingDestination } from "@/features/destinations/components/PreparingDestination";
 import { WeatherStrip } from "@/features/destinations/components/WeatherStrip";
 import type { TDestinationOverview } from "@/features/destinations/types";
 import { PlaceCard } from "@/features/places/components/PlaceCard";
@@ -19,6 +20,7 @@ import { t } from "@/i18n/translate";
 import { formatMonthRange, formatNumber, formatVnd, monthName } from "@/lib/format";
 
 type Params = PageProps<"/[lang]/[destination]">["params"];
+type SearchParams = PageProps<"/[lang]/[destination]">["searchParams"];
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang, destination } = await params;
@@ -38,25 +40,40 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default function DestinationPage({ params }: { params: Params }) {
+export default function DestinationPage({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
   return (
     <Suspense fallback={<OverviewSkeleton />}>
-      <Overview params={params} />
+      <Overview params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Overview({ params }: { params: Params }) {
+async function Overview({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
   const { lang: rawLang, destination } = await params;
   const lang = rawLang as TLocale;
   const [overview, dict] = await Promise.all([fetchDestinationOverview(destination, lang), getDictionary(lang)]);
   if (!overview) notFound();
+  const thenParam = (await searchParams).then;
+  const then = thenParam === "places" || thenParam === "plan" ? thenParam : null;
   // One URL per language for SEO: /da-lat (vi) and /en/dalat (en).
   if (destination !== overview.seo.canonical_slug) {
-    permanentRedirect(routes.destination(lang, overview.seo.canonical_slug));
+    const query = then ? `?then=${then}` : "";
+    permanentRedirect(routes.destination(lang, overview.seo.canonical_slug) + query);
   }
 
   const slug = overview.seo.canonical_slug;
+  const requested = overview.origin === "requested";
+  // Asked for from the homepage finder: once prepared, go straight to what the traveller chose.
+  if (then && overview.prep_state === "ready") {
+    redirect(then === "plan" ? routes.plan(lang, slug) : routes.places(lang, slug));
+  }
+  if (requested && overview.prep_state !== "ready") {
+    return (
+      <Container className="pt-8 sm:pt-12">
+        <PreparingDestination lang={lang} overview={overview} then={then} strings={dict.destination.requested} />
+      </Container>
+    );
+  }
   const currentMonth = new Date().getMonth() + 1;
   const inSeason = overview.best_months.includes(currentMonth);
   const currentWeather = overview.typical_weather.find((w) => w.month === currentMonth) ?? null;
@@ -104,14 +121,6 @@ async function Overview({ params }: { params: Params }) {
     <div className="flex flex-col gap-16 pt-8 sm:pt-12">
       {/* Magazine cover hero */}
       <Container className="flex flex-col gap-8">
-        <Link
-          href={routes.home(lang)}
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" aria-hidden />
-          {dict.destination.backHome}
-        </Link>
-
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)] lg:gap-12">
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2">
@@ -120,12 +129,23 @@ async function Overview({ params }: { params: Params }) {
                 {overview.province}
               </span>
               <span className="font-mono text-xs tracking-wider uppercase text-muted-foreground/80">
-                {art.coords}
+                {requested
+                  ? `${overview.center.lat.toFixed(2)}°N · ${overview.center.lng.toFixed(2)}°E`
+                  : art.coords}
               </span>
               {inSeason && (
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-pine-soft px-2.5 py-1 text-xs font-semibold text-pine-foreground">
                   <Sparkles className="size-3.5 text-pine" aria-hidden />
                   {dict.destination.inSeason}
+                </span>
+              )}
+              {requested && (
+                <span
+                  title={dict.destination.requested.badgeHint}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                >
+                  <Sparkles className="size-3.5" aria-hidden />
+                  {dict.destination.requested.badge}
                 </span>
               )}
             </div>
@@ -145,25 +165,29 @@ async function Overview({ params }: { params: Params }) {
                   {dict.destination.planTrip}
                 </Link>
               </Button>
-              <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center">
+              <div className={requested ? "flex" : "grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center"}>
                 <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-3 text-xs font-semibold sm:px-5 sm:text-sm">
                   <Link href={routes.places(lang, slug)}>
                     <Compass data-icon="inline-start" className="hidden text-primary sm:inline" />
                     <span className="truncate">{dict.destination.seePlaces}</span>
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-3 text-xs font-semibold sm:border-transparent sm:bg-transparent sm:px-4 sm:text-sm sm:shadow-none">
-                  <Link href={routes.transport(lang, slug)} title={dict.transport.seeTransportHint}>
-                    <BusFront data-icon="inline-start" className="shrink-0 text-monsoon" />
-                    <span className="truncate">{dict.transport.eyebrow}</span>
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-3 text-xs font-semibold sm:border-transparent sm:bg-transparent sm:px-4 sm:text-sm sm:shadow-none">
-                  <Link href={routes.stays(lang, slug)}>
-                    <BedDouble data-icon="inline-start" className="shrink-0 text-pine" />
-                    <span className="truncate">{dict.stay.seeStays}</span>
-                  </Link>
-                </Button>
+                {!requested && (
+                  <>
+                    <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-3 text-xs font-semibold sm:border-transparent sm:bg-transparent sm:px-4 sm:text-sm sm:shadow-none">
+                      <Link href={routes.transport(lang, slug)} title={dict.transport.seeTransportHint}>
+                        <BusFront data-icon="inline-start" className="shrink-0 text-monsoon" />
+                        <span className="truncate">{dict.transport.eyebrow}</span>
+                      </Link>
+                    </Button>
+                    <Button asChild variant="outline" size="lg" className="h-11 rounded-xl px-3 text-xs font-semibold sm:border-transparent sm:bg-transparent sm:px-4 sm:text-sm sm:shadow-none">
+                      <Link href={routes.stays(lang, slug)}>
+                        <BedDouble data-icon="inline-start" className="shrink-0 text-pine" />
+                        <span className="truncate">{dict.stay.seeStays}</span>
+                      </Link>
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
           </div>

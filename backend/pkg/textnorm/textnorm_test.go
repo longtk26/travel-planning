@@ -21,3 +21,18 @@ func TestSearchKey(t *testing.T) {
 		}
 	}
 }
+
+func TestSlug(t *testing.T) {
+	cases := map[string]string{
+		"Bến Tre":         "ben-tre",
+		"TP. Hồ Chí Minh": "tp-ho-chi-minh",
+		"  Đảo Lý Sơn!! ": "dao-ly-son",
+		"Côn Đảo, Bà Rịa": "con-dao-ba-ria",
+		"東京":              "",
+	}
+	for in, want := range cases {
+		if got := Slug(in); got != want {
+			t.Errorf("Slug(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

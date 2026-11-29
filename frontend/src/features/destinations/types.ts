@@ -16,8 +16,31 @@ export type TDestinationCard = {
   hero_image_credit: TImageCredit | null;
   best_months: number[];
   status: TDestinationStatus;
+  /** requested = prepared on a traveller's request: places only (no curated stays, transport or photo). */
+  origin: TDestinationOrigin;
   place_count: number;
 };
+
+export type TDestinationOrigin = "curated" | "requested";
+export type TPrepState = "queued" | "running" | "ready" | "failed";
+
+/** Homepage search: destinations we know, or a place on the map that is not in the notebook yet. */
+export type TDestinationLookup = {
+  destinations: TDestinationCard[];
+  area: TLookupArea | null;
+  map_search: boolean;
+  too_broad?: boolean;
+};
+
+export type TLookupArea = {
+  place_id: string;
+  name: string;
+  province: string;
+  center: TGeoPoint;
+  bounds: { low: TGeoPoint; high: TGeoPoint };
+};
+
+export type TDestinationRequestResult = { slug: string; slug_en: string; prep_state: TPrepState };
 
 export type TDestinationList = { items: TDestinationCard[] };
 
@@ -47,4 +70,8 @@ export type TDestinationOverview = {
   top_places: TPlaceCard[];
   place_count: number;
   seo: { title: string; description: string; canonical_slug: string; alternates: Record<string, string> };
+  origin: TDestinationOrigin;
+  prep_state: TPrepState;
+  prep_error?: "quota" | "no_places" | "error";
+  place_id?: string;
 };

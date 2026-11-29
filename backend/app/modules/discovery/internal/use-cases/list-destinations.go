@@ -10,13 +10,14 @@ import (
 	"github.com/longtk26/travel-planning/backend/pkg/textnorm"
 )
 
-// ListDestinations returns published and "coming soon" destinations, optionally filtered by a
-// diacritic-insensitive name search (E1-S1). Drafts are never listed.
+// ListDestinations returns published and "coming soon" curated destinations, optionally filtered by a
+// diacritic-insensitive name search (E1-S1). Drafts and destinations prepared on request are never listed.
 func (uc *DiscoveryUseCases) ListDestinations(ctx context.Context, query dto.ListDestinationsQueryDto) (dto.DestinationListResponseDto, error) {
 	lang := entity.ParseLang(query.Lang)
 	items, err := uc.destinations.List(ctx, domain.DestinationFilter{
 		SearchKey: textnorm.SearchKey(query.Q),
 		Statuses:  []entity.DestinationStatus{entity.DestinationPublished, entity.DestinationComingSoon},
+		Origins:   []entity.DestinationOrigin{entity.OriginCurated}, // requested ones are found by the lookup
 	})
 	if err != nil {
 		return dto.DestinationListResponseDto{}, exceptions.ErrInternalServerError("Failed to list destinations", err)

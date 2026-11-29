@@ -10,6 +10,15 @@ const (
 	DestinationPublished  DestinationStatus = "published"
 )
 
+// DestinationOrigin: curated destinations come from seeds/destinations.json; requested ones were looked up by a
+// traveller and prepared automatically (places only: no curated stays, transport, templates or photo).
+type DestinationOrigin string
+
+const (
+	OriginCurated   DestinationOrigin = "curated"
+	OriginRequested DestinationOrigin = "requested"
+)
+
 func (s DestinationStatus) IsValid() bool {
 	switch s {
 	case DestinationDraft, DestinationComingSoon, DestinationPublished:
@@ -58,9 +67,51 @@ type Destination struct {
 	BudgetPerDayMinVnd int64
 	BudgetPerDayMaxVnd int64
 	Status             DestinationStatus
+	Origin             DestinationOrigin // "" is read as curated
 	SortOrder          int
 	SearchKey          string // diacritic-free key derived from names, see rules.DestinationSearchKey
 
 	PlacesDiscoveredAt *time.Time // last successful Google discovery run; nil = never
 	PlaceCount         int        // read model: visible places (filled by List)
+}
+
+// IsRequested reports a destination prepared on request rather than curated.
+func (d *Destination) IsRequested() bool { return d.Origin == OriginRequested }
+
+type PrepState string
+
+const (
+	PrepQueued  PrepState = "queued"  // waiting for the background preparer
+	PrepRunning PrepState = "running" // place discovery in progress
+	PrepReady   PrepState = "ready"
+	PrepFailed  PrepState = "failed" // PrepError says why: "quota" (try again later) or "no_places"
+)
+
+// DestinationRequest tracks a requested destination: its Google place (the key to refresh its coordinates, which are
+// Google content kept ≤ 30 days), its preparation and who asked for it.
+type DestinationRequest struct {
+	DestinationID string
+	GooglePlaceID string
+	PrepState     PrepState
+	PrepError     string
+	PrepStartedAt *time.Time
+	GeoFetchedAt  time.Time
+	GeoExpiresAt  time.Time
+	RequestedBy   *string
+	LastViewedAt  *time.Time
+	CreatedAt     time.Time
+}
+
+// GeocodedArea is a place Google Geocoding found for a traveller's search (Google content: cached ≤ 30 days).
+type GeocodedArea struct {
+	QueryKey      string
+	Found         bool
+	GooglePlaceID string
+	Name          string
+	Province      string
+	Types         []string
+	Center        GeoPoint
+	Viewport      GeoBounds
+	FetchedAt     time.Time
+	ExpiresAt     time.Time
 }

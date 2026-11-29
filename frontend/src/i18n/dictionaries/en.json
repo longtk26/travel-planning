@@ -21,13 +21,9 @@
   },
   "home": {
     "eyebrow": "Travel notebook",
-    "searchLabel": "Find a destination",
-    "searchPlaceholder": "For example: Da Nang, Hội An, sapa",
-    "clearSearch": "Clear search",
     "available": "Available now",
     "comingSoon": "Coming soon",
     "bestTime": "Best in",
-    "noResults": "No destination matches \"{q}\" yet.",
     "noResultsHint": "Accents are optional, for example \"da lat\".",
     "explore": "Explore guide",
     "allDestinations": "All destinations",
@@ -43,10 +39,30 @@
     "regionSouth": "South",
     "featuredLabel": "Featured guide",
     "seasonCardTitle": "Ideal in {month}",
-    "seasonCardSubtitle": "{count} destinations are in their best weather window right now."
+    "seasonCardSubtitle": "{count} destinations are in their best weather window right now.",
+    "finder": {
+      "title": "Where do you want to go?",
+      "label": "Find a destination",
+      "placeholder": "A province, city or landmark, e.g. Ben Tre",
+      "search": "Search",
+      "searching": "Searching…",
+      "hint": "Type where you want to go and the map takes you there.",
+      "seePlaces": "See places",
+      "plan": "Plan a trip",
+      "newTitle": "Not in the notebook yet",
+      "newHint": "Đi Đâu will find places worth visiting in {name} for you; it takes about a minute. Plans don't include stays or transport yet.",
+      "signIn": "Sign in to prepare a new destination",
+      "notFound": "Couldn't find “{q}” in Vietnam. Try a province or city name.",
+      "tooBroad": "That area is too broad. Try a province, city or landmark.",
+      "mapUnavailable": "Map search isn't available right now. Try a destination from the notebook.",
+      "capReached": "New destinations for this month are used up. Try again next month.",
+      "userLimit": "You've asked for several new destinations today. Try again tomorrow.",
+      "error": "Something went wrong, please try again.",
+      "mapTitle": "Destination map",
+      "requested": "New destination"
+    }
   },
   "destination": {
-    "backHome": "All destinations",
     "overview": "Overview",
     "seePlaces": "See places",
     "planTrip": "Plan my trip",
@@ -66,7 +82,18 @@
     "areas": "Neighborhoods & areas",
     "noTopPlaces": "Not enough data to rank places yet.",
     "placeCount": "{count} places",
-    "planTripCta": "Start planning"
+    "planTripCta": "Start planning",
+    "requested": {
+      "badge": "Automatic data",
+      "badgeHint": "This destination was prepared automatically from Google Maps: no stays, transport or photo yet.",
+      "preparingTitle": "Preparing {name}",
+      "preparingHint": "Đi Đâu is finding places worth visiting here. It usually takes about a minute; the page moves on by itself when it's done.",
+      "failedQuota": "Today's place searches are used up. Try again tomorrow.",
+      "failedNoPlaces": "No places worth visiting were found here. Try a bigger place.",
+      "failedError": "This destination couldn't be prepared.",
+      "retry": "Try again",
+      "searchElsewhere": "Search elsewhere"
+    }
   },
   "places": {
     "title": "Places in {name}",

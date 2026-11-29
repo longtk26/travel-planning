@@ -29,3 +29,31 @@ func SearchKey(s string) string {
 	}
 	return b.String()
 }
+
+// Slug makes a URL slug: no diacritics, lowercase, words joined by "-" ("Bến Tre" → "ben-tre", "TP. Hồ Chí Minh" →
+// "tp-ho-chi-minh"). Returns "" when nothing usable is left.
+func Slug(s string) string {
+	s = dStroke.Replace(s)
+	stripped, _, err := transform.String(transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC), s)
+	if err != nil {
+		stripped = s
+	}
+	var b strings.Builder
+	dash := false
+	for _, r := range strings.ToLower(stripped) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			if dash && b.Len() > 0 {
+				b.WriteByte('-')
+			}
+			b.WriteRune(r)
+			dash = false
+		} else {
+			dash = true
+		}
+	}
+	out := b.String()
+	if len(out) > 80 {
+		out = strings.TrimRight(out[:80], "-")
+	}
+	return out
+}

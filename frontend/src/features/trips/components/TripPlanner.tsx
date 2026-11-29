@@ -355,7 +355,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
                       onReorder={(from, to) => planner.editor.reorder(d.index, from, to)}
                       onRegenerateDay={() => planner.runGenerate(d.index)}
                       rideApps={rideApps}
-                      transportHref={routes.tripTransport(lang, tripId)}
+                      transportHref={trip.destination.requested ? null : routes.tripTransport(lang, tripId)}
                       stay={stayBlock}
                       strings={s}
                     />
@@ -366,7 +366,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
 
             <aside id="trip-summary" className="flex flex-col gap-4 lg:sticky lg:top-24">
               <ReviewPanel days={days} violations={violations} onJump={jump} strings={s} />
-              <TransportSummary detail={detail} lang={lang} strings={s.transport} />
+              {!trip.destination.requested && <TransportSummary detail={detail} lang={lang} strings={s.transport} />}
               <StaySummary detail={detail} lang={lang} strings={s.stay} onInspectStay={setInspectedStay} />
               <CostSummary cost={cost} strings={s} />
               {detail.attribution && (
@@ -403,7 +403,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
                 setInspectedStay(st);
               }}
             />
-            <TransportSummary detail={detail} lang={lang} strings={s.transport} />
+            {!trip.destination.requested && <TransportSummary detail={detail} lang={lang} strings={s.transport} />}
           </div>
         </SheetContent>
       </Sheet>
