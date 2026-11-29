@@ -46,15 +46,6 @@ export function CostSummary({ cost, strings: s }: { cost: TCostBreakdown; string
         ))}
       </dl>
 
-      {cost.suggested_contribution_vnd > 0 && (
-        <div className="ticket-divider flex flex-col gap-1 pt-4">
-          <span className="text-sm font-semibold text-foreground">
-            {t(c.contribution, { amount: formatVnd(cost.suggested_contribution_vnd) })}
-          </span>
-          <span className="text-xs text-muted-foreground">{c.contributionHint}</span>
-        </div>
-      )}
-
       <ul className="flex flex-col gap-1 text-xs leading-relaxed text-muted-foreground">
         {cost.notes.map((note) => (
           <li key={note}>{(c.notes as Record<string, string>)[note] ?? note}</li>

@@ -349,7 +349,7 @@ function DestinationCard({ lang, destination, currentMonth, strings }: CardProps
           className="aspect-16/10"
         />
         {inSeason && (
-          <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md bg-background/90 px-2 py-0.5 text-[0.68rem] font-semibold text-pine-foreground backdrop-blur-xs">
+          <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-background/90 px-2 py-0.5 text-[0.68rem] font-semibold text-pine-foreground backdrop-blur-xs">
             <span className="size-1.5 rounded-full bg-pine" aria-hidden />
             {strings.inSeasonBadge}
           </span>

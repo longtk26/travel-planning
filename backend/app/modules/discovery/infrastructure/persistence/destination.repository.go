@@ -83,7 +83,7 @@ func (r *DestinationRepository) Upsert(ctx context.Context, d *entity.Destinatio
 		DoUpdates: clause.AssignmentColumns([]string{
 			"slug_en", "name_vi", "name_en", "tagline_vi", "tagline_en", "intro_vi", "intro_en", "province",
 			"center_lat", "center_lng", "bounds_low_lat", "bounds_low_lng", "bounds_high_lat", "bounds_high_lng", "radius_km",
-			"hero_image_url", "best_months", "typical_weather", "top_areas",
+			"hero_image_url", "hero_image_credit", "best_months", "typical_weather", "top_areas",
 			"budget_per_day_min_vnd", "budget_per_day_max_vnd", "status", "search_key", "sort_order", "updated_at",
 		}),
 	}).Create(&model).Error

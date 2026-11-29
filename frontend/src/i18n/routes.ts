@@ -1,5 +1,6 @@
 import {
   costsSegment,
+  creditsSegment,
   defaultLocale,
   groupSegment,
   joinSegment,
@@ -35,6 +36,7 @@ export const routes = {
   tripCosts: (lang: TLocale, tripId: string) => `${prefix(lang)}/${tripsSegment[lang]}/${tripId}/${costsSegment[lang]}`,
   join: (lang: TLocale, code: string) => `${prefix(lang)}/${joinSegment[lang]}/${code}`,
   trips: (lang: TLocale) => `${prefix(lang)}/${tripsSegment[lang]}`,
+  credits: (lang: TLocale) => `${prefix(lang)}/${creditsSegment[lang]}`,
   trip: (lang: TLocale, tripId: string, query = "") =>
     `${prefix(lang)}/${tripsSegment[lang]}/${tripId}${query ? `?${query}` : ""}`,
 };
@@ -57,6 +59,7 @@ export function switchLocalePath(pathname: string, target: TLocale): string {
   if (segments[0] === tripsSegment[target] && segments[2] === groupSegment[current]) segments[2] = groupSegment[target];
   if (segments[0] === tripsSegment[target] && segments[2] === costsSegment[current]) segments[2] = costsSegment[target];
   if (segments[0] === joinSegment[current]) segments[0] = joinSegment[target];
+  if (segments[0] === creditsSegment[current]) segments[0] = creditsSegment[target];
   const path = segments.join("/");
   if (target === defaultLocale) return `/${path}`;
   return path ? `/${target}/${path}` : `/${target}`;

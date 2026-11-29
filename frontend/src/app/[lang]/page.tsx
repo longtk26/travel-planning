@@ -35,25 +35,15 @@ async function HomeContent({ lang, dict }: { lang: TLocale; dict: TDictionary })
 
   return (
     <>
-      <section className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
-        <div className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-              {dict.home.eyebrow}
-            </span>
-            <span className="font-mono text-xs text-muted-foreground tabular-nums">
-              {t(dict.home.destinationCount, { count: formatNumber(lang, published.length) })}
-            </span>
-          </div>
-
-          <h1 className="font-display text-4xl leading-[1.06] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {dict.home.title}
+      <section className="flex flex-col gap-5 border-b border-border pb-10">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+            {dict.home.eyebrow}
           </h1>
-
-          <p className="max-w-[54ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {dict.home.subtitle}
-          </p>
+          <span className="font-mono text-xs text-muted-foreground tabular-nums">
+            {t(dict.home.destinationCount, { count: formatNumber(lang, published.length) })}
+          </span>
         </div>
 
         {/* Seasonal field-guide ticket card */}
@@ -143,19 +133,11 @@ function SeasonalSpotlight({
 function HomeContentSkeleton({ dict }: { dict: TDictionary }) {
   return (
     <>
-      <section className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
-        <div className="flex flex-col gap-5">
-          <span className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground">
-            <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-            {dict.home.eyebrow}
-          </span>
-          <h1 className="font-display text-4xl leading-[1.06] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {dict.home.title}
-          </h1>
-          <p className="max-w-[54ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {dict.home.subtitle}
-          </p>
-        </div>
+      <section className="flex flex-col gap-5 border-b border-border pb-10">
+        <h1 className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground">
+          <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+          {dict.home.eyebrow}
+        </h1>
         <div className="h-36 animate-pulse rounded-2xl bg-muted" aria-hidden />
       </section>
       <DestinationExplorerSkeleton />

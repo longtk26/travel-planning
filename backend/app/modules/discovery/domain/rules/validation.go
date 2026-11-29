@@ -87,6 +87,13 @@ func ValidateDestination(d *entity.Destination) error {
 			errs = append(errs, fmt.Errorf("typical_weather contains invalid month %d", w.Month))
 		}
 	}
+	if d.HeroImageURL != "" {
+		// Free-licence photos (Wikimedia Commons) must credit the author and licence wherever they are shown.
+		c := d.HeroImageCredit
+		if c == nil || strings.TrimSpace(c.Author) == "" || strings.TrimSpace(c.License) == "" || c.SourceURL == "" {
+			errs = append(errs, errors.New("hero_image_credit (author, license, source_url) is required with hero_image_url"))
+		}
+	}
 	if d.BudgetPerDayMinVnd < 0 || d.BudgetPerDayMaxVnd < d.BudgetPerDayMinVnd {
 		errs = append(errs, errors.New("budget_per_day_vnd must satisfy 0 <= min <= max"))
 	}

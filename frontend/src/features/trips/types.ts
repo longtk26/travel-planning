@@ -174,7 +174,6 @@ export type TCostBreakdown = {
   party_size: number;
   rooms: number;
   nights: number;
-  suggested_contribution_vnd: number;
   notes: string[];
 };
 

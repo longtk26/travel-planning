@@ -18,6 +18,14 @@ func (s DestinationStatus) IsValid() bool {
 	return false
 }
 
+// ImageCredit names a photo's author and licence (Wikimedia Commons photos must be credited where shown).
+type ImageCredit struct {
+	Author     string `json:"author"`
+	License    string `json:"license"`     // e.g. "CC BY-SA 4.0"
+	LicenseURL string `json:"license_url"` // the licence deed
+	SourceURL  string `json:"source_url"`  // the file page on Wikimedia Commons
+}
+
 type MonthlyWeather struct {
 	Month      int           `json:"month"`
 	TempMinC   float64       `json:"temp_min_c"`
@@ -43,6 +51,7 @@ type Destination struct {
 	Bounds             GeoBounds // restricts Google Text Search during discovery and import
 	RadiusKm           float64   // search radius around Center; Bounds are derived from it when not curated
 	HeroImageURL       string
+	HeroImageCredit    *ImageCredit // nil when there is no photo
 	BestMonths         []int
 	TypicalWeather     []MonthlyWeather
 	TopAreas           []DestinationArea

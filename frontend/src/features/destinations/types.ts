@@ -2,6 +2,9 @@ import type { TGeoPoint, TPlaceCard } from "@/features/places/types";
 
 export type TDestinationStatus = "published" | "coming_soon";
 
+/** Who took a destination photo and under which licence (Wikimedia Commons photos must be credited). */
+export type TImageCredit = { author: string; license: string; license_url: string; source_url: string };
+
 export type TDestinationCard = {
   id: string;
   slug: string;
@@ -10,6 +13,7 @@ export type TDestinationCard = {
   tagline: string;
   province: string;
   hero_image_url: string;
+  hero_image_credit: TImageCredit | null;
   best_months: number[];
   status: TDestinationStatus;
   place_count: number;
@@ -34,6 +38,7 @@ export type TDestinationOverview = {
   intro: string;
   province: string;
   hero_image_url: string;
+  hero_image_credit: TImageCredit | null;
   center: TGeoPoint;
   best_months: number[];
   typical_weather: TMonthlyWeather[];

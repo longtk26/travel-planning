@@ -173,6 +173,13 @@ after they were added) and are deleted as soon as the group is settled.
 `seeds/destinations.json` (weather, budget) and `seeds/places/da-lat.csv` (durations, notes) are **approximate
 placeholder content** — review before launch. Ticket prices are left blank on purpose rather than guessed.
 
+Destination photos (`hero_image_url`) are self-hosted copies of free-licence photos from **Wikimedia Commons** in
+`frontend/public/images/destinations/<slug>.jpg` (1200 px wide, JPEG q76, metadata stripped). Each one needs
+`hero_image_credit` (`author`, `license`, `license_url`, `source_url`) in the seed — the import refuses a photo without
+it — and the photo-credits page (`/nguon-anh`, `/en/photo-credits`, linked from the footer) lists author, licence and
+source for every photo; the photos themselves carry no text. Never use Google Places
+photos here: they are billable per view and may not be stored.
+
 `seeds/transport.json` (routes, departures, prices, arrival transfers, operator hotlines) is also **approximate
 placeholder content**: every option ships with `verified_at: null`, so the UI shows it as indicative until an admin
 verifies it (Epic 8). Local per-day/per-km prices default to national averages in

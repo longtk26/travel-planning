@@ -44,6 +44,9 @@ export const groupSegment: Record<TLocale, string> = { vi: "nhom", en: "group" }
 export const costsSegment: Record<TLocale, string> = { vi: "chi-phi", en: "costs" };
 export const joinSegment: Record<TLocale, string> = { vi: "tham-gia", en: "join" };
 
+/** Photo credits page (licences of the destination photos). App folder: `credits`. */
+export const creditsSegment: Record<TLocale, string> = { vi: "nguon-anh", en: "photo-credits" };
+
 export const intlLocale: Record<TLocale, string> = {
   vi: "vi-VN",
   en: "en-US",

@@ -26,6 +26,7 @@ type Destination struct {
 	BoundsHighLng      float64
 	RadiusKm           float64
 	HeroImageURL       string
+	HeroImageCredit    *jsonb.JSONB[entity.ImageCredit]
 	BestMonths         jsonb.JSONB[[]int]
 	TypicalWeather     jsonb.JSONB[[]entity.MonthlyWeather]
 	TopAreas           jsonb.JSONB[[]entity.DestinationArea]

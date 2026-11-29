@@ -20,9 +20,7 @@
     "modeLabel": "Điều hướng chính"
   },
   "home": {
-    "eyebrow": "Sổ tay du lịch Việt Nam",
-    "title": "Cuối tuần này đi đâu?",
-    "subtitle": "Chọn một điểm đến để xem những nơi đáng ghé, giờ mở cửa rõ ràng và chi phí tham khảo mỗi ngày.",
+    "eyebrow": "Sổ tay du lịch",
     "searchLabel": "Tìm điểm đến",
     "searchPlaceholder": "Ví dụ: Đà Nẵng, hoi an, sapa",
     "clearSearch": "Xóa tìm kiếm",
@@ -195,10 +193,9 @@
     "retry": "Thử lại"
   },
   "footer": {
-    "tagline": "Địa điểm đáng ghé, giờ mở cửa rõ ràng và chi phí minh bạch khắp Việt Nam.",
     "popularTitle": "Điểm đến phổ biến",
-    "regions": "Bắc · Trung · Nam Việt Nam",
-    "data": "Dữ liệu địa điểm có sử dụng Google Maps."
+    "data": "Dữ liệu địa điểm có sử dụng Google Maps.",
+    "photoCredits": "Nguồn ảnh"
   },
   "plan": {
     "title": "Lên lịch trình {name}",
@@ -387,8 +384,6 @@
       "title": "Chi phí ước tính",
       "perPerson": "Mỗi người",
       "total": "Cả nhóm ({count} người)",
-      "contribution": "Gợi ý góp quỹ: {amount}/người",
-      "contributionHint": "Dùng làm mức góp cho quỹ nhóm (sắp có).",
       "categories": {
         "transport_intercity": "Xe/máy bay đi về",
         "transport_local": "Di chuyển tại chỗ",
@@ -494,7 +489,6 @@
   },
   "trips": {
     "title": "Chuyến đi của tôi",
-    "subtitle": "Chuyến đi tạo trên trình duyệt này, chuyến đi trong tài khoản Google và chuyến đi nhóm bạn đã tham gia.",
     "empty": "Bạn chưa có chuyến đi nào.",
     "emptyCta": "Chọn điểm đến",
     "days": "{days}N{nights}Đ",
@@ -1130,5 +1124,10 @@
       "goSettle": "Thanh toán",
       "uploading": "Đang đọc mã QR…"
     }
+  },
+  "credits": {
+    "title": "Nguồn ảnh",
+    "intro": "Ảnh các điểm đến lấy từ Wikimedia Commons, dùng theo giấy phép tự do của tác giả (đã thu nhỏ). Cảm ơn các tác giả.",
+    "source": "Wikimedia Commons"
   }
 }

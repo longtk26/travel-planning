@@ -47,3 +47,23 @@ func TestDestinationSearchKeyMatchesWithAndWithoutDiacritics(t *testing.T) {
 		}
 	}
 }
+
+func TestHeroImageNeedsItsCredit(t *testing.T) {
+	d := entity.Destination{
+		Slug: "da-lat", SlugEn: "da-lat", Name: entity.LocalizedText{Vi: "Đà Lạt"}, Status: entity.DestinationPublished,
+		Bounds:       entity.GeoBounds{Low: entity.GeoPoint{Lat: 11.8, Lng: 108.3}, High: entity.GeoPoint{Lat: 12.0, Lng: 108.6}},
+		HeroImageURL: "/images/destinations/da-lat.jpg",
+	}
+	if err := ValidateDestination(&d); err == nil || !strings.Contains(err.Error(), "hero_image_credit") {
+		t.Fatalf("a photo without its credit is refused: %v", err)
+	}
+	d.HeroImageCredit = &entity.ImageCredit{Author: "Lam Tr Th", License: "CC BY-SA 3.0",
+		SourceURL: "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Xu%C3%A2n_H%C6%B0%C6%A1ng_-_panoramio.jpg"}
+	if err := ValidateDestination(&d); err != nil {
+		t.Fatalf("credited photo: %v", err)
+	}
+	d.HeroImageURL, d.HeroImageCredit = "", nil
+	if err := ValidateDestination(&d); err != nil {
+		t.Fatalf("no photo, no credit needed: %v", err)
+	}
+}

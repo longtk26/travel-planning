@@ -173,14 +173,13 @@ type CostLine struct {
 }
 
 type CostBreakdown struct {
-	Lines                    []CostLine `json:"lines"`
-	Total                    PriceRange `json:"total"`
-	PerPerson                PriceRange `json:"per_person"`
-	PartySize                int        `json:"party_size"`
-	Rooms                    int        `json:"rooms"`
-	Nights                   int        `json:"nights"`
-	SuggestedContributionVnd int64      `json:"suggested_contribution_vnd"` // per person, for the group fund (Epic 6)
-	Notes                    []string   `json:"notes"`
+	Lines     []CostLine `json:"lines"`
+	Total     PriceRange `json:"total"`
+	PerPerson PriceRange `json:"per_person"`
+	PartySize int        `json:"party_size"`
+	Rooms     int        `json:"rooms"`
+	Nights    int        `json:"nights"`
+	Notes     []string   `json:"notes"`
 }
 
 const otherBufferPercent = 10
@@ -246,13 +245,5 @@ func EstimateCost(in CostInput) CostBreakdown {
 		out.Lines = append(out.Lines, line)
 	}
 	out.PerPerson = PriceRange{roundVnd(out.Total.Min / party), roundVnd(out.Total.Max / party)}
-	out.SuggestedContributionVnd = roundUp(out.PerPerson.Max, 50_000)
 	return out
-}
-
-func roundUp(v, step int64) int64 {
-	if v <= 0 {
-		return 0
-	}
-	return (v + step - 1) / step * step
 }

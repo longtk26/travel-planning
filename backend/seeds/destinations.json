@@ -20,7 +20,13 @@
       "lng": 105.8542
     },
     "radius_km": 10,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/ha-noi.jpg",
+    "hero_image_credit": {
+      "author": "Bem photography",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ho_Hoan_Kiem_(13574475044).jpg"
+    },
     "best_months": [
       10,
       11,
@@ -58,7 +64,13 @@
       "lng": 107.08
     },
     "radius_km": 20,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/ha-long.jpg",
+    "hero_image_credit": {
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay,_Ti_T%E1%BB%91p_Island,_2020-01_CN-01.jpg"
+    },
     "best_months": [
       3,
       4,
@@ -97,7 +109,13 @@
       "lng": 108.2022
     },
     "radius_km": 14,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/da-nang.jpg",
+    "hero_image_credit": {
+      "author": "Bùi Thụy Đào Nguyên",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_R%E1%BB%93ng.jpg"
+    },
     "best_months": [
       3,
       4,
@@ -136,7 +154,13 @@
       "lng": 108.338
     },
     "radius_km": 8,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/hoi-an.jpg",
+    "hero_image_credit": {
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg"
+    },
     "best_months": [
       2,
       3,
@@ -181,7 +205,13 @@
         "lng": 108.58
       }
     },
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/da-lat.jpg",
+    "hero_image_credit": {
+      "author": "P. Hughes",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg"
+    },
     "best_months": [
       12,
       1,
@@ -381,7 +411,13 @@
       "lng": 103.984
     },
     "radius_km": 25,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/phu-quoc.jpg",
+    "hero_image_credit": {
+      "author": "Vivu Vietnam",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:An_Thoi_fishing_harbour_Sunset_Town_Sun_World_Phu_Quoc_Vietnam.jpg"
+    },
     "best_months": [
       11,
       12,
@@ -420,7 +456,13 @@
       "lng": 106.7009
     },
     "radius_km": 10,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/tp-ho-chi-minh.jpg",
+    "hero_image_credit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Saig%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_29.JPG"
+    },
     "best_months": [
       12,
       1,
@@ -458,7 +500,13 @@
       "lng": 103.8438
     },
     "radius_km": 15,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/sa-pa.jpg",
+    "hero_image_credit": {
+      "author": "Jakub Hałun",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Road_and_paddy_fields_in_Sa_Pa,_Vietnam,_20240126_1203_3590.jpg"
+    },
     "best_months": [
       9,
       10,
@@ -497,7 +545,13 @@
       "lng": 105.93
     },
     "radius_km": 15,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/ninh-binh.jpg",
+    "hero_image_credit": {
+      "author": "Jakub Hałun",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1447_5310.jpg"
+    },
     "best_months": [
       1,
       2,
@@ -536,7 +590,13 @@
       "lng": 107.5909
     },
     "radius_km": 12,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/hue.jpg",
+    "hero_image_credit": {
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hue_Vietnam_Citadel-of-Hu%E1%BA%BF-04.jpg"
+    },
     "best_months": [
       1,
       2,
@@ -573,7 +633,13 @@
       "lng": 109.1967
     },
     "radius_km": 15,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/nha-trang.jpg",
+    "hero_image_credit": {
+      "author": "Quangpraha",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nha-trang-3039566.jpg"
+    },
     "best_months": [
       2,
       3,
@@ -613,7 +679,13 @@
       "lng": 109.2196
     },
     "radius_km": 18,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/quy-nhon.jpg",
+    "hero_image_credit": {
+      "author": "Minh Khiem",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Quy_Nhon_-_29885896778.jpg"
+    },
     "best_months": [
       3,
       4,
@@ -652,7 +724,13 @@
       "lng": 108.25
     },
     "radius_km": 12,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/mui-ne.jpg",
+    "hero_image_credit": {
+      "author": "Monster4711",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RB_20231118_Mui_Ne_Vietnam_126.jpg"
+    },
     "best_months": [
       11,
       12,
@@ -691,7 +769,13 @@
       "lng": 106.28
     },
     "radius_km": 20,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/phong-nha.jpg",
+    "hero_image_credit": {
+      "author": "Andre Hospers",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dong_Hoi_Phong_Nha_grotten_(68776).jpg"
+    },
     "best_months": [
       3,
       4,
@@ -730,7 +814,13 @@
       "lng": 105.7469
     },
     "radius_km": 10,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/can-tho.jpg",
+    "hero_image_credit": {
+      "author": "Christophe95",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cai_Rang_Floating_Market_3.jpg"
+    },
     "best_months": [
       12,
       1,
@@ -768,7 +858,13 @@
       "lng": 107.0843
     },
     "radius_km": 8,
-    "hero_image_url": "",
+    "hero_image_url": "/images/destinations/vung-tau.jpg",
+    "hero_image_credit": {
+      "author": "Tuong Lam Photos",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vung_Tau,_Viet_Nam.jpg"
+    },
     "best_months": [
       11,
       12,

@@ -28,10 +28,7 @@ async function Trips({ params }: Props) {
   const dict = await getDictionary(lang);
   return (
     <>
-      <div className="flex flex-col gap-2">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">{dict.trips.title}</h1>
-        <p className="text-base text-muted-foreground">{dict.trips.subtitle}</p>
-      </div>
+      <h1 className="sr-only">{dict.trips.title}</h1>
       <MyTrips
         lang={lang}
         strings={dict.trips}

@@ -20,9 +20,7 @@
     "modeLabel": "Primary navigation"
   },
   "home": {
-    "eyebrow": "Vietnam Field Guide",
-    "title": "Where to this weekend?",
-    "subtitle": "Pick a destination to see places worth visiting, honest opening hours and typical daily budgets.",
+    "eyebrow": "Travel notebook",
     "searchLabel": "Find a destination",
     "searchPlaceholder": "For example: Da Nang, Hội An, sapa",
     "clearSearch": "Clear search",
@@ -195,10 +193,9 @@
     "retry": "Try again"
   },
   "footer": {
-    "tagline": "Curated places, honest opening hours and clear budgets across Vietnam.",
     "popularTitle": "Popular guides",
-    "regions": "North · Central · South Vietnam",
-    "data": "Place data includes content from Google Maps."
+    "data": "Place data includes content from Google Maps.",
+    "photoCredits": "Photo credits"
   },
   "plan": {
     "title": "Plan {name}",
@@ -387,8 +384,6 @@
       "title": "Estimated cost",
       "perPerson": "Per person",
       "total": "Whole group ({count} people)",
-      "contribution": "Suggested fund contribution: {amount} per person",
-      "contributionHint": "Usable as the group fund contribution (coming soon).",
       "categories": {
         "transport_intercity": "Getting there & back",
         "transport_local": "Getting around",
@@ -494,7 +489,6 @@
   },
   "trips": {
     "title": "My trips",
-    "subtitle": "Trips you created in this browser, trips on your Google account and group trips you joined.",
     "empty": "No trips yet.",
     "emptyCta": "Pick a destination",
     "days": "{days}D{nights}N",
@@ -1130,5 +1124,10 @@
       "goSettle": "Settle up",
       "uploading": "Reading the QR…"
     }
+  },
+  "credits": {
+    "title": "Photo credits",
+    "intro": "Destination photos come from Wikimedia Commons and are used under their authors' free licences (resized). Thank you to the photographers.",
+    "source": "Wikimedia Commons"
   }
 }

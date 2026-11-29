@@ -26,8 +26,6 @@ export function SiteFooter({ lang, dict }: SiteFooterProps) {
             <Link href={routes.home(lang)} className="w-fit rounded-lg focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none">
               <BrandWordmark brand={dict.brand} tagline={dict.brandTagline} compact />
             </Link>
-            <p className="max-w-[44ch] text-sm leading-relaxed text-muted-foreground">{dict.footer.tagline}</p>
-            <p className="font-mono text-xs tracking-wider uppercase text-muted-foreground/80">{dict.footer.regions}</p>
           </div>
 
           <div className="flex flex-col gap-3">
@@ -50,7 +48,12 @@ export function SiteFooter({ lang, dict }: SiteFooterProps) {
         </div>
 
         <div className="ticket-divider flex flex-col gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span>{dict.footer.data}</span>
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>{dict.footer.data}</span>
+            <Link href={routes.credits(lang)} className="underline-offset-2 hover:text-foreground hover:underline">
+              {dict.footer.photoCredits}
+            </Link>
+          </span>
           <div className="flex items-center gap-3">
             <ThemeToggle labels={dict.theme} />
           </div>

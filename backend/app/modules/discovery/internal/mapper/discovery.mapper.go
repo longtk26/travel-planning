@@ -34,6 +34,7 @@ func (m *DiscoveryMapper) DestinationModelToEntity(d *models.Destination) *entit
 		Bounds:             entity.GeoBounds{Low: entity.GeoPoint{Lat: d.BoundsLowLat, Lng: d.BoundsLowLng}, High: entity.GeoPoint{Lat: d.BoundsHighLat, Lng: d.BoundsHighLng}},
 		RadiusKm:           d.RadiusKm,
 		HeroImageURL:       d.HeroImageURL,
+		HeroImageCredit:    creditFromModel(d.HeroImageCredit),
 		BestMonths:         nonNil(d.BestMonths.Data),
 		TypicalWeather:     nonNil(d.TypicalWeather.Data),
 		TopAreas:           nonNil(d.TopAreas.Data),
@@ -67,6 +68,7 @@ func (m *DiscoveryMapper) DestinationEntityToModel(d *entity.Destination) models
 		BoundsHighLng:      d.Bounds.High.Lng,
 		RadiusKm:           d.RadiusKm,
 		HeroImageURL:       d.HeroImageURL,
+		HeroImageCredit:    creditToModel(d.HeroImageCredit),
 		BestMonths:         jsonb.Of(nonNil(d.BestMonths)),
 		TypicalWeather:     jsonb.Of(nonNil(d.TypicalWeather)),
 		TopAreas:           jsonb.Of(nonNil(d.TopAreas)),
@@ -90,6 +92,7 @@ func (m *DiscoveryMapper) DestinationSeedToEntity(s *dto.DestinationSeedDto) *en
 		Bounds:             s.Bounds,
 		RadiusKm:           s.RadiusKm,
 		HeroImageURL:       s.HeroImageURL,
+		HeroImageCredit:    s.HeroImageCredit,
 		BestMonths:         nonNil(s.BestMonths),
 		TypicalWeather:     nonNil(s.TypicalWeather),
 		TopAreas:           nonNil(s.TopAreas),
@@ -239,16 +242,17 @@ func (m *DiscoveryMapper) SnapshotEntityToModel(placeID string, s *entity.Google
 
 func (m *DiscoveryMapper) DestinationToCard(d *entity.Destination, lang entity.Lang) dto.DestinationCardDto {
 	return dto.DestinationCardDto{
-		ID:           d.ID,
-		Slug:         d.Slug,
-		SlugEn:       d.SlugEn,
-		Name:         d.Name.In(lang),
-		Tagline:      d.Tagline.In(lang),
-		Province:     d.Province,
-		HeroImageURL: d.HeroImageURL,
-		BestMonths:   nonNil(d.BestMonths),
-		Status:       string(d.Status),
-		PlaceCount:   d.PlaceCount,
+		ID:              d.ID,
+		Slug:            d.Slug,
+		SlugEn:          d.SlugEn,
+		Name:            d.Name.In(lang),
+		Tagline:         d.Tagline.In(lang),
+		Province:        d.Province,
+		HeroImageURL:    d.HeroImageURL,
+		HeroImageCredit: d.HeroImageCredit,
+		BestMonths:      nonNil(d.BestMonths),
+		Status:          string(d.Status),
+		PlaceCount:      d.PlaceCount,
 	}
 }
 
@@ -268,20 +272,21 @@ func (m *DiscoveryMapper) DestinationToOverview(d *entity.Destination, lang enti
 		canonical = d.SlugEn
 	}
 	return dto.DestinationOverviewDto{
-		ID:             d.ID,
-		Slug:           d.Slug,
-		SlugEn:         d.SlugEn,
-		Name:           d.Name.In(lang),
-		Tagline:        d.Tagline.In(lang),
-		Intro:          d.Intro.In(lang),
-		Province:       d.Province,
-		HeroImageURL:   d.HeroImageURL,
-		Center:         dto.GeoPointDto{Lat: d.Center.Lat, Lng: d.Center.Lng},
-		BestMonths:     nonNil(d.BestMonths),
-		TypicalWeather: weather,
-		TopAreas:       areas,
-		BudgetPerDay:   dto.BudgetDto{MinVnd: d.BudgetPerDayMinVnd, MaxVnd: d.BudgetPerDayMaxVnd},
-		TopPlaces:      nonNil(topPlaces),
+		ID:              d.ID,
+		Slug:            d.Slug,
+		SlugEn:          d.SlugEn,
+		Name:            d.Name.In(lang),
+		Tagline:         d.Tagline.In(lang),
+		Intro:           d.Intro.In(lang),
+		Province:        d.Province,
+		HeroImageURL:    d.HeroImageURL,
+		HeroImageCredit: d.HeroImageCredit,
+		Center:          dto.GeoPointDto{Lat: d.Center.Lat, Lng: d.Center.Lng},
+		BestMonths:      nonNil(d.BestMonths),
+		TypicalWeather:  weather,
+		TopAreas:        areas,
+		BudgetPerDay:    dto.BudgetDto{MinVnd: d.BudgetPerDayMinVnd, MaxVnd: d.BudgetPerDayMaxVnd},
+		TopPlaces:       nonNil(topPlaces),
 		Seo: dto.SeoDto{
 			Title:         d.Name.In(lang),
 			Description:   d.Tagline.In(lang),
@@ -412,4 +417,20 @@ func optional(s string) *string {
 		return nil
 	}
 	return &s
+}
+
+func creditFromModel(c *jsonb.JSONB[entity.ImageCredit]) *entity.ImageCredit {
+	if c == nil || c.Data.Author == "" {
+		return nil
+	}
+	credit := c.Data
+	return &credit
+}
+
+func creditToModel(c *entity.ImageCredit) *jsonb.JSONB[entity.ImageCredit] {
+	if c == nil {
+		return nil
+	}
+	v := jsonb.Of(*c)
+	return &v
 }

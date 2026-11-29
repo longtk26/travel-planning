@@ -166,6 +166,13 @@ current places without anyone seeding them by hand.
 
 ---
 
+## Destination photos (2026-11-29)
+
+- Hero photos come from **Wikimedia Commons** (free licences: CC BY, CC BY-SA, CC0), picked by hand per destination,
+  self-hosted in the frontend (`public/images/destinations/`) and credited on a photo-credits page linked from the
+  footer (`/nguon-anh`: author → file page, licence → licence deed). Google Places photos are not used for destinations: each view
+  is billable and they may not be stored. Without a photo, the drawn poster is shown.
+
 ## Deferred until Epic 8 (admin)
 
 Moved out of the P0 traveller-first pass because they need authenticated admin/editor roles:

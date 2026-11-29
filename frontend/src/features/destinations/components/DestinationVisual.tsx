@@ -11,8 +11,8 @@ type DestinationVisualProps = {
 };
 
 /**
- * Destination photograph when a curated hero image is set, or a bespoke Vietnamese field-guide
- * topographic poster derived from the destination's region and landscape motif.
+ * Destination photograph (self-hosted, from Wikimedia Commons; credited on the photo-credits page) when a hero image is set, or a
+ * bespoke field-guide topographic poster derived from the destination's region and landscape motif.
  */
 export function DestinationVisual({
   name,
@@ -24,15 +24,18 @@ export function DestinationVisual({
 }: DestinationVisualProps) {
   if (imageUrl) {
     return (
-      // Curated images come from arbitrary hosts; plain <img> avoids an allow-list for now.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={imageUrl}
-        alt={name}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        className={cn("size-full rounded-xl object-cover", className)}
-      />
+      <div className={cn("relative overflow-hidden rounded-xl bg-muted", className)}>
+        {/* Self-hosted photos in /public; plain <img> keeps them out of the optimiser's cache sizing for now. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={imageUrl}
+          alt={name}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+          className="absolute inset-0 size-full object-cover"
+        />
+      </div>
     );
   }
 
@@ -267,3 +270,4 @@ function MotifArtwork({ motif }: { motif: TDestinationMotif }) {
       );
   }
 }
+

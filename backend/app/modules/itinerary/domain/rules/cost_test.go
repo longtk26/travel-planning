@@ -40,9 +40,6 @@ func TestEstimateCost(t *testing.T) {
 	if other := line(CostOther); other.Total.Min != roundVnd(sub/10) {
 		t.Fatalf("other = 10%% buffer of %d, got %+v", sub, other)
 	}
-	if out.SuggestedContributionVnd%50_000 != 0 || out.SuggestedContributionVnd < out.PerPerson.Max {
-		t.Fatalf("contribution rounds the per-person max up to 50.000, got %d vs %d", out.SuggestedContributionVnd, out.PerPerson.Max)
-	}
 }
 
 func TestItemCostPrefersCuratedAndUserPrices(t *testing.T) {
