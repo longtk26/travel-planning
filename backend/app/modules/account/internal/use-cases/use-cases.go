@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"errors"
+	"slices"
 	"strings"
 	"time"
 
@@ -18,6 +19,7 @@ import (
 	accountout "github.com/longtk26/travel-planning/backend/app/modules/account/ports/out"
 	"github.com/longtk26/travel-planning/backend/configs"
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
+	"github.com/longtk26/travel-planning/backend/pkg/vntime"
 	"github.com/rs/zerolog"
 )
 
@@ -38,10 +40,14 @@ var (
 	_ accountin.IUserDirectory    = (*AccountUseCases)(nil)
 )
 
+// seenInterval is how often an active user's "last seen" is written.
+const seenInterval = 5 * time.Minute
+
 type Settings struct {
 	SessionMaxAge time.Duration
 	RotateAfter   time.Duration
 	RotationGrace time.Duration // the previous token keeps working this long after a rotation
+	AdminEmails   []string      // lower case
 }
 
 type AccountUseCases struct {
@@ -57,7 +63,7 @@ func NewAccountUseCases(users domain.IUserRepository, sessions domain.ISessionRe
 	cfg *configs.Config, logger zerolog.Logger) *AccountUseCases {
 	return &AccountUseCases{
 		users: users, sessions: sessions, google: google, logger: logger, now: time.Now,
-		settings: Settings{SessionMaxAge: cfg.Auth.SessionMaxAge, RotateAfter: cfg.Auth.SessionRotateAfter, RotationGrace: 2 * time.Minute},
+		settings: Settings{SessionMaxAge: cfg.Auth.SessionMaxAge, RotateAfter: cfg.Auth.SessionRotateAfter, RotationGrace: 2 * time.Minute, AdminEmails: cfg.Auth.AdminEmails},
 	}
 }
 
@@ -159,7 +165,15 @@ func (uc *AccountUseCases) Resolve(ctx context.Context, token string) (*middlewa
 	if err != nil {
 		return nil, "", err
 	}
-	p := &middlewares.Principal{UserID: user.ID, Email: user.Email, Name: user.Name, AvatarURL: user.AvatarURL}
+	p := &middlewares.Principal{
+		UserID: user.ID, Email: user.Email, Name: user.Name, AvatarURL: user.AvatarURL,
+		IsAdmin: slices.Contains(uc.settings.AdminEmails, strings.ToLower(user.Email)),
+	}
+	if user.LastSeenAt == nil || now.Sub(*user.LastSeenAt) >= seenInterval {
+		if err := uc.users.TouchSeen(ctx, user.ID, now, vntime.Today(now)); err != nil {
+			uc.logger.Warn().Err(err).Msg("recording activity failed")
+		}
+	}
 	rotated := ""
 	if s.TokenHash == hash && now.Sub(s.RotatedAt) >= uc.settings.RotateAfter {
 		next := randomToken(32)
@@ -176,7 +190,7 @@ func (uc *AccountUseCases) Resolve(ctx context.Context, token string) (*middlewa
 func (uc *AccountUseCases) Me(_ context.Context, p *middlewares.Principal) dto.MeDto {
 	out := dto.MeDto{GoogleEnabled: uc.google.Enabled()}
 	if p != nil {
-		out.User = &dto.UserDto{ID: p.UserID, Name: p.Name, Email: p.Email, AvatarURL: p.AvatarURL}
+		out.User = &dto.UserDto{ID: p.UserID, Name: p.Name, Email: p.Email, AvatarURL: p.AvatarURL, IsAdmin: p.IsAdmin}
 	}
 	return out
 }

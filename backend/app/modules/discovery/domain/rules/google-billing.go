@@ -17,3 +17,15 @@ func GoogleBillingDay(t time.Time) time.Time {
 	local := t.In(googleBillingLocation)
 	return time.Date(local.Year(), local.Month(), local.Day(), 0, 0, 0, 0, googleBillingLocation)
 }
+
+// NextGoogleBillingDay is when the daily budgets reset.
+func NextGoogleBillingDay(t time.Time) time.Time {
+	d := GoogleBillingDay(t)
+	return time.Date(d.Year(), d.Month(), d.Day()+1, 0, 0, 0, 0, googleBillingLocation)
+}
+
+// NextGoogleBillingMonth is when the monthly caps reset.
+func NextGoogleBillingMonth(t time.Time) time.Time {
+	d := GoogleBillingDay(t)
+	return time.Date(d.Year(), d.Month()+1, 1, 0, 0, 0, 0, googleBillingLocation)
+}

@@ -20,7 +20,11 @@ func ErrorMiddleware() gin.HandlerFunc {
 
 		var appErr *exceptions.AppError
 		if errors.As(err, &appErr) {
-			c.JSON(appErr.Status, gin.H{"message": appErr.Message, "code": appErr.Code})
+			body := gin.H{"message": appErr.Message, "code": appErr.Code}
+			if len(appErr.Details) > 0 {
+				body["details"] = appErr.Details
+			}
+			c.JSON(appErr.Status, body)
 			return
 		}
 

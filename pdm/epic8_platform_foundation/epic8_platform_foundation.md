@@ -41,6 +41,7 @@ Next.js (SSR for SEO pages), background worker for sync jobs, Redis for cache/qu
 - Role-based access: admin, editor (content only), support (read-only + user lookup).
 - Screens for Epics 1, 2 (templates), 3, 4 content; Google API usage dashboard; flagged-place queue.
 - Audit log of all admin changes.
+- Built so far: read-only monitoring, see E8-S9. The CMS screens, roles and audit log are not built.
 
 ### E8-S4 — Localisation (P0)
 
@@ -84,3 +85,33 @@ Next.js (SSR for SEO pages), background worker for sync jobs, Redis for cache/qu
 - Terms of Service and Privacy Policy pages (vi/en); consent captured at signup.
 - Clear statement that the app does not hold funds; money moves directly between users' bank accounts.
 - Google Maps attribution and ToS compliance checklist reviewed before launch.
+
+### E8-S9 — Admin monitoring (P0) ✅
+
+**As an** admin **I want** to see who uses the app, how much of Google's free allowance is used and whether the system is
+healthy **so that** we never pay by accident and notice problems before travellers tell us.
+
+**Acceptance criteria**
+- `/admin` (and `/en/admin`) opens only for the Google accounts in `ADMIN_EMAILS`; every admin endpoint checks it again.
+  Pages are read-only: nothing can be changed from them, so there is no audit log yet.
+- **Overview:** what needs attention (limits at 80 % or reached, Google failures, server errors, stuck or failed requested
+  destinations, Google data past 30 days, stale destinations, places to review), critical first; headline numbers.
+- **Google API:** every limit with its use, refusals and reset time; calls per day; what they were for; who caused them;
+  failures by code. Every attempt counts, **retries included**.
+- **Over a limit the app refuses to call Google and says so:** 429 with the reason and the reset time, shown to the
+  traveller for searching, asking for a new destination and retrying one. A new destination is refused when fewer than
+  its 7 calls are left, so nothing is created that cannot be filled. Names we know and cached searches keep working.
+- **Users:** totals, new and daily active users; a list searchable by name or email with last activity, sessions, trips,
+  groups, requested destinations and Google calls.
+- **Activity:** trips, groups, generated plans with the AI's tokens and cost, top destinations, requested destinations,
+  booking clicks. **System:** API requests and errors per day and route, data freshness, database size.
+- Built 2026-11-30: see `backend/README.md` (Admin monitoring).
+
+**Privacy (Decree 13/2023).** Recorded: last activity and active days per account (400 days), which account caused a
+Google call (90 days), request counts per route pattern (90 days). Never recorded: search text, IP addresses, pages or
+places opened, trip content, amounts, bank details; visitors who are not signed in are not tracked. Opening the user list
+is logged. Deleting an account deletes its activity and detaches its calls. The sign-in note says what is recorded; the
+privacy policy (E8-S8) must too.
+
+**Not built:** changing limits or pausing Google from the page (they are environment variables), email alerts (E8-S5),
+counting Maps Embed (free, called by the browser) or calls made outside the app (Cloud Console shows those).

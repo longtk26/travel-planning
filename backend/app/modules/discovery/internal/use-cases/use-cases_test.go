@@ -190,7 +190,7 @@ func TestPlacePhotoRespectsDailyBudget(t *testing.T) {
 
 	f.uc.settings.DailyCallBudget = 1 // already used by the first call
 	_, err = f.uc.GetPlacePhotoURL(ctx, id, 0, 0)
-	requireStatus(t, err, http.StatusServiceUnavailable)
+	requireStatus(t, err, http.StatusTooManyRequests)
 }
 
 // ---------- E1-S4 ----------

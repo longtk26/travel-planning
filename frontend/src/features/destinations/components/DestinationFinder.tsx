@@ -13,6 +13,7 @@ import type { TLocale } from "@/i18n/config";
 import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { ApiError } from "@/lib/api-client";
+import { googleLimitMessage, type TGoogleLimitStrings } from "@/lib/google-limit";
 import { cn } from "@/lib/utils";
 import { lookupDestination, requestDestination } from "../api/destinations-api";
 import { isAbroad, locationLabel, zoomForRadius } from "../format";
@@ -45,6 +46,8 @@ export type TFinderStrings = {
   chinaNote: string;
 };
 
+type DestinationFinderProps = { lang: TLocale; initialQuery: string; strings: TFinderStrings; googleLimit: TGoogleLimitStrings };
+
 type Target = "places" | "plan";
 
 /** Google is blocked in mainland China and knows few places there. */
@@ -69,7 +72,7 @@ function mapSrc(lang: TLocale, result: TDestinationLookup | null, selected: TDes
  * The homepage search ("where do you want to go?") with a map. Destinations in the notebook open directly; a place
  * that is not (looked up on Google by the API) can be prepared on request: places only, in about a minute.
  */
-export function DestinationFinder({ lang, initialQuery, strings: s }: { lang: TLocale; initialQuery: string; strings: TFinderStrings }) {
+export function DestinationFinder({ lang, initialQuery, strings: s, googleLimit }: DestinationFinderProps) {
   const router = useRouter();
   const { user, isLoading: meLoading } = useMe();
   const [query, setQuery] = useState(initialQuery);
@@ -154,7 +157,7 @@ export function DestinationFinder({ lang, initialQuery, strings: s }: { lang: TL
 
         <div aria-live="polite" className="flex flex-col gap-3">
           {!result && !lookup.isError && <p className="text-sm leading-relaxed text-muted-foreground">{s.hint}</p>}
-          {lookup.isError && <p className="text-sm text-destructive">{s.error}</p>}
+          {lookup.isError && <p className="text-sm text-destructive">{googleLimitMessage(lookup.error, lang, googleLimit) ?? s.error}</p>}
 
           {result && result.destinations.length > 0 && (
             <ul className="flex flex-col gap-2">
@@ -237,7 +240,8 @@ export function DestinationFinder({ lang, initialQuery, strings: s }: { lang: TL
               )}
               {request.isError && (
                 <p className="text-sm text-destructive">
-                  {requestError?.code === "REQUEST_CAP" ? s.capReached : requestError?.code === "REQUEST_LIMIT" ? s.userLimit : s.error}
+                  {googleLimitMessage(requestError, lang, googleLimit) ??
+                    (requestError?.code === "REQUEST_CAP" ? s.capReached : requestError?.code === "REQUEST_LIMIT" ? s.userLimit : s.error)}
                 </p>
               )}
             </div>

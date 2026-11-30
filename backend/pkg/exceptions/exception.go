@@ -35,6 +35,8 @@ type AppError struct {
 	Status  int    `json:"status"`
 	Code    string `json:"code"`
 	Err     error  `json:"-"`
+	// Details is extra data for the client (e.g. when a limit resets); sent as "details" when not empty.
+	Details map[string]any `json:"details,omitempty"`
 }
 
 func NewException(status int, code string, message string, err error) *AppError {

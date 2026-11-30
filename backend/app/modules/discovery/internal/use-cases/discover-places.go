@@ -10,6 +10,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/rules"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
+	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	"github.com/longtk26/travel-planning/backend/pkg/textnorm"
 	"github.com/longtk26/travel-planning/backend/pkg/timezone"
@@ -23,6 +24,7 @@ import (
 //   - Discovered places get their Google name/address refreshed on every run (30-day cache rule).
 //   - Stops cleanly when the Text Search monthly cap or daily budget is reached.
 func (uc *DiscoveryUseCases) DiscoverPlaces(ctx context.Context, destinationSlug string, force bool) (dto.DiscoveryResultDto, error) {
+	ctx = discoveryin.WithGooglePurpose(ctx, discoveryin.PurposeDiscovery)
 	result := dto.DiscoveryResultDto{Destinations: []dto.DestinationDiscoveryDto{}}
 	if !uc.google.Enabled() {
 		return result, discoveryout.ErrNotConfigured
@@ -77,17 +79,25 @@ func (uc *DiscoveryUseCases) discoverDestination(ctx context.Context, d *entity.
 	seen := map[string]bool{}
 	zones := map[string]int{}
 	for _, q := range rules.DiscoveryQueries {
-		if err := uc.reserveGoogleCall(ctx, discoveryout.SKUTextSearchEnterprise); err != nil {
-			if isQuotaReached(err) {
-				result.StoppedByQuota = err.Error()
-				uc.logger.Error().Err(err).Str("alert", "google_places_quota").Str("destination", d.Slug).
-					Msg("ALERT: Google Places usage limit reached, discovery stopped to avoid charges")
-				return true, nil
-			}
+		var found []discoveryout.PlaceDetails
+		called := false
+		err := uc.googleCall(ctx, discoveryout.SKUTextSearchEnterprise, func(ctx context.Context) (err error) {
+			called = true
+			found, err = uc.google.SearchText(ctx, q.Text(d), searchArea(d), uc.settings.DiscoveryResultsPerQuery)
+			return err
+		})
+		if called {
+			result.GoogleCalls++
+		}
+		if isGoogleLimit(err) {
+			result.StoppedByQuota = err.Error()
+			uc.logger.Error().Err(err).Str("alert", "google_places_quota").Str("destination", d.Slug).
+				Msg("ALERT: Google Places usage limit reached, discovery stopped to avoid charges")
+			return true, nil
+		}
+		if err != nil && !called {
 			return false, err
 		}
-		found, err := uc.google.SearchText(ctx, q.Text(d), searchArea(d), uc.settings.DiscoveryResultsPerQuery)
-		result.GoogleCalls++
 		if err != nil {
 			uc.logger.Warn().Err(err).Str("destination", d.Slug).Str("query", q.Query).Msg("Discovery search failed")
 			continue

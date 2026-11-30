@@ -8,6 +8,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/rules"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
+	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 )
 
@@ -20,6 +21,7 @@ import (
 //
 // Safe to re-run: every write is an upsert or delete.
 func (uc *DiscoveryUseCases) SyncGoogleSnapshots(ctx context.Context) (dto.SyncResultDto, error) {
+	ctx = discoveryin.WithGooglePurpose(ctx, discoveryin.PurposeSync)
 	var result dto.SyncResultDto
 	now := uc.now()
 	affected := map[string]struct{}{}
@@ -67,19 +69,26 @@ func (uc *DiscoveryUseCases) refreshDueSnapshots(ctx context.Context, result *dt
 		}
 		p := &due[i]
 
-		if err := uc.reserveGoogleCall(ctx, discoveryout.SKUPlaceDetailsEnterprise); err != nil {
-			if isQuotaReached(err) {
-				result.StoppedByQuota = err.Error()
-				uc.logger.Error().Err(err).Str("alert", "google_places_quota").Int("remaining_due", len(due)-i).
-					Msg("ALERT: Google Places usage limit reached, sync stopped to avoid charges")
-				return nil
-			}
+		var details *discoveryout.PlaceDetails
+		called := false
+		err := uc.googleCall(ctx, discoveryout.SKUPlaceDetailsEnterprise, func(ctx context.Context) (err error) {
+			called = true
+			details, err = uc.google.GetPlaceDetails(ctx, *p.GooglePlaceID)
+			return err
+		})
+		if called {
+			result.Checked++
+			result.GoogleCalls++
+		}
+		if isGoogleLimit(err) {
+			result.StoppedByQuota = err.Error()
+			uc.logger.Error().Err(err).Str("alert", "google_places_quota").Int("remaining_due", len(due)-i).
+				Msg("ALERT: Google Places usage limit reached, sync stopped to avoid charges")
+			return nil
+		}
+		if err != nil && !called {
 			return err
 		}
-
-		result.Checked++
-		details, err := uc.google.GetPlaceDetails(ctx, *p.GooglePlaceID)
-		result.GoogleCalls++
 
 		switch {
 		case errors.Is(err, discoveryout.ErrPlaceNotFound):

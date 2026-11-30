@@ -73,7 +73,7 @@ async function Overview({ params, searchParams }: { params: Params; searchParams
     return (
       <Container className="pt-8 sm:pt-12">
         <RememberDestination slug={slug} />
-        <PreparingDestination lang={lang} overview={overview} then={then} strings={dict.destination.requested} />
+        <PreparingDestination lang={lang} overview={overview} then={then} strings={dict.destination.requested} googleLimit={dict.googleLimit} />
       </Container>
     );
   }

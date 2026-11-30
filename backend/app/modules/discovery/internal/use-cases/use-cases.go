@@ -184,23 +184,6 @@ func (uc *DiscoveryUseCases) placeCards(d *entity.Destination, places []entity.P
 	return cards
 }
 
-// reserveGoogleCall must succeed before every Google call. It counts the call up front, so a failed
-// call still counts (conservative), and refuses once the daily budget or the SKU's monthly cap is hit.
-func (uc *DiscoveryUseCases) reserveGoogleCall(ctx context.Context, sku discoveryout.SKU) error {
-	daily := uc.settings.DailyCallBudget
-	if sku == discoveryout.SKUGeocoding {
-		daily = uc.settings.DailyGeocodingBudget
-	}
-	return uc.usage.TryReserve(ctx, rules.GoogleBillingDay(uc.now()), string(sku), domain.GoogleUsageLimits{
-		DailyCallBudget: daily,
-		MonthlyCap:      uc.settings.MonthlyCaps[sku],
-	})
-}
-
-func isQuotaReached(err error) bool {
-	return errors.Is(err, domain.ErrDailyBudgetReached) || errors.Is(err, domain.ErrMonthlyFreeCapReached)
-}
-
 func (uc *DiscoveryUseCases) snapshotFromDetails(d *discoveryout.PlaceDetails) *entity.GoogleSnapshot {
 	now := uc.now()
 	return &entity.GoogleSnapshot{

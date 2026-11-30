@@ -284,7 +284,36 @@ func (f *fakePlaces) FlagForReview(_ context.Context, placeID, reason string) er
 }
 
 type fakeUsage struct {
-	calls map[string]int // "YYYY-MM-DD|sku" → calls
+	calls   map[string]int // "YYYY-MM-DD|sku" → calls
+	refused map[string]int // same key
+	log     []entity.GoogleCall
+}
+
+func (f *fakeUsage) CountRefusal(_ context.Context, day time.Time, sku string) error {
+	if f.refused == nil {
+		f.refused = map[string]int{}
+	}
+	f.refused[day.Format("2006-01-02")+"|"+sku]++
+	return nil
+}
+
+func (f *fakeUsage) LogCall(_ context.Context, c *entity.GoogleCall) error {
+	f.log = append(f.log, *c)
+	return nil
+}
+
+func (f *fakeUsage) PurgeCalls(context.Context, time.Time) error { return nil }
+
+func (f *fakeUsage) History(context.Context, time.Time, time.Time) ([]domain.GoogleDayUsage, error) {
+	return nil, nil
+}
+
+func (f *fakeUsage) CallGroups(context.Context, time.Time) ([]domain.GoogleCallGroup, error) {
+	return nil, nil
+}
+
+func (f *fakeUsage) Failures(context.Context, time.Time, int) ([]domain.GoogleFailure, error) {
+	return nil, nil
 }
 
 func (f *fakeUsage) TryReserve(ctx context.Context, day time.Time, sku string, limits domain.GoogleUsageLimits) error {
@@ -343,6 +372,7 @@ type fakeGoogle struct {
 	businesses map[string][]discoveryout.BusinessDetails
 	areas      []discoveryout.SearchArea // of the Text Searches, in order
 	calls      int
+	err        error
 }
 
 func (f *fakeGoogle) Enabled() bool { return f.enabled }
@@ -350,7 +380,7 @@ func (f *fakeGoogle) Enabled() bool { return f.enabled }
 func (f *fakeGoogle) SearchText(_ context.Context, query string, area discoveryout.SearchArea, _ int) ([]discoveryout.PlaceDetails, error) {
 	f.calls++
 	f.areas = append(f.areas, area)
-	return f.search[query], nil
+	return f.search[query], f.err
 }
 
 func (f *fakeGoogle) SearchBusinesses(_ context.Context, query string, _ discoveryout.SearchArea, _ int) ([]discoveryout.BusinessDetails, error) {
@@ -368,7 +398,7 @@ func (f *fakeGoogle) GetPlaceDetails(_ context.Context, id string) (*discoveryou
 
 func (f *fakeGoogle) GetPhotoURI(_ context.Context, name string, _ int) (string, error) {
 	f.calls++
-	return "https://photos.example/" + name, nil
+	return "https://photos.example/" + name, f.err
 }
 
 // Destinations on request.
@@ -550,13 +580,21 @@ type fakeGeocoder struct {
 	byQuery map[string]*discoveryout.GeocodeResult
 	byPlace map[string]*discoveryout.GeocodeResult
 	calls   int
+	err     error
+	retries int // how often an adapter would retry: each one asks the gate
 }
 
 func (g *fakeGeocoder) Enabled() bool { return g.enabled }
 
-func (g *fakeGeocoder) Geocode(_ context.Context, q string) (*discoveryout.GeocodeResult, error) {
+func (g *fakeGeocoder) Geocode(ctx context.Context, q string) (*discoveryout.GeocodeResult, error) {
 	g.calls++
-	return g.byQuery[q], nil
+	for range g.retries {
+		if err := discoveryout.AllowRetry(ctx); err != nil {
+			return nil, fmt.Errorf("not retried: %w", err)
+		}
+		g.calls++
+	}
+	return g.byQuery[q], g.err
 }
 
 func (g *fakeGeocoder) GeocodePlace(_ context.Context, id string) (*discoveryout.GeocodeResult, error) {

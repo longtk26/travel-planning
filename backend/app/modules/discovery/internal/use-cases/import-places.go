@@ -10,6 +10,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/rules"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
+	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	"github.com/longtk26/travel-planning/backend/pkg/textnorm"
 )
@@ -142,30 +143,34 @@ func (imp *placeImport) resolveGoogle(ctx context.Context, place *entity.Place, 
 	if imp.exhausted[sku] {
 		return nil, nil
 	}
-	if err := imp.uc.reserveGoogleCall(ctx, sku); err != nil {
-		if isQuotaReached(err) {
-			imp.exhausted[sku] = true
-			imp.warn("line %d: %v; rows needing %s are imported with curated data only", row.Line, err, sku)
-			return nil, nil
-		}
-		return nil, err
-	}
-
 	var details *discoveryout.PlaceDetails
-	var err error
-	if place.GooglePlaceID != nil {
-		details, err = imp.uc.google.GetPlaceDetails(ctx, *place.GooglePlaceID)
-	} else {
-		var results []discoveryout.PlaceDetails
-		results, err = imp.uc.google.SearchText(ctx, row.Query, searchArea(imp.destination), 5)
+	called := false
+	err := imp.uc.googleCall(discoveryin.WithGooglePurpose(ctx, discoveryin.PurposeImport), sku, func(ctx context.Context) (err error) {
+		called = true
+		if place.GooglePlaceID != nil {
+			details, err = imp.uc.google.GetPlaceDetails(ctx, *place.GooglePlaceID)
+			return err
+		}
+		results, err := imp.uc.google.SearchText(ctx, row.Query, searchArea(imp.destination), 5)
 		if err == nil && len(results) == 0 {
-			err = discoveryout.ErrPlaceNotFound
+			return discoveryout.ErrPlaceNotFound
 		}
 		if err == nil {
 			details = &results[0]
 		}
+		return err
+	})
+	if called {
+		imp.result.GoogleCalls++
 	}
-	imp.result.GoogleCalls++
+	if isGoogleLimit(err) {
+		imp.exhausted[sku] = true
+		imp.warn("line %d: %v; rows needing %s are imported with curated data only", row.Line, err, sku)
+		return nil, nil
+	}
+	if err != nil && !called {
+		return nil, err
+	}
 
 	switch {
 	case err == nil:

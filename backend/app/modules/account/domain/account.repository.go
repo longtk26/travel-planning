@@ -16,6 +16,8 @@ type IUserRepository interface {
 	FindByID(ctx context.Context, id string) (*entity.User, error)
 	// FindByEmail matches case-insensitively; ErrNotFound when no account has it.
 	FindByEmail(ctx context.Context, email string) (*entity.User, error)
+	// TouchSeen records that the user is using the app: when, and on which day (Vietnam time).
+	TouchSeen(ctx context.Context, userID string, at, day time.Time) error
 }
 
 type ISessionRepository interface {

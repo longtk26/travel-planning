@@ -15,7 +15,20 @@ import (
 
 var t0 = time.Date(2026, 12, 1, 10, 0, 0, 0, time.UTC)
 
-type fakeUsers struct{ bySub map[string]*entity.User }
+type fakeUsers struct {
+	bySub map[string]*entity.User
+	seen  []time.Time // days passed to TouchSeen
+}
+
+func (f *fakeUsers) TouchSeen(_ context.Context, id string, at, day time.Time) error {
+	for _, u := range f.bySub {
+		if u.ID == id {
+			u.LastSeenAt = &at
+		}
+	}
+	f.seen = append(f.seen, day)
+	return nil
+}
 
 func (f *fakeUsers) UpsertGoogle(_ context.Context, id entity.Identity, _ time.Time) (*entity.User, error) {
 	if u, ok := f.bySub[id.Sub]; ok {
@@ -198,5 +211,37 @@ func TestSafeNext(t *testing.T) {
 		if got := SafeNext(in); got != want {
 			t.Errorf("SafeNext(%q) = %q, want %q", in, got, want)
 		}
+	}
+}
+
+func TestAdminsAreTheListedEmails(t *testing.T) {
+	for email, want := range map[string]bool{"Boss@Example.com": true, "boss@example.com.evil.test": false, "other@example.com": false, "": false} {
+		g := &fakeGoogle{enabled: true, id: entity.Identity{Sub: "1", Email: email, EmailVerified: true}}
+		uc, _ := newUC(g)
+		if p, _, _ := uc.Resolve(context.Background(), signIn(t, uc, g, "/")); p == nil || p.IsAdmin {
+			t.Fatalf("%q: nobody is an admin without a list: %+v", email, p)
+		}
+		uc.settings.AdminEmails = []string{"boss@example.com"}
+		p, _, err := uc.Resolve(context.Background(), signIn(t, uc, g, "/"))
+		if err != nil || p.IsAdmin != want || uc.Me(context.Background(), p).User.IsAdmin != want {
+			t.Fatalf("%q: admin = %v, want %v (%v)", email, p.IsAdmin, want, err)
+		}
+	}
+}
+
+func TestSeenIsRecordedEveryFewMinutesWithTheVietnameseDay(t *testing.T) {
+	g := &fakeGoogle{enabled: true, id: entity.Identity{Sub: "1", Email: "a@example.com", EmailVerified: true}}
+	uc, _ := newUC(g)
+	users := uc.users.(*fakeUsers)
+	token := signIn(t, uc, g, "/")
+	start := time.Date(2026, 12, 1, 16, 58, 0, 0, time.UTC) // 23:58 in Vietnam
+	for _, after := range []time.Duration{0, time.Minute, 4 * time.Minute, 5 * time.Minute, 6 * time.Minute} {
+		uc.now = func() time.Time { return start.Add(after) }
+		if p, _, err := uc.Resolve(context.Background(), token); p == nil || err != nil {
+			t.Fatalf("resolve: %v %v", p, err)
+		}
+	}
+	if len(users.seen) != 2 || users.seen[0].Format("01-02") != "12-01" || users.seen[1].Format("01-02") != "12-02" {
+		t.Fatalf("seen = %v", users.seen)
 	}
 }

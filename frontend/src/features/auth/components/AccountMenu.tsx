@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogIn, LogOut, Route } from "lucide-react";
+import { ChartColumn, LogIn, LogOut, Route } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -105,6 +105,14 @@ export function AccountMenu({ lang, strings: s }: AccountMenuProps) {
             {s.myTrips}
           </Link>
         </DropdownMenuItem>
+        {user.is_admin && (
+          <DropdownMenuItem asChild>
+            <Link href={routes.admin(lang)}>
+              <ChartColumn />
+              {s.admin}
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onSelect={() => void onSignOut()}>
           <LogOut />
           {s.signOut}

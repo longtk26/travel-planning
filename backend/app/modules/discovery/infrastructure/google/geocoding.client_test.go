@@ -2,11 +2,15 @@ package google
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	"github.com/longtk26/travel-planning/backend/configs"
 )
 
@@ -58,5 +62,35 @@ func TestGeocodeSearchesEverywhereButPrefersVietnam(t *testing.T) {
 	}
 	if res.CountryCode != "" {
 		t.Fatalf("only ISO codes are kept: %q", res.CountryCode)
+	}
+}
+
+// The key travels in the URL, and Go's HTTP errors print the URL.
+func TestGeocodingErrorsNeverContainTheKeyOrTheQuery(t *testing.T) {
+	slow := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-r.Context().Done():
+		case <-time.After(time.Second):
+		}
+	}))
+	defer slow.Close()
+	closed := httptest.NewServer(http.NotFoundHandler())
+	closed.Close()
+	broken := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { panic(http.ErrAbortHandler) }))
+	defer broken.Close()
+	denied := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"status":"OVER_QUERY_LIMIT"}`))
+	}))
+	defer denied.Close()
+	for url, want := range map[string]string{slow.URL: "TIMEOUT", closed.URL: "NETWORK", broken.URL: "NETWORK", denied.URL: "OVER_QUERY_LIMIT"} {
+		c := NewGeocodingClient(&configs.Config{GooglePlaces: configs.GooglePlacesConfig{APIKey: "s3cr3t-key", GeocodingBaseURL: url, Timeout: 50 * time.Millisecond}})
+		_, err := c.Geocode(context.Background(), "private place")
+		var ge *out.GoogleError
+		if !errors.As(err, &ge) || ge.Code != want || ge.Limited != (want == "OVER_QUERY_LIMIT") {
+			t.Fatalf("%v, want %s", err, want)
+		}
+		if msg := fmt.Sprintf("%v %+v", err, ge); strings.Contains(msg, "s3cr3t") || strings.Contains(msg, "private") {
+			t.Fatalf("leaks: %s", msg)
+		}
 	}
 }

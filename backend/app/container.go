@@ -3,6 +3,7 @@ package app
 import (
 	"github.com/longtk26/travel-planning/backend/app/modules/accommodation"
 	"github.com/longtk26/travel-planning/backend/app/modules/account"
+	"github.com/longtk26/travel-planning/backend/app/modules/admin"
 	"github.com/longtk26/travel-planning/backend/app/modules/database"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery"
 	"github.com/longtk26/travel-planning/backend/app/modules/itinerary"
@@ -25,6 +26,7 @@ func coreOptions() fx.Option {
 		transport.NewTransportModule(),
 		accommodation.NewAccommodationModule(),
 		itinerary.NewItineraryModule(),
+		admin.NewAdminModule(),
 		fx.NopLogger,
 	)
 }
@@ -33,9 +35,9 @@ func BuildContainer() *fx.App {
 	return fx.New(
 		coreOptions(),
 		fx.Provide(NewHTTPServer),
+		fx.Invoke(admin.StartRecorder), // before the server: stopped after it, so the last requests are saved
 		fx.Invoke(RunHTTPServer),
 		fx.Invoke(discovery.StartPreparer), // destinations on request, prepared in the background
-
 	)
 }
 

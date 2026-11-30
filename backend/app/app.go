@@ -26,8 +26,9 @@ func (a *App) Run() {
 	a.fxApp.Run()
 }
 
-func NewGinEngine(sessions middlewares.SessionResolver, config *configs.Config) *gin.Engine {
+func NewGinEngine(sessions middlewares.SessionResolver, recorder middlewares.RequestRecorder, config *configs.Config) *gin.Engine {
 	gin := gin.Default()
+	gin.Use(middlewares.RequestStats(recorder)) // first: it must see every other middleware's answer
 	gin.Use(middlewares.ErrorMiddleware())
 	gin.Use(middlewares.RateLimitMiddleware())
 	gin.Use(middlewares.Session(sessions, middlewares.SessionCookieSettings{

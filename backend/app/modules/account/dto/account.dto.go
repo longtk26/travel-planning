@@ -5,6 +5,7 @@ type UserDto struct {
 	Name      string `json:"name"`
 	Email     string `json:"email"`
 	AvatarURL string `json:"avatar_url"`
+	IsAdmin   bool   `json:"is_admin"` // only shows the menu: every admin endpoint checks it again
 }
 
 // MeDto: user is null when signed out; google_enabled tells the UI whether sign-in can work at all.

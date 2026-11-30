@@ -16,6 +16,8 @@ function prefix(lang: TLocale): string {
   return lang === defaultLocale ? "" : `/${lang}`;
 }
 
+export type TAdminSection = "overview" | "google" | "users" | "activity" | "system";
+
 /** Public (visible) URLs. The proxy maps them onto the internal `app/[lang]/...` tree. */
 export const routes = {
   home: (lang: TLocale) => prefix(lang) || "/",
@@ -36,6 +38,7 @@ export const routes = {
   tripCosts: (lang: TLocale, tripId: string) => `${prefix(lang)}/${tripsSegment[lang]}/${tripId}/${costsSegment[lang]}`,
   join: (lang: TLocale, code: string) => `${prefix(lang)}/${joinSegment[lang]}/${code}`,
   trips: (lang: TLocale) => `${prefix(lang)}/${tripsSegment[lang]}`,
+  admin: (lang: TLocale, section: TAdminSection = "overview") => `${prefix(lang)}/admin${section === "overview" ? "" : `/${section}`}`,
   credits: (lang: TLocale) => `${prefix(lang)}/${creditsSegment[lang]}`,
   trip: (lang: TLocale, tripId: string, query = "") =>
     `${prefix(lang)}/${tripsSegment[lang]}/${tripId}${query ? `?${query}` : ""}`,

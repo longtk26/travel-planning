@@ -3,6 +3,7 @@ package google
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -81,15 +82,15 @@ func (c *GeocodingClient) get(ctx context.Context, params url.Values) (*out.Geoc
 	}
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("geocoding: %w", err)
+		return nil, out.NetworkError(err)
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBytes))
 	if err != nil {
-		return nil, err
+		return nil, out.NetworkError(err)
 	}
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("geocoding: HTTP %d", resp.StatusCode)
+		return nil, &out.GoogleError{Code: fmt.Sprintf("HTTP_%d", resp.StatusCode), Limited: resp.StatusCode == http.StatusTooManyRequests}
 	}
 	return parseGeocode(body)
 }
@@ -104,7 +105,11 @@ func parseGeocode(body []byte) (*out.GeocodeResult, error) {
 	case "ZERO_RESULTS", "NOT_FOUND":
 		return nil, nil
 	default: // OVER_QUERY_LIMIT, REQUEST_DENIED (e.g. API not enabled for the key), INVALID_REQUEST…
-		return nil, fmt.Errorf("geocoding: %s %s", r.Status, r.ErrorMessage)
+		return nil, &out.GoogleError{
+			Code:    r.Status,
+			Limited: r.Status == "OVER_QUERY_LIMIT" || r.Status == "OVER_DAILY_LIMIT",
+			Err:     errors.New(r.ErrorMessage),
+		}
 	}
 	if len(r.Results) == 0 {
 		return nil, nil

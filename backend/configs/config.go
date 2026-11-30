@@ -3,6 +3,7 @@ package configs
 import (
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/joho/godotenv"
@@ -63,6 +64,7 @@ func LoadConfig() *Config {
 			GoogleClientSecret: getEnv("GOOGLE_OAUTH_CLIENT_SECRET", ""),
 			AppBaseURL:         getEnv("APP_BASE_URL", "http://localhost:3000"),
 			SessionMaxAge:      time.Duration(getEnvInt("SESSION_MAX_AGE_DAYS", 30)) * day,
+			AdminEmails:        getEnvList("ADMIN_EMAILS"),
 			SessionRotateAfter: time.Duration(getEnvInt("SESSION_ROTATE_HOURS", 24)) * time.Hour,
 			CookieSecure:       getEnv("ENV", "development") != "development",
 		},
@@ -111,6 +113,17 @@ func getEnv(key string, fallback string) string {
 	}
 
 	return value
+}
+
+// getEnvList reads a comma-separated list, trimmed and in lower case.
+func getEnvList(key string) []string {
+	var out []string
+	for _, v := range strings.Split(os.Getenv(key), ",") {
+		if v = strings.ToLower(strings.TrimSpace(v)); v != "" {
+			out = append(out, v)
+		}
+	}
+	return out
 }
 
 func getEnvInt(key string, fallback int) int {

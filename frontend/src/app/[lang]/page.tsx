@@ -59,7 +59,7 @@ async function HomeContent({
         </div>
 
         {/* "Where do you want to go?": search + map; places outside the notebook can be prepared on request */}
-        <DestinationFinder lang={lang} initialQuery={initialQuery} strings={dict.home.finder} />
+        <DestinationFinder lang={lang} initialQuery={initialQuery} strings={dict.home.finder} googleLimit={dict.googleLimit} />
 
         {/* Signed in: the way back to places found with the finder, which are not in the grid below */}
         <MyDestinations

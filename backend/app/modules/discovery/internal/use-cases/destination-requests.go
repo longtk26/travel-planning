@@ -11,6 +11,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/rules"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
+	discoveryin "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/in"
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
 	"github.com/longtk26/travel-planning/backend/pkg/textnorm"
@@ -65,9 +66,9 @@ func (uc *DiscoveryUseCases) LookupDestination(ctx context.Context, q, lang stri
 
 	area, err := uc.geocode(ctx, key, q)
 	switch {
-	case isQuotaReached(err):
-		out.MapSearch = false
-		return out, nil
+	case isGoogleLimit(err):
+		uc.logger.Warn().Err(err).Msg("Search refused: Google Maps limit reached")
+		return out, uc.googleLimitError(err)
 	case err != nil:
 		uc.logger.Warn().Err(err).Msg("Geocoding failed")
 		out.MapSearch = false
@@ -115,10 +116,11 @@ func (uc *DiscoveryUseCases) geocode(ctx context.Context, key, query string) (*e
 	if !errors.Is(err, domain.ErrNotFound) {
 		return nil, err
 	}
-	if err := uc.reserveGoogleCall(ctx, discoveryout.SKUGeocoding); err != nil {
-		return nil, err
-	}
-	res, err := uc.geocoder.Geocode(ctx, query)
+	var res *discoveryout.GeocodeResult
+	err = uc.googleCall(discoveryin.WithGooglePurpose(ctx, discoveryin.PurposeLookup), discoveryout.SKUGeocoding, func(ctx context.Context) (err error) {
+		res, err = uc.geocoder.Geocode(ctx, query)
+		return err
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -192,6 +194,11 @@ func (uc *DiscoveryUseCases) RequestDestination(ctx context.Context, userID stri
 		return dto.RequestDestinationResultDto{}, errUserRequestLimit
 	}
 
+	// Preparing needs Text Search calls: refuse now rather than create a destination that cannot be filled.
+	if err := uc.requireGoogleRoom(ctx, discoveryout.SKUTextSearchEnterprise, len(rules.DiscoveryQueries)); err != nil {
+		return dto.RequestDestinationResultDto{}, err
+	}
+
 	d, err := uc.newRequestedDestination(ctx, area)
 	if err != nil {
 		return dto.RequestDestinationResultDto{}, err
@@ -245,6 +252,9 @@ func (uc *DiscoveryUseCases) requestResult(ctx context.Context, userID string, d
 		return out, exceptions.ErrInternalServerError("Failed to load the request", err)
 	}
 	if requeue && req.PrepState == entity.PrepFailed {
+		if err := uc.requireGoogleRoom(ctx, discoveryout.SKUTextSearchEnterprise, len(rules.DiscoveryQueries)); err != nil {
+			return out, err
+		}
 		req.PrepState, req.PrepError = entity.PrepQueued, ""
 		if err := uc.destinations.UpdateRequest(ctx, req); err != nil {
 			return out, exceptions.ErrInternalServerError("Failed to queue the destination", err)
@@ -280,7 +290,7 @@ func (uc *DiscoveryUseCases) PrepareDestinations(ctx context.Context) (bool, err
 	}
 	refresh := req.PrepState == entity.PrepReady // a ready destination being re-discovered stays usable meanwhile
 	row, result := dto.DestinationDiscoveryDto{Slug: d.Slug}, dto.DiscoveryResultDto{}
-	stopped, err := uc.discoverDestination(ctx, d, &row, &result)
+	stopped, err := uc.discoverDestination(discoveryin.WithGooglePurpose(ctx, discoveryin.PurposeRequested), d, &row, &result)
 	switch {
 	case refresh:
 		// Keep it ready whatever happens; the next pass retries a quota stop.
@@ -313,11 +323,15 @@ func (uc *DiscoveryUseCases) refreshGeometry(ctx context.Context, now time.Time)
 	}
 	for i := range due {
 		req := &due[i]
-		if err := uc.reserveGoogleCall(ctx, discoveryout.SKUGeocoding); err != nil {
-			uc.logger.Warn().Err(err).Msg("Geocoding budget reached: coordinates refresh postponed")
+		var res *discoveryout.GeocodeResult
+		err := uc.googleCall(discoveryin.WithGooglePurpose(ctx, discoveryin.PurposeGeometry), discoveryout.SKUGeocoding, func(ctx context.Context) (err error) {
+			res, err = uc.geocoder.GeocodePlace(ctx, req.GooglePlaceID)
+			return err
+		})
+		if isGoogleLimit(err) {
+			uc.logger.Warn().Err(err).Msg("Geocoding limit reached: coordinates refresh postponed")
 			return
 		}
-		res, err := uc.geocoder.GeocodePlace(ctx, req.GooglePlaceID)
 		if err != nil || res == nil {
 			uc.logger.Warn().Err(err).Str("destination", req.DestinationID).Msg("Failed to refresh coordinates")
 			continue

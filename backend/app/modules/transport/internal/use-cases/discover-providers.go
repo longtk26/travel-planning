@@ -85,7 +85,7 @@ func (uc *TransportUseCases) discoverDestination(ctx context.Context, d discover
 	var keep []found
 	seen := map[string]bool{}
 	for _, q := range rules.ProviderQueries {
-		results, err := uc.search.SearchBusinesses(ctx, d.ID, q.Query+" "+d.NameVi, uc.settings.ResultsPerQuery)
+		results, err := uc.search.SearchBusinesses(discoveryin.WithGooglePurpose(ctx, discoveryin.PurposeProviders), d.ID, q.Query+" "+d.NameVi, uc.settings.ResultsPerQuery)
 		switch {
 		case errors.Is(err, discoveryin.ErrGoogleDisabled):
 			row.Status = "disabled"

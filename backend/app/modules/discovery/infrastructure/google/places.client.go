@@ -153,18 +153,16 @@ func (c *PlacesClient) GetPhotoURI(ctx context.Context, photoName string, maxWid
 		return "", err
 	}
 	if resp.PhotoURI == "" {
-		return "", errors.New("google places: empty photoUri")
+		return "", &out.GoogleError{Code: "EMPTY_RESPONSE", Err: errors.New("no photoUri")}
 	}
 	return resp.PhotoURI, nil
 }
 
-type apiError struct {
-	Status int
-	Body   string
-}
-
-func (e *apiError) Error() string {
-	return fmt.Sprintf("google places: HTTP %d: %s", e.Status, e.Body)
+func apiError(status int, body []byte) error {
+	return &out.GoogleError{
+		Code: fmt.Sprintf("HTTP_%d", status), Limited: status == http.StatusTooManyRequests,
+		Err: errors.New(truncate(string(body), 300)),
+	}
 }
 
 func (c *PlacesClient) do(ctx context.Context, method, endpoint, fieldMask string, body, dst any) error {
@@ -181,6 +179,10 @@ func (c *PlacesClient) do(ctx context.Context, method, endpoint, fieldMask strin
 		if attempt > 0 {
 			delay := c.backoffBase << (attempt - 1)
 			delay += time.Duration(rand.Int64N(int64(delay)/2 + 1)) // jitter
+			// Every attempt counts against our limits, so a retry is reserved like a first call.
+			if err := out.AllowRetry(ctx); err != nil {
+				return fmt.Errorf("not retried: %w", err)
+			}
 			c.logger.Warn().Err(lastErr).Int("attempt", attempt).Dur("delay", delay).Msg("Retrying Google Places request")
 			select {
 			case <-ctx.Done():
@@ -220,12 +222,12 @@ func (c *PlacesClient) attempt(ctx context.Context, method, endpoint, fieldMask 
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return ctx.Err() == nil, err
+		return ctx.Err() == nil, out.NetworkError(err)
 	}
 	defer resp.Body.Close()
 	data, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBytes))
 	if err != nil {
-		return true, err
+		return true, out.NetworkError(err)
 	}
 
 	switch {
@@ -234,9 +236,9 @@ func (c *PlacesClient) attempt(ctx context.Context, method, endpoint, fieldMask 
 	case resp.StatusCode == http.StatusNotFound:
 		return false, out.ErrPlaceNotFound
 	case resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500:
-		return true, &apiError{Status: resp.StatusCode, Body: truncate(string(data), 300)}
+		return true, apiError(resp.StatusCode, data)
 	default:
-		return false, &apiError{Status: resp.StatusCode, Body: truncate(string(data), 300)}
+		return false, apiError(resp.StatusCode, data)
 	}
 }
 

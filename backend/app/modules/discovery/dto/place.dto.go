@@ -1,5 +1,7 @@
 package dto
 
+import "time"
+
 type ListPlacesQueryDto struct {
 	Lang     string   `form:"lang" binding:"omitempty,oneof=vi en"`
 	Q        string   `form:"q" binding:"max=100"` // name search, diacritic-insensitive
@@ -167,17 +169,61 @@ type SyncResultDto struct {
 }
 
 type GoogleSKUUsageDto struct {
-	SKU        string `json:"sku"`
-	MonthCalls int    `json:"month_calls"`
-	MonthlyCap int    `json:"monthly_cap"` // 0 = no cap
-	Remaining  *int   `json:"remaining"`   // nil when uncapped
-	TodayCalls int    `json:"today_calls"`
+	SKU          string `json:"sku"`
+	MonthCalls   int    `json:"month_calls"`
+	MonthlyCap   int    `json:"monthly_cap"` // 0 = no cap
+	Remaining    *int   `json:"remaining"`   // nil when uncapped
+	TodayCalls   int    `json:"today_calls"`
+	MonthRefused int    `json:"month_refused"` // calls not made because a limit was reached
+	TodayRefused int    `json:"today_refused"`
+	// BlockedBy is the limit that refuses calls right now: "monthly", "daily" or "".
+	BlockedBy string `json:"blocked_by"`
+}
+
+// GoogleDailyBudgetDto: SKUs of one family ("places", "geocoding") share a daily budget.
+type GoogleDailyBudgetDto struct {
+	Family string `json:"family"`
+	Calls  int    `json:"calls"`
+	Budget int    `json:"budget"` // 0 = no limit
 }
 
 type GoogleUsageReportDto struct {
-	BillingMonth    string              `json:"billing_month"` // YYYY-MM, Google billing timezone (Pacific)
-	BillingDay      string              `json:"billing_day"`
-	DailyCallBudget int                 `json:"daily_call_budget"`
-	TodayCalls      int                 `json:"today_calls"`
-	SKUs            []GoogleSKUUsageDto `json:"skus"`
+	BillingMonth  string                 `json:"billing_month"` // YYYY-MM, Google billing timezone (Pacific)
+	BillingDay    string                 `json:"billing_day"`
+	DayResetsAt   time.Time              `json:"day_resets_at"`
+	MonthResetsAt time.Time              `json:"month_resets_at"`
+	Enabled       bool                   `json:"enabled"` // an API key is configured
+	SKUs          []GoogleSKUUsageDto    `json:"skus"`
+	DailyBudgets  []GoogleDailyBudgetDto `json:"daily_budgets"`
+}
+
+type GoogleDayDto struct {
+	Day     string `json:"day"`
+	SKU     string `json:"sku"`
+	Calls   int    `json:"calls"`
+	Refused int    `json:"refused"`
+}
+
+type GoogleCallGroupDto struct {
+	Purpose string `json:"purpose"`
+	SKU     string `json:"sku"`
+	Calls   int    `json:"calls"`
+	Failed  int    `json:"failed"`
+	AvgMs   int    `json:"avg_ms"`
+}
+
+type GoogleFailureDto struct {
+	SKU       string    `json:"sku"`
+	Purpose   string    `json:"purpose"`
+	Outcome   string    `json:"outcome"`
+	ErrorCode string    `json:"error_code"`
+	Count     int       `json:"count"`
+	LastAt    time.Time `json:"last_at"`
+}
+
+// GoogleActivityDto is the detail behind the report: history, what the calls were for, and what failed.
+type GoogleActivityDto struct {
+	History  []GoogleDayDto       `json:"history"`
+	Purposes []GoogleCallGroupDto `json:"purposes"` // this billing month
+	Failures []GoogleFailureDto   `json:"failures"` // last 7 days
 }

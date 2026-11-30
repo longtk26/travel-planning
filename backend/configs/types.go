@@ -88,6 +88,8 @@ type AuthConfig struct {
 	SessionMaxAge      time.Duration // sliding: renewed when the session token rotates
 	SessionRotateAfter time.Duration // a session token older than this is replaced on the next request
 	CookieSecure       bool
+	// AdminEmails are the Google accounts (lower case) that may open the admin pages. Empty = nobody.
+	AdminEmails []string
 }
 
 type Config struct {

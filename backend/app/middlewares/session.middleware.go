@@ -20,6 +20,7 @@ type Principal struct {
 	Email     string
 	Name      string
 	AvatarURL string
+	IsAdmin   bool // listed in ADMIN_EMAILS
 }
 
 // SessionResolver turns a session token into the signed-in user. When the token was due for rotation it returns
@@ -87,5 +88,22 @@ func RequireUser() gin.HandlerFunc {
 			return
 		}
 		c.Next()
+	}
+}
+
+// RequireAdmin rejects everyone but the accounts listed in ADMIN_EMAILS (401 signed out, 403 otherwise).
+func RequireAdmin() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		p, ok := CurrentUser(c)
+		switch {
+		case !ok:
+			_ = c.Error(exceptions.ErrUnauthorized("Sign in with Google to continue", nil))
+			c.Abort()
+		case !p.IsAdmin:
+			_ = c.Error(exceptions.ErrForbidden("Admins only", nil))
+			c.Abort()
+		default:
+			c.Next()
+		}
 	}
 }

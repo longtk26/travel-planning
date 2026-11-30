@@ -184,6 +184,29 @@ amount and the memo `DIDAU <code> <name>`), `payments`, `payouts` (members only)
 balances at once so a transfer is not suggested twice. Bank details expire 30 days after the trip (at least a week
 after they were added) and are deleted as soon as the group is settled.
 
+## Admin monitoring (E8-S9)
+
+Read-only reports for the Google accounts in `ADMIN_EMAILS` (comma-separated, read at startup; empty = nobody). Every
+route is under `/api/v1/admin`, whose group requires an admin (401 signed out, 403 otherwise; `no-store`). `GET
+/api/v1/auth/me` adds `user.is_admin`, only to show the menu.
+
+| Endpoint | Notes |
+|---|---|
+| `GET /admin/overview` | Alerts (critical first, rules in `admin/domain/rules/alerts.go`), headline numbers, Google limits |
+| `GET /admin/google?days=7\|30\|90` | Limits per SKU and per day with refusals and reset times, calls per billing day, purposes, who caused calls, failures by code |
+| `GET /admin/users?q=&sort=last_seen\|created\|trips\|google&days=&page=&page_size=` | Stats, new and active users per day (Vietnam time), the list. Who opened it is logged |
+| `GET /admin/activity?days=` | Trips, plans with LLM tokens and cost, top destinations, requested destinations, booking clicks |
+| `GET /admin/system?days=` | Requests and errors per day and route, data freshness, database size |
+
+The admin module's `ReportRepository` reads every module's tables: it is a read model, it never writes, and no other
+module may use it. Tracking: `users.last_seen_at` (at most every 5 minutes) and `user_active_days` (400 days),
+`google_api_calls` (90 days), `google_api_usage.refused`, `api_request_stats` (per hour, method, route pattern and
+status; 90 days; counted in memory, saved every 15 s and on shutdown). No search text, IP address or real path is stored.
+
+**Over a limit** the API answers 429 with `code` `GOOGLE_DAILY_LIMIT` or `GOOGLE_MONTHLY_LIMIT` and
+`details.reset_at`, or `GOOGLE_LIMIT` (no time) when Google itself refuses: for the lookup, for photos, and for asking
+for (or retrying) a destination, which needs room for its 7 calls. Background jobs stop instead, as before.
+
 ## Google Places rules baked into the code
 
 - Only `google_place_id` is stored permanently. Other Google content lives in `place_google_snapshots` with
@@ -196,8 +219,10 @@ after they were added) and are deleted as soon as the group is settled.
   (Postgres advisory lock, so concurrent requests cannot overshoot) and refuses once
   `GOOGLE_PLACES_MONTHLY_CAP_*` (default 950, per SKU) or `GOOGLE_PLACES_DAILY_CALL_BUDGET` is reached. Days and
   months follow Google's billing timezone (Pacific Time). When refused: the sync stops and logs `ALERT`, the import
-  falls back to curated data for rows needing that SKU, and the photo endpoint returns 503.
-  Check usage with `make usage`. Calls made outside the app (Cloud Console tests, other projects using the same
+  falls back to curated data for rows needing that SKU, and travellers get a 429 (see Admin monitoring).
+  `googleCall` (`internal/use-cases/google-calls.go`) is the only way to call Google: it reserves the first attempt and
+  every retry, and logs the call. Errors are `GoogleError` codes without the URL (Geocoding's contains the key).
+  Check usage with `make usage` or on `/admin`. Calls made outside the app (Cloud Console tests, other projects using the same
   billing account) are not counted, which is what the 50-call margin is for.
 - Ranking: Bayesian weighted rating per destination + category (`domain/rules/ranking.go`), adjusted by
   `editorial_boost`. Places under `RANKING_MIN_REVIEW_COUNT` reviews are not eligible for recommendations unless boosted;

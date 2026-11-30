@@ -13,6 +13,7 @@ type User struct {
 	Locale      string
 	CreatedAt   time.Time
 	LastLoginAt *time.Time
+	LastSeenAt  *time.Time
 }
 
 // Session is a signed-in browser. Only the token's hash is stored; the token rotates and the previous one stays valid

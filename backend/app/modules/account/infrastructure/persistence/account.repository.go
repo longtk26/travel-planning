@@ -24,7 +24,7 @@ func conn(ctx context.Context, db *gorm.DB) *gorm.DB {
 
 func userEntity(r *models.User) *entity.User {
 	return &entity.User{ID: r.ID, GoogleSub: r.GoogleSub, Email: r.Email, Name: r.Name, AvatarURL: r.AvatarURL,
-		Locale: r.Locale, CreatedAt: r.CreatedAt, LastLoginAt: r.LastLoginAt}
+		Locale: r.Locale, CreatedAt: r.CreatedAt, LastLoginAt: r.LastLoginAt, LastSeenAt: r.LastSeenAt}
 }
 
 type UserRepository struct{ db *gorm.DB }
@@ -65,6 +65,13 @@ func (r *UserRepository) FindByEmail(ctx context.Context, email string) (*entity
 		return nil, err
 	}
 	return userEntity(&row), nil
+}
+
+func (r *UserRepository) TouchSeen(ctx context.Context, userID string, at, day time.Time) error {
+	return conn(ctx, r.db).Exec(`
+		WITH seen AS (UPDATE users SET last_seen_at = ? WHERE id = ? RETURNING id)
+		INSERT INTO user_active_days (user_id, day) SELECT id, ?::date FROM seen ON CONFLICT DO NOTHING`,
+		at, userID, day.Format("2006-01-02")).Error
 }
 
 type SessionRepository struct{ db *gorm.DB }

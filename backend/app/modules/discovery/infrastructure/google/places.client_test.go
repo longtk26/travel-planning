@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"sync/atomic"
@@ -163,5 +164,36 @@ func TestDisabledWithoutAPIKey(t *testing.T) {
 	}
 	if _, err := c.GetPlaceDetails(context.Background(), "x"); !errors.Is(err, out.ErrNotConfigured) {
 		t.Fatalf("err = %v", err)
+	}
+}
+
+func TestRetriesAskTheGateFirst(t *testing.T) {
+	var calls atomic.Int32
+	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		w.WriteHeader(http.StatusServiceUnavailable)
+	})
+	limit := errors.New("limit")
+	asked := 0
+	_, err := c.GetPlaceDetails(out.WithRetryGate(context.Background(), func() error {
+		asked++
+		if asked == 2 {
+			return limit
+		}
+		return nil
+	}), "x")
+	if !errors.Is(err, limit) || calls.Load() != 2 || asked != 2 {
+		t.Fatalf("err = %v after %d calls, asked %d times", err, calls.Load(), asked)
+	}
+}
+
+func TestGoogleErrorsAreShortCodes(t *testing.T) {
+	for status, limited := range map[int]bool{403: false, 429: true, 500: false} {
+		c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(status) })
+		_, err := c.GetPlaceDetails(context.Background(), "x")
+		var ge *out.GoogleError
+		if !errors.As(err, &ge) || ge.Code != fmt.Sprintf("HTTP_%d", status) || ge.Limited != limited {
+			t.Errorf("%d: %v", status, err)
+		}
 	}
 }

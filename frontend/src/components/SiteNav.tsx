@@ -8,10 +8,12 @@ import { routes } from "@/i18n/routes";
 import { cn } from "@/lib/utils";
 
 type TMode = "explore" | "trips";
+type TCurrentMode = TMode | "admin"; // the admin pages are neither
 
-function detectMode(pathname: string): TMode {
+function detectMode(pathname: string): TCurrentMode {
   const segments = pathname.split("/").filter(Boolean);
   const first = segments[0] === "en" || segments[0] === "vi" ? segments[1] : segments[0];
+  if (first === "admin") return "admin";
   return first === "chuyen-di" || first === "trips" ? "trips" : "explore";
 }
 

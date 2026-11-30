@@ -9,6 +9,7 @@ import type { TLocale } from "@/i18n/config";
 import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { apiGet } from "@/lib/api-client";
+import { googleLimitMessage, type TGoogleLimitStrings } from "@/lib/google-limit";
 import { requestDestination } from "../api/destinations-api";
 import { locationLabel } from "../format";
 import type { TDestinationOverview, TPrepState } from "../types";
@@ -29,6 +30,7 @@ type PreparingDestinationProps = {
   overview: TDestinationOverview;
   then: "places" | "plan" | null;
   strings: TPreparingStrings;
+  googleLimit: TGoogleLimitStrings;
 };
 
 const POLL_MS = 4000;
@@ -37,11 +39,12 @@ const POLL_MS = 4000;
  * A destination requested by a traveller while the API prepares it in the background (about a minute): polls, then
  * goes on to the page they asked for (places or planning), or shows the destination once ready.
  */
-export function PreparingDestination({ lang, overview, then, strings: s }: PreparingDestinationProps) {
+export function PreparingDestination({ lang, overview, then, strings: s, googleLimit }: PreparingDestinationProps) {
   const router = useRouter();
   const slug = overview.seo.canonical_slug;
   const [state, setState] = useState<TPrepState>(overview.prep_state);
   const [error, setError] = useState(overview.prep_error ?? "");
+  const [limit, setLimit] = useState<string | null>(null);
   const [retrying, setRetrying] = useState(false);
 
   useEffect(() => {
@@ -72,7 +75,9 @@ export function PreparingDestination({ lang, overview, then, strings: s }: Prepa
       const r = await requestDestination(overview.place_id, lang);
       setState(r.prep_state);
       setError("");
-    } catch {
+      setLimit(null);
+    } catch (e) {
+      setLimit(googleLimitMessage(e, lang, googleLimit));
       setError("error");
     } finally {
       setRetrying(false);
@@ -80,7 +85,7 @@ export function PreparingDestination({ lang, overview, then, strings: s }: Prepa
   }
 
   const failed = state === "failed";
-  const message = error === "quota" ? s.failedQuota : error === "no_places" ? s.failedNoPlaces : s.failedError;
+  const message = limit ? limit : error === "quota" ? s.failedQuota : error === "no_places" ? s.failedNoPlaces : s.failedError;
 
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">

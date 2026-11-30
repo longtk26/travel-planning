@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"time"
+
+	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 )
 
 var (
@@ -21,6 +23,35 @@ type GoogleSKUUsage struct {
 	SKU        string
 	MonthCalls int
 	DayCalls   int
+	// Refused: calls the app did not make because a limit was reached.
+	MonthRefused int
+	DayRefused   int
+}
+
+// GoogleDayUsage is one SKU on one billing day.
+type GoogleDayUsage struct {
+	Day     string // YYYY-MM-DD, Google billing timezone
+	SKU     string
+	Calls   int
+	Refused int
+}
+
+// GoogleCallGroup summarises the logged calls of one purpose and SKU.
+type GoogleCallGroup struct {
+	Purpose string
+	SKU     string
+	Calls   int // attempts, retries included
+	Failed  int // operations that ended in an error
+	AvgMs   int
+}
+
+type GoogleFailure struct {
+	SKU       string
+	Purpose   string
+	Outcome   string
+	ErrorCode string
+	Count     int
+	LastAt    time.Time
 }
 
 // IGoogleUsageRepository counts Google API calls per billing day (Pacific Time) and SKU.
@@ -31,4 +62,14 @@ type IGoogleUsageRepository interface {
 	TryReserve(ctx context.Context, billingDay time.Time, sku string, limits GoogleUsageLimits) error
 	// MonthUsage returns per-SKU calls for billingDay's month and for billingDay itself.
 	MonthUsage(ctx context.Context, billingDay time.Time) ([]GoogleSKUUsage, error)
+	// CountRefusal counts a call that was not made because a limit was reached.
+	CountRefusal(ctx context.Context, billingDay time.Time, sku string) error
+	// LogCall records a call that was made (kept 90 days).
+	LogCall(ctx context.Context, call *entity.GoogleCall) error
+	PurgeCalls(ctx context.Context, before time.Time) error
+	// History returns the usage per billing day and SKU, from and to included.
+	History(ctx context.Context, from, to time.Time) ([]GoogleDayUsage, error)
+	CallGroups(ctx context.Context, since time.Time) ([]GoogleCallGroup, error)
+	// Failures groups the failed calls by SKU, purpose and code, latest first.
+	Failures(ctx context.Context, since time.Time, limit int) ([]GoogleFailure, error)
 }

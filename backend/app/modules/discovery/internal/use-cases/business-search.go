@@ -40,13 +40,14 @@ func (uc *DiscoveryUseCases) SearchBusinesses(ctx context.Context, destinationID
 	if err != nil {
 		return nil, err
 	}
-	if err := uc.reserveGoogleCall(ctx, discoveryout.SKUTextSearchEnterprise); err != nil {
-		if isQuotaReached(err) {
-			return nil, errors.Join(discoveryin.ErrGoogleQuota, err)
-		}
-		return nil, err
+	var found []discoveryout.BusinessDetails
+	err = uc.googleCall(ctx, discoveryout.SKUTextSearchEnterprise, func(ctx context.Context) (err error) {
+		found, err = uc.google.SearchBusinesses(ctx, query, searchArea(d), maxResults)
+		return err
+	})
+	if isGoogleLimit(err) {
+		return nil, errors.Join(discoveryin.ErrGoogleQuota, err)
 	}
-	found, err := uc.google.SearchBusinesses(ctx, query, searchArea(d), maxResults)
 	if err != nil {
 		return nil, err
 	}

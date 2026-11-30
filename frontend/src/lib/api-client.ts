@@ -8,12 +8,15 @@ export class ApiError extends Error {
   readonly status: number;
   /** The API's error code (e.g. REQUEST_CAP), when it sends one. */
   readonly code: string;
+  /** Extra data the API sends with some errors (e.g. when a limit resets). */
+  readonly details: Record<string, unknown>;
 
-  constructor(status: number, message: string, code = "") {
+  constructor(status: number, message: string, code = "", details: Record<string, unknown> = {}) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
 
@@ -24,14 +27,16 @@ function baseUrl(): string {
 async function toApiError(response: Response): Promise<ApiError> {
   let message = response.statusText;
   let code = "";
+  let details: Record<string, unknown> = {};
   try {
-    const body: { message?: string; code?: string; errors?: { field: string; message: string }[] } = await response.json();
+    const body: { message?: string; code?: string; details?: Record<string, unknown>; errors?: { field: string; message: string }[] } = await response.json();
     message = body.message ?? body.errors?.map((e) => `${e.field}: ${e.message}`).join("; ") ?? message;
     code = body.code ?? "";
+    details = body.details ?? {};
   } catch {
     // Non-JSON error body: keep the status text.
   }
-  return new ApiError(response.status, message, code);
+  return new ApiError(response.status, message, code, details);
 }
 
 export async function apiGet<TData>(path: string, signal?: AbortSignal): Promise<TData> {
