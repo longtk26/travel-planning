@@ -17,7 +17,7 @@ export type TExplorerStrings = {
   bestTime: string;
   noResultsHint: string;
   explore: string;
-  allDestinations: string;
+  moreDestinations: string;
   placeCount: string;
   placesUpdating: string;
   featuredLabel: string;
@@ -130,11 +130,15 @@ export function DestinationExplorer({ lang, initialItems, currentMonth, strings 
           )}
 
           {rest.length > 0 && (
-            <section aria-labelledby="all-destinations" className="flex flex-col gap-5">
+            <section
+              aria-labelledby={showEditorialHero ? "more-destinations" : undefined}
+              aria-label={showEditorialHero ? undefined : filterChips.find((c) => c.value === quickFilter)?.label}
+              className="flex flex-col gap-5"
+            >
               {showEditorialHero && (
                 <div className="flex items-baseline justify-between gap-4 border-t border-border pt-8">
-                  <h2 id="all-destinations" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                    {strings.allDestinations}
+                  <h2 id="more-destinations" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                    {strings.moreDestinations}
                   </h2>
                   <span className="font-mono text-xs text-muted-foreground tabular-nums">
                     {formatNumber(lang, rest.length)}

@@ -80,7 +80,7 @@ async function HomeContent({
           bestTime: dict.home.bestTime,
           noResultsHint: dict.home.noResultsHint,
           explore: dict.home.explore,
-          allDestinations: dict.home.allDestinations,
+          moreDestinations: dict.home.moreDestinations,
           placeCount: dict.home.placeCount,
           placesUpdating: dict.home.placesUpdating,
           featuredLabel: dict.home.featuredLabel,
