@@ -40,6 +40,16 @@
     "featuredLabel": "Gợi ý nổi bật",
     "seasonCardTitle": "Lý tưởng trong {month}",
     "seasonCardSubtitle": "{count} điểm đến đang vào mùa thời tiết đẹp nhất lúc này.",
+    "mine": {
+      "title": "Điểm đến của bạn",
+      "preparing": "Đang chuẩn bị…",
+      "failed": "Chưa chuẩn bị được",
+      "forget": "Bỏ {name} khỏi danh sách",
+      "forgotten": "Đã bỏ {name} khỏi danh sách của bạn.",
+      "forgetError": "Chưa bỏ được {name}, hãy thử lại.",
+      "undo": "Hoàn tác",
+      "undoError": "Chưa hoàn tác được, hãy thử lại."
+    },
     "finder": {
       "title": "Bạn muốn đi đâu?",
       "label": "Tìm điểm đến",

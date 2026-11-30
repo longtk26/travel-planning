@@ -97,3 +97,33 @@ func (p *DiscoveryPresenter) RequestDestination(c *gin.Context) {
 	}
 	c.JSON(http.StatusAccepted, data)
 }
+
+func (p *DiscoveryPresenter) ListMyDestinations(c *gin.Context) {
+	query, _ := pkg.GetQuery[dto.LangQueryDto](c)
+	user, _ := middlewares.CurrentUser(c) // RequireUser guarantees one
+	data, err := p.uc.ListMyDestinations(c.Request.Context(), user.UserID, query.Lang)
+	if err != nil {
+		_ = c.Error(err)
+		return
+	}
+	c.Header("Cache-Control", "private, no-store")
+	c.JSON(http.StatusOK, data)
+}
+
+func (p *DiscoveryPresenter) OpenMyDestination(c *gin.Context) {
+	user, _ := middlewares.CurrentUser(c)
+	if err := p.uc.OpenMyDestination(c.Request.Context(), user.UserID, c.Param("slug")); err != nil {
+		_ = c.Error(err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"ok": true})
+}
+
+func (p *DiscoveryPresenter) ForgetMyDestination(c *gin.Context) {
+	user, _ := middlewares.CurrentUser(c)
+	if err := p.uc.ForgetMyDestination(c.Request.Context(), user.UserID, c.Param("slug")); err != nil {
+		_ = c.Error(err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"ok": true})
+}

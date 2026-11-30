@@ -44,6 +44,14 @@ func (dr *DiscoveryRouter) Register(router *gin.Engine) {
 			middlewares.ValidateRequestBody[dto.RequestDestinationDto](),
 			dr.presenter.RequestDestination,
 		)
+		// "Điểm đến của bạn": the requested destinations this traveller asked for or opened.
+		v1.GET("/my-destinations",
+			middlewares.RequireUser(),
+			middlewares.ValidateQueryParams[dto.LangQueryDto](),
+			dr.presenter.ListMyDestinations,
+		)
+		v1.PUT("/my-destinations/:slug", middlewares.RequireUser(), dr.presenter.OpenMyDestination)
+		v1.DELETE("/my-destinations/:slug", middlewares.RequireUser(), dr.presenter.ForgetMyDestination)
 		v1.GET("/places/:id",
 			middlewares.ValidateQueryParams[dto.LangQueryDto](),
 			dr.presenter.GetPlace,

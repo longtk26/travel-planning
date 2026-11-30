@@ -5,6 +5,7 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { DestinationExplorer, DestinationExplorerSkeleton } from "@/features/destinations/components/DestinationExplorer";
 import { DestinationFinder } from "@/features/destinations/components/DestinationFinder";
+import { MyDestinations } from "@/features/destinations/components/MyDestinations";
 import { fetchDestinations } from "@/features/destinations/api/destinations-api";
 import type { TDestinationCard } from "@/features/destinations/types";
 import type { TLocale } from "@/i18n/config";
@@ -59,6 +60,14 @@ async function HomeContent({
 
         {/* "Where do you want to go?": search + map; places outside the notebook can be prepared on request */}
         <DestinationFinder lang={lang} initialQuery={initialQuery} strings={dict.home.finder} />
+
+        {/* Signed in: the way back to places found with the finder, which are not in the grid below */}
+        <MyDestinations
+          lang={lang}
+          strings={dict.home.mine}
+          placeCount={dict.home.placeCount}
+          placesUpdating={dict.home.placesUpdating}
+        />
 
         {/* Seasonal field-guide ticket card */}
         {inSeason.length > 0 && (

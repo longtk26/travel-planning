@@ -123,6 +123,16 @@ type RequestDestinationResultDto struct {
 	PrepState string `json:"prep_state"`
 }
 
+// MyDestinationDto is a requested destination the signed-in traveller asked for or opened.
+type MyDestinationDto struct {
+	DestinationCardDto
+	PrepState string `json:"prep_state"` // queued | running | ready | failed
+}
+
+type MyDestinationsDto struct {
+	Items []MyDestinationDto `json:"items"`
+}
+
 // DestinationSeedDto is one entry of seeds/destinations.json.
 type DestinationSeedDto struct {
 	Slug            string                   `json:"slug"`

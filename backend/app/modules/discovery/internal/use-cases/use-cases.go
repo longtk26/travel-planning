@@ -36,6 +36,10 @@ type IDiscoveryUseCases interface {
 	// Destinations on request.
 	LookupDestination(ctx context.Context, q, lang string) (dto.DestinationLookupDto, error)
 	RequestDestination(ctx context.Context, userID string, in dto.RequestDestinationDto) (dto.RequestDestinationResultDto, error)
+	// The signed-in traveller's own list of requested destinations.
+	ListMyDestinations(ctx context.Context, userID, lang string) (dto.MyDestinationsDto, error)
+	OpenMyDestination(ctx context.Context, userID, slug string) error
+	ForgetMyDestination(ctx context.Context, userID, slug string) error
 }
 
 var (

@@ -160,7 +160,7 @@ func (uc *DiscoveryUseCases) RequestDestination(ctx context.Context, userID stri
 		if err != nil {
 			return dto.RequestDestinationResultDto{}, exceptions.ErrInternalServerError("Failed to load the destination", err)
 		}
-		return uc.requestResult(ctx, d, true)
+		return uc.requestResult(ctx, userID, d, true)
 	} else if !errors.Is(err, domain.ErrNotFound) {
 		return dto.RequestDestinationResultDto{}, exceptions.ErrInternalServerError("Failed to load the request", err)
 	}
@@ -178,7 +178,7 @@ func (uc *DiscoveryUseCases) RequestDestination(ctx context.Context, userID stri
 	if d, err := uc.destinationForArea(ctx, area); err != nil {
 		return dto.RequestDestinationResultDto{}, exceptions.ErrInternalServerError("Failed to match destinations", err)
 	} else if d != nil {
-		return uc.requestResult(ctx, d, true)
+		return uc.requestResult(ctx, userID, d, true)
 	}
 
 	if n, err := uc.destinations.CountRequestsSince(ctx, monthStart(now)); err != nil {
@@ -204,12 +204,13 @@ func (uc *DiscoveryUseCases) RequestDestination(ctx context.Context, userID stri
 		// Two travellers asking at the same moment: the other request won the unique place id.
 		if existing, findErr := uc.destinations.FindRequestByPlace(ctx, area.GooglePlaceID); findErr == nil {
 			if d, findErr := uc.destinations.FindByID(ctx, existing.DestinationID); findErr == nil {
-				return uc.requestResult(ctx, d, false)
+				return uc.requestResult(ctx, userID, d, false)
 			}
 		}
 		return dto.RequestDestinationResultDto{}, exceptions.ErrInternalServerError("Failed to create the destination", err)
 	}
 	uc.logger.Info().Str("destination", d.Slug).Str("user", userID).Msg("Destination requested")
+	uc.rememberRequested(ctx, userID, d)
 	return dto.RequestDestinationResultDto{Slug: d.Slug, SlugEn: d.SlugEn, PrepState: string(entity.PrepQueued)}, nil
 }
 
@@ -234,7 +235,7 @@ func (uc *DiscoveryUseCases) newRequestedDestination(ctx context.Context, area *
 }
 
 // requestResult reports an existing destination; a failed requested one is queued again when asked for.
-func (uc *DiscoveryUseCases) requestResult(ctx context.Context, d *entity.Destination, requeue bool) (dto.RequestDestinationResultDto, error) {
+func (uc *DiscoveryUseCases) requestResult(ctx context.Context, userID string, d *entity.Destination, requeue bool) (dto.RequestDestinationResultDto, error) {
 	out := dto.RequestDestinationResultDto{Slug: d.Slug, SlugEn: d.SlugEn, PrepState: string(entity.PrepReady)}
 	if !d.IsRequested() {
 		return out, nil
@@ -249,6 +250,7 @@ func (uc *DiscoveryUseCases) requestResult(ctx context.Context, d *entity.Destin
 			return out, exceptions.ErrInternalServerError("Failed to queue the destination", err)
 		}
 	}
+	uc.rememberRequested(ctx, userID, d)
 	out.PrepState = string(req.PrepState)
 	return out, nil
 }

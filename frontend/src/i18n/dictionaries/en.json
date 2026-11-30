@@ -40,6 +40,16 @@
     "featuredLabel": "Featured guide",
     "seasonCardTitle": "Ideal in {month}",
     "seasonCardSubtitle": "{count} destinations are in their best weather window right now.",
+    "mine": {
+      "title": "Your destinations",
+      "preparing": "Preparing…",
+      "failed": "Couldn't be prepared",
+      "forget": "Remove {name} from your list",
+      "forgotten": "{name} is off your list.",
+      "forgetError": "Couldn't remove {name}, please try again.",
+      "undo": "Undo",
+      "undoError": "Couldn't undo, please try again."
+    },
     "finder": {
       "title": "Where do you want to go?",
       "label": "Find a destination",

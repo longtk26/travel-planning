@@ -68,6 +68,15 @@ type DestinationRequest struct {
 
 func (DestinationRequest) TableName() string { return "destination_requests" }
 
+// UserDestination remembers that a traveller asked for or opened a destination prepared on request.
+type UserDestination struct {
+	UserID        string `gorm:"type:uuid;primaryKey"`
+	DestinationID string `gorm:"type:uuid;primaryKey"`
+	OpenedAt      time.Time
+}
+
+func (UserDestination) TableName() string { return "user_destinations" }
+
 // GeocodeCache keeps Google Geocoding results by normalised query (≤ 30 days).
 type GeocodeCache struct {
 	QueryKey      string `gorm:"primaryKey"`

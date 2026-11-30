@@ -33,9 +33,10 @@ func (r *DestinationRepository) conn(ctx context.Context) *gorm.DB {
 	return database.GetDBFromContext(ctx, r.db).WithContext(ctx)
 }
 
+const destinationsWithPlaceCount = "destinations.*, (SELECT count(*) FROM places p WHERE p.destination_id = destinations.id AND p.hidden = false) AS place_count"
+
 func (r *DestinationRepository) List(ctx context.Context, filter domain.DestinationFilter) ([]entity.Destination, error) {
-	q := r.conn(ctx).Model(&models.Destination{}).
-		Select("destinations.*, (SELECT count(*) FROM places p WHERE p.destination_id = destinations.id AND p.hidden = false) AS place_count")
+	q := r.conn(ctx).Model(&models.Destination{}).Select(destinationsWithPlaceCount)
 	if len(filter.Statuses) > 0 {
 		q = q.Where("status IN ?", filter.Statuses)
 	}
@@ -251,6 +252,41 @@ func (r *DestinationRepository) CountUserRequestsSince(ctx context.Context, user
 	var n int64
 	err := r.conn(ctx).Model(&models.DestinationRequest{}).Where("requested_by = ? AND created_at >= ?", userID, since).Count(&n).Error
 	return n, err
+}
+
+func (r *DestinationRepository) MarkOpened(ctx context.Context, userID, destinationID string, at time.Time) error {
+	row := models.UserDestination{UserID: userID, DestinationID: destinationID, OpenedAt: at}
+	return r.conn(ctx).Clauses(clause.OnConflict{
+		Columns:   []clause.Column{{Name: "user_id"}, {Name: "destination_id"}},
+		DoUpdates: clause.AssignmentColumns([]string{"opened_at"}),
+	}).Create(&row).Error
+}
+
+func (r *DestinationRepository) ForgetOpened(ctx context.Context, userID, destinationID string) error {
+	return r.conn(ctx).Where("user_id = ? AND destination_id = ?", userID, destinationID).Delete(&models.UserDestination{}).Error
+}
+
+func (r *DestinationRepository) ListOpened(ctx context.Context, userID string, limit int) ([]entity.OpenedDestination, error) {
+	var rows []struct {
+		models.Destination `gorm:"embedded"`
+		PrepState          string
+	}
+	err := r.conn(ctx).Table("user_destinations u").
+		Select(destinationsWithPlaceCount+", q.prep_state").
+		Joins("JOIN destinations ON destinations.id = u.destination_id").
+		Joins("JOIN destination_requests q ON q.destination_id = destinations.id").
+		Where("u.user_id = ? AND destinations.status = ? AND destinations.origin = ?", userID, entity.DestinationPublished, entity.OriginRequested).
+		Order("u.opened_at DESC, destinations.id").Limit(limit).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	out := make([]entity.OpenedDestination, 0, len(rows))
+	for i := range rows {
+		out = append(out, entity.OpenedDestination{
+			Destination: *r.mapper.DestinationModelToEntity(&rows[i].Destination), PrepState: entity.PrepState(rows[i].PrepState),
+		})
+	}
+	return out, nil
 }
 
 func geocodeEntity(m *models.GeocodeCache) *entity.GeocodedArea {

@@ -204,6 +204,23 @@ basic itinerary there too, the same way as E1-S11.
   foreign trips correct. See `pdm/README.md` §4 for the wider "other countries" discussion.
 - Built 2026-11-30: see "Destinations outside Vietnam" below and `backend/README.md`.
 
+### E1-S13 — Find my requested destinations again (P1) ✅
+
+**As a** signed-in traveller **I want** the places I asked for or opened to be on the homepage **so that** I can get back
+to them without searching again (they are not in the curated grid).
+
+**Acceptance criteria**
+- Under the finder, signed-in travellers see **"Điểm đến của bạn"**: up to 8 requested destinations they asked for or
+  opened, last opened first, with the province/country and the number of places, "preparing" (updates by itself) or
+  "couldn't be prepared". Nothing is shown signed out or without any.
+- Every traveller who asks for a place gets it on their list, not only the first one to request it; opening its
+  overview, places or planning page also counts. Curated destinations are not recorded (they are in the grid).
+- The list is personal data: only its owner sees it, entries can be removed (with undo) and it is deleted with the
+  account. **Searches are never stored.**
+- Showing the list makes no Google call and does not count as a view; only opening a destination can refresh it.
+- Out of scope: a public row of popular requested places, and requested places in the grid (see below).
+- Built 2026-11-30: see "Requested destinations on the homepage" below and `backend/README.md`.
+
 ---
 
 ## Destinations on request (2026-11-29)
@@ -235,6 +252,18 @@ basic itinerary there too, the same way as E1-S11.
 - **Maps** keep `region=VN` everywhere: it decides how Google draws disputed borders, so it must not follow the
   destination's country. Text Search's `regionCode` does follow it.
 - Not checked against the live Google APIs yet: result quality of the English queries abroad.
+
+## Requested destinations on the homepage (2026-11-30)
+
+- Three levels were considered. (1) **The traveller's own list**: built (E1-S13). (2) **A public row** of places other
+  people searched for: not now. (3) **The main grid** stays the curated destinations: requested ones have no photo,
+  season, stays or transport; a popular one joins it once someone curates it (Epic 8).
+- Why not the public row yet: Text Search is capped at 950 calls/month. The 16 curated destinations need about 307 and
+  50 new requested places 350, which leaves about 290, or 41 refreshes of older requested places (7 calls each, when
+  viewed and over 25 days old). Public links could use that up and block the curated refreshes too, so requested places
+  need their own refresh budget first. It would also need a minimum number of places and of interested travellers, and
+  must never show who searched.
+- Searches are not stored per traveller: they are personal, often typos, and Google's results may only be kept 30 days.
 
 ## Destination photos (2026-11-29)
 

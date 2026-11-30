@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { fetchDestinationOverview } from "@/features/destinations/api/destinations-api";
+import { RememberDestination } from "@/features/destinations/components/RememberDestination";
 import { TripSetupWizard } from "@/features/trips/components/TripSetupWizard";
 import type { TLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -41,6 +42,7 @@ async function Plan({ params }: Props) {
 
   return (
     <Container className="flex flex-col gap-8 pt-8 pb-4 sm:pt-12">
+      {overview.origin === "requested" && <RememberDestination slug={slug} />}
       <div className="flex flex-col gap-4">
         <Link
           href={routes.destination(lang, slug)}

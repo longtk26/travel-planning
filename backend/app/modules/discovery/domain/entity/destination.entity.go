@@ -122,6 +122,12 @@ type DestinationRequest struct {
 	CreatedAt     time.Time
 }
 
+// OpenedDestination is a requested destination on a traveller's own list, with its preparation state.
+type OpenedDestination struct {
+	Destination
+	PrepState PrepState
+}
+
 // GeocodedArea is a place Google Geocoding found for a traveller's search (Google content: cached ≤ 30 days).
 type GeocodedArea struct {
 	QueryKey      string

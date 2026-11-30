@@ -9,6 +9,7 @@ import { fetchDestinationOverview } from "@/features/destinations/api/destinatio
 import { getDestinationArt } from "@/features/destinations/art";
 import { DestinationVisual } from "@/features/destinations/components/DestinationVisual";
 import { PreparingDestination } from "@/features/destinations/components/PreparingDestination";
+import { RememberDestination } from "@/features/destinations/components/RememberDestination";
 import { WeatherStrip } from "@/features/destinations/components/WeatherStrip";
 import { formatCoordinates, locationLabel } from "@/features/destinations/format";
 import type { TDestinationOverview } from "@/features/destinations/types";
@@ -71,6 +72,7 @@ async function Overview({ params, searchParams }: { params: Params; searchParams
   if (requested && overview.prep_state !== "ready") {
     return (
       <Container className="pt-8 sm:pt-12">
+        <RememberDestination slug={slug} />
         <PreparingDestination lang={lang} overview={overview} then={then} strings={dict.destination.requested} />
       </Container>
     );
@@ -121,6 +123,7 @@ async function Overview({ params, searchParams }: { params: Params; searchParams
 
   return (
     <div className="flex flex-col gap-16 pt-8 sm:pt-12">
+      {requested && <RememberDestination slug={slug} />}
       {/* Magazine cover hero */}
       <Container className="flex flex-col gap-8">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)] lg:gap-12">

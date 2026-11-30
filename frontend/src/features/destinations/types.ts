@@ -48,6 +48,11 @@ export type TLookupArea = {
 
 export type TDestinationRequestResult = { slug: string; slug_en: string; prep_state: TPrepState };
 
+/** A requested destination the signed-in traveller asked for or opened ("Điểm đến của bạn"). */
+export type TMyDestination = TDestinationCard & { prep_state: TPrepState };
+
+export type TMyDestinations = { items: TMyDestination[] };
+
 export type TDestinationList = { items: TDestinationCard[] };
 
 export type TMonthlyWeather = {

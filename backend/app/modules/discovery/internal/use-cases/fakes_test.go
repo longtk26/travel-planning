@@ -26,6 +26,8 @@ type fakeDestinations struct {
 	byID     map[string]*entity.Destination
 	requests map[string]*entity.DestinationRequest // destination id → request
 	geocodes map[string]*entity.GeocodedArea       // query key → result
+	opened   map[[2]string]time.Time               // user id, destination id → last opened
+	openErr  error                                 // returned by MarkOpened
 }
 
 func (f *fakeDestinations) List(_ context.Context, filter domain.DestinationFilter) ([]entity.Destination, error) {
@@ -415,6 +417,35 @@ func (f *fakeDestinations) TouchRequestViewed(_ context.Context, id string, at t
 	return nil
 }
 
+func (f *fakeDestinations) MarkOpened(_ context.Context, userID, destinationID string, at time.Time) error {
+	if f.openErr == nil {
+		f.opened[[2]string{userID, destinationID}] = at
+	}
+	return f.openErr
+}
+
+func (f *fakeDestinations) ForgetOpened(_ context.Context, userID, destinationID string) error {
+	delete(f.opened, [2]string{userID, destinationID})
+	return nil
+}
+
+func (f *fakeDestinations) ListOpened(_ context.Context, userID string, limit int) ([]entity.OpenedDestination, error) {
+	var ids []string
+	for k := range f.opened {
+		if d := f.byID[k[1]]; k[0] == userID && d.IsRequested() && d.Status == entity.DestinationPublished {
+			ids = append(ids, k[1])
+		}
+	}
+	slices.SortFunc(ids, func(a, b string) int {
+		return f.opened[[2]string{userID, b}].Compare(f.opened[[2]string{userID, a}])
+	})
+	var out []entity.OpenedDestination
+	for _, id := range ids[:min(len(ids), limit)] {
+		out = append(out, entity.OpenedDestination{Destination: *f.byID[id], PrepState: f.requests[id].PrepState})
+	}
+	return out, nil
+}
+
 func (f *fakeDestinations) UpdateGeometry(_ context.Context, id string, center entity.GeoPoint, b entity.GeoBounds, radius float64, fetched, expires time.Time) error {
 	d := f.byID[id]
 	d.Center, d.Bounds, d.RadiusKm = center, b, radius
@@ -558,7 +589,7 @@ func newFixture() *fixture {
 			},
 			"dest-hoi-an": {ID: "dest-hoi-an", Slug: "hoi-an", SlugEn: "hoian", Status: entity.DestinationComingSoon, SearchKey: "hoian|hoian|hoian"},
 			"dest-draft":  {ID: "dest-draft", Slug: "draft-city", SlugEn: "draft-city", Status: entity.DestinationDraft, SearchKey: "draftcity"},
-		}, requests: map[string]*entity.DestinationRequest{}, geocodes: map[string]*entity.GeocodedArea{}},
+		}, requests: map[string]*entity.DestinationRequest{}, geocodes: map[string]*entity.GeocodedArea{}, opened: map[[2]string]time.Time{}},
 		places:   newFakePlaces(),
 		usage:    &fakeUsage{calls: map[string]int{}},
 		google:   &fakeGoogle{enabled: true, details: map[string]*discoveryout.PlaceDetails{}, search: map[string][]discoveryout.PlaceDetails{}},

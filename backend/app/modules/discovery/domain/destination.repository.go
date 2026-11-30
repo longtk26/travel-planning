@@ -50,6 +50,13 @@ type IDestinationRepository interface {
 	CountRequestsSince(ctx context.Context, since time.Time) (int64, error)
 	CountUserRequestsSince(ctx context.Context, userID string, since time.Time) (int64, error)
 
+	// A traveller's own list of requested destinations ("Điểm đến của bạn").
+	// MarkOpened adds the destination to the list, or moves it back to the top.
+	MarkOpened(ctx context.Context, userID, destinationID string, at time.Time) error
+	ForgetOpened(ctx context.Context, userID, destinationID string) error
+	// ListOpened returns the published requested destinations on the list, last opened first.
+	ListOpened(ctx context.Context, userID string, limit int) ([]entity.OpenedDestination, error)
+
 	FindGeocode(ctx context.Context, queryKey string, now time.Time) (*entity.GeocodedArea, error)
 	FindGeocodeByPlace(ctx context.Context, googlePlaceID string, now time.Time) (*entity.GeocodedArea, error)
 	SaveGeocode(ctx context.Context, a *entity.GeocodedArea) error

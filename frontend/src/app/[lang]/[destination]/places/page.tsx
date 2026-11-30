@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, MapPin } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { fetchDestinationOverview } from "@/features/destinations/api/destinations-api";
+import { RememberDestination } from "@/features/destinations/components/RememberDestination";
 import { locationLabel } from "@/features/destinations/format";
 import { fetchPlaces } from "@/features/places/api/places-api";
 import { PlaceBrowser } from "@/features/places/components/PlaceBrowser";
@@ -61,6 +62,7 @@ async function Browse({ params, searchParams }: Props) {
 
   return (
     <Container className="flex flex-col gap-6 pt-8 sm:pt-12">
+      {overview.origin === "requested" && <RememberDestination slug={slug} />}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <Link

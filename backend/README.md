@@ -68,6 +68,12 @@ leads to that destination.
 |---|---|
 | `GET /api/v1/destination-lookup?q=&lang=` | `{destinations, area, map_search, too_broad}`: known destinations, or a Google `area` (place id, name, province, country, center, radius, viewport) not in the notebook |
 | `POST /api/v1/destination-requests` | Signed in. `{place_id}` of a looked-up area → creates a destination (`origin = requested`, places only) and queues it; 202 `{slug, prep_state}`. 429 `REQUEST_CAP` (monthly cap, default 50) / `REQUEST_LIMIT` (5 per traveller per day) |
+| `GET /api/v1/my-destinations?lang=` | Signed in. "Điểm đến của bạn" (E1-S13): the 8 last opened requested destinations this traveller asked for or opened, as cards plus `prep_state` |
+| `PUT /api/v1/my-destinations/:slug` | Signed in. Puts a destination at the top of the list (the pages of a requested destination call it; curated ones are ignored). Asking for a destination does this too |
+| `DELETE /api/v1/my-destinations/:slug` | Signed in. Takes it off this traveller's list only |
+
+The list (`user_destinations`) is personal data: private to its owner, deleted with the account. It never touches
+`last_viewed_at`, so showing it cannot trigger a refresh; searches are never stored.
 
 The **preparer** runs inside the API process (`StartPreparer`, never in a request; `DESTINATION_REQUESTS_PREPARE=false`
 turns it off, `go run ./cmd/cli prepare-destinations` drains the queue by hand). Each pass refreshes Google coordinates
