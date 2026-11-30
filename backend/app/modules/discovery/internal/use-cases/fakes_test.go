@@ -553,6 +553,7 @@ func newFixture() *fixture {
 				ID: "dest-da-lat", Slug: "da-lat", SlugEn: "dalat", Status: entity.DestinationPublished,
 				Name:      entity.LocalizedText{Vi: "Đà Lạt", En: "Da Lat"},
 				SearchKey: "dalat|dalat|dalat", CountryCode: "VN", TimeZone: "Asia/Ho_Chi_Minh",
+				Center: entity.GeoPoint{Lat: 11.94, Lng: 108.44}, RadiusKm: 15,
 				Bounds: entity.GeoBounds{Low: entity.GeoPoint{Lat: 11.85, Lng: 108.33}, High: entity.GeoPoint{Lat: 12.08, Lng: 108.58}},
 			},
 			"dest-hoi-an": {ID: "dest-hoi-an", Slug: "hoi-an", SlugEn: "hoian", Status: entity.DestinationComingSoon, SearchKey: "hoian|hoian|hoian"},

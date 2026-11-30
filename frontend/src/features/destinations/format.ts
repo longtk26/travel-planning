@@ -19,3 +19,13 @@ export function locationLabel(lang: TLocale, d: Located): string {
 export function formatCoordinates(lat: number, lng: number): string {
   return `${Math.abs(lat).toFixed(2)}°${lat < 0 ? "S" : "N"} · ${Math.abs(lng).toFixed(2)}°${lng < 0 ? "W" : "E"}`;
 }
+
+/** Height the zoom is fitted to: the finder's map is never shorter than 288 px (h-72). */
+const MAP_PX = 288;
+
+/** Google Maps zoom that shows radiusKm around a point. */
+export function zoomForRadius(radiusKm: number, lat: number): number {
+  const metersPerPixelAtZoom0 = 156_543 * Math.cos((lat * Math.PI) / 180);
+  const zoom = Math.floor(Math.log2((metersPerPixelAtZoom0 * MAP_PX) / (2 * Math.max(radiusKm, 1) * 1000)));
+  return Math.min(Math.max(zoom, 6), 15);
+}

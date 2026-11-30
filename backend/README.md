@@ -66,7 +66,7 @@ leads to that destination.
 
 | Endpoint | Notes |
 |---|---|
-| `GET /api/v1/destination-lookup?q=&lang=` | `{destinations, area, map_search, too_broad}`: known destinations, or a Google `area` (place id, name, province, country, center, viewport) not in the notebook |
+| `GET /api/v1/destination-lookup?q=&lang=` | `{destinations, area, map_search, too_broad}`: known destinations, or a Google `area` (place id, name, province, country, center, radius, viewport) not in the notebook |
 | `POST /api/v1/destination-requests` | Signed in. `{place_id}` of a looked-up area → creates a destination (`origin = requested`, places only) and queues it; 202 `{slug, prep_state}`. 429 `REQUEST_CAP` (monthly cap, default 50) / `REQUEST_LIMIT` (5 per traveller per day) |
 
 The **preparer** runs inside the API process (`StartPreparer`, never in a request; `DESTINATION_REQUESTS_PREPARE=false`

@@ -88,7 +88,7 @@ func (uc *DiscoveryUseCases) LookupDestination(ctx context.Context, q, lang stri
 	}
 	out.Area = &dto.LookupAreaDto{
 		PlaceID: area.GooglePlaceID, Name: area.Name, Province: area.Province, CountryCode: area.CountryCode,
-		Center: dto.GeoPointDto{Lat: area.Center.Lat, Lng: area.Center.Lng}, Bounds: area.Viewport,
+		Center: dto.GeoPointDto{Lat: area.Center.Lat, Lng: area.Center.Lng}, RadiusKm: rules.AreaRadiusKm(area.Viewport), Bounds: area.Viewport,
 	}
 	return out, nil
 }

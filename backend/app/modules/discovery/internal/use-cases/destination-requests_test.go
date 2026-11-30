@@ -43,6 +43,9 @@ func TestLookupFindsKnownDestinationsWithoutGoogle(t *testing.T) {
 	if err != nil || len(out.Destinations) != 1 || out.Destinations[0].Slug != "da-lat" || out.Area != nil {
 		t.Fatalf("lookup = %+v %v", out, err)
 	}
+	if c := out.Destinations[0]; c.Center != (dto.GeoPointDto{Lat: 11.94, Lng: 108.44}) || c.RadiusKm != 15 {
+		t.Fatalf("the map needs a pin and a zoom: %+v", c)
+	}
 	if f.geocoder.calls != 0 {
 		t.Fatal("a name we know never calls Google")
 	}
@@ -57,6 +60,9 @@ func TestLookupGeocodesOnceAndLandmarksLeadToTheirDestination(t *testing.T) {
 	out, err := f.uc.LookupDestination(ctx, "Bến Tre", "vi")
 	if err != nil || out.Area == nil || out.Area.PlaceID != "g-ben-tre" || out.Area.Name != "Bến Tre" || len(out.Destinations) != 0 {
 		t.Fatalf("lookup = %+v %v", out, err)
+	}
+	if out.Area.Center != (dto.GeoPointDto{Lat: 10.24, Lng: 106.37}) || out.Area.RadiusKm != rules.AreaRadiusKm(benTre.Viewport) {
+		t.Fatalf("the map needs a pin and a zoom: %+v", out.Area)
 	}
 	if _, err := f.uc.LookupDestination(ctx, "ben tre", "vi"); err != nil || f.geocoder.calls != 1 || f.usage.count(discoveryout.SKUGeocoding) != 1 {
 		t.Fatalf("the same search is cached: %d calls (%v)", f.geocoder.calls, err)

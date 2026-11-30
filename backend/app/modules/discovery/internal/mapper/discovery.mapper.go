@@ -267,6 +267,8 @@ func (m *DiscoveryMapper) DestinationToCard(d *entity.Destination, lang entity.L
 		Origin:          originOrCurated(d.Origin),
 		CountryCode:     d.CountryCode,
 		PlaceCount:      d.PlaceCount,
+		Center:          dto.GeoPointDto{Lat: d.Center.Lat, Lng: d.Center.Lng},
+		RadiusKm:        d.RadiusKm,
 	}
 }
 

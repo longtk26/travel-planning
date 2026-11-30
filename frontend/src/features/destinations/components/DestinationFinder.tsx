@@ -14,9 +14,8 @@ import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { ApiError } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
-import { countryName } from "@/lib/format";
 import { lookupDestination, requestDestination } from "../api/destinations-api";
-import { isAbroad, locationLabel } from "../format";
+import { isAbroad, locationLabel, zoomForRadius } from "../format";
 import type { TDestinationCard, TDestinationLookup } from "../types";
 
 /** Google Maps Embed API: free and unlimited; a browser key restricted to the Embed API and our referrers. */
@@ -55,12 +54,13 @@ const CHINA = "CN";
 // see Vietnam's, never another country's.
 function mapSrc(lang: TLocale, result: TDestinationLookup | null, selected: TDestinationCard | null): string {
   const base = { key: embedKey ?? "", language: lang, region: "VN" };
-  if (result?.area) {
-    return `https://www.google.com/maps/embed/v1/place?${new URLSearchParams({ ...base, q: `place_id:${result.area.place_id}` })}`;
-  }
-  if (selected) {
-    const q = [selected.name, selected.province, countryName(lang, selected.country_code)].filter(Boolean).join(", ");
-    return `https://www.google.com/maps/embed/v1/place?${new URLSearchParams({ ...base, q })}`;
+  // By coordinates, not by name: Google only pins a point (areas get an outline), and a name can mean the wrong area
+  // ("Đà Lạt, Lâm Đồng" shows the whole province).
+  const target = result?.area ?? selected;
+  if (target) {
+    const { lat, lng } = target.center;
+    const zoom = String(zoomForRadius(target.radius_km, lat));
+    return `https://www.google.com/maps/embed/v1/place?${new URLSearchParams({ ...base, q: `${lat},${lng}`, zoom })}`;
   }
   return `https://www.google.com/maps/embed/v1/view?${new URLSearchParams({ ...base, center: "16.2,106.4", zoom: "5" })}`;
 }

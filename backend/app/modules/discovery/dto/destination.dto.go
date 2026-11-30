@@ -25,6 +25,9 @@ type DestinationCardDto struct {
 	Origin          string              `json:"origin"` // curated | requested
 	CountryCode     string              `json:"country_code"`
 	PlaceCount      int                 `json:"place_count"`
+	// Where to pin it on a map and how far around to show.
+	Center   GeoPointDto `json:"center"`
+	RadiusKm float64     `json:"radius_km"`
 }
 
 type DestinationListResponseDto struct {
@@ -106,6 +109,7 @@ type LookupAreaDto struct {
 	CountryCode string           `json:"country_code"`
 	Center      GeoPointDto      `json:"center"`
 	Bounds      entity.GeoBounds `json:"bounds"`
+	RadiusKm    float64          `json:"radius_km"` // the area that would be searched
 }
 
 type RequestDestinationDto struct {

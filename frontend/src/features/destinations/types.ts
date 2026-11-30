@@ -21,6 +21,8 @@ export type TDestinationCard = {
   /** ISO 3166-1 alpha-2; "" when unknown (open sea, disputed islands). */
   country_code: string;
   place_count: number;
+  center: TGeoPoint;
+  radius_km: number;
 };
 
 export type TDestinationOrigin = "curated" | "requested";
@@ -40,6 +42,7 @@ export type TLookupArea = {
   province: string;
   country_code: string;
   center: TGeoPoint;
+  radius_km: number;
   bounds: { low: TGeoPoint; high: TGeoPoint };
 };
 
