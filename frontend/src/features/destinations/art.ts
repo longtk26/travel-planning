@@ -48,7 +48,7 @@ export function getDestinationArt(slug: string): TDestinationArt {
     region: "central",
     motif: fallbackMotifs[h % fallbackMotifs.length],
     tone: fallbackTones[h % fallbackTones.length],
-    coords: "VIETNAM",
+    coords: "", // not a curated destination: it may be anywhere
   };
 }
 

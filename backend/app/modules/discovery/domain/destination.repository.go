@@ -26,6 +26,10 @@ type IDestinationRepository interface {
 	// Upsert inserts or updates by slug and reports whether a new row was created.
 	Upsert(ctx context.Context, destination *entity.Destination) (created bool, err error)
 	MarkPlacesDiscovered(ctx context.Context, destinationID string, at time.Time) error
+	// SetGoogleTimeZone keeps the time zone Google gave for a destination's places (Google content, ≤ 30 days).
+	SetGoogleTimeZone(ctx context.Context, destinationID, zone string, fetched, expires time.Time) error
+	// PurgeGoogleTimeZones forgets the ones past their expiry (reads already skip them).
+	PurgeGoogleTimeZones(ctx context.Context, now time.Time) error
 
 	// Destinations on request.
 	// CreateRequested inserts the destination and its request. Run inside a transaction.

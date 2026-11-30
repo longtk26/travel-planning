@@ -44,6 +44,7 @@ type ProposalDay struct {
 
 type ProposalRequest struct {
 	Destination string
+	Country     string // ISO 3166-1 alpha-2, "" when unknown
 	Language    string // traveller's language for notes: vi | en (both are always returned)
 	PartySize   int
 	Budget      string

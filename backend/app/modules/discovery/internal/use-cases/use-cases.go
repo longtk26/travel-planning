@@ -161,14 +161,15 @@ func (uc *DiscoveryUseCases) visiblePlace(ctx context.Context, placeID string) (
 	return p, d, nil
 }
 
-func (uc *DiscoveryUseCases) placeCards(places []entity.Place, now time.Time, near *entity.GeoPoint) []dto.PlaceCardDto {
+func (uc *DiscoveryUseCases) placeCards(d *entity.Destination, places []entity.Place, now time.Time, near *entity.GeoPoint) []dto.PlaceCardDto {
 	cards := make([]dto.PlaceCardDto, 0, len(places))
+	loc := rules.Location(d, now)
 	for i := range places {
 		p := &places[i]
 		var openNow *bool
 		var distance *float64
 		if p.Snapshot != nil {
-			openNow = rules.IsOpenNow(p.Snapshot.OpeningHours, now)
+			openNow = rules.IsOpenNow(p.Snapshot.OpeningHours, now, loc)
 			if near != nil && p.Snapshot.Location != nil {
 				d := geo.HaversineMeters(near.Lat, near.Lng, p.Snapshot.Location.Lat, p.Snapshot.Location.Lng)
 				distance = &d

@@ -43,7 +43,7 @@
     "finder": {
       "title": "Where do you want to go?",
       "label": "Find a destination",
-      "placeholder": "A province, city or landmark, e.g. Ben Tre",
+      "placeholder": "A city or landmark, e.g. Ben Tre, Bangkok",
       "search": "Search",
       "searching": "Searching…",
       "hint": "Type where you want to go and the map takes you there.",
@@ -52,14 +52,16 @@
       "newTitle": "Not in the notebook yet",
       "newHint": "Đi Đâu will find places worth visiting in {name} for you; it takes about a minute. Plans don't include stays or transport yet.",
       "signIn": "Sign in to prepare a new destination",
-      "notFound": "Couldn't find “{q}” in Vietnam. Try a province or city name.",
-      "tooBroad": "That area is too broad. Try a province, city or landmark.",
+      "notFound": "Couldn't find “{q}”. Try a city or province name, with the country if needed.",
+      "tooBroad": "That area is too broad. Try a city, province or landmark.",
       "mapUnavailable": "Map search isn't available right now. Try a destination from the notebook.",
       "capReached": "New destinations for this month are used up. Try again next month.",
       "userLimit": "You've asked for several new destinations today. Try again tomorrow.",
       "error": "Something went wrong, please try again.",
       "mapTitle": "Destination map",
-      "requested": "New destination"
+      "requested": "New destination",
+      "abroadHint": "Plans outside Vietnam have no cost estimate yet.",
+      "chinaNote": "Google Maps knows few places in mainland China and doesn't work there without a VPN. Check opening hours and directions before you go."
     }
   },
   "destination": {

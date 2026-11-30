@@ -41,7 +41,7 @@ func (uc *DiscoveryUseCases) GetDestinationOverview(ctx context.Context, slug, l
 	}
 
 	top := rules.DiversifyTop(candidates, topPlacesLimit, topPlacesPerCategory)
-	overview := uc.mapper.DestinationToOverview(d, entity.ParseLang(lang), uc.placeCards(top, now, nil))
+	overview := uc.mapper.DestinationToOverview(d, entity.ParseLang(lang), uc.placeCards(d, top, now, nil))
 	overview.PlaceCount = int(total)
 	if d.IsRequested() {
 		if err := uc.requestedOverview(ctx, d.ID, &overview); err != nil {

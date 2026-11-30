@@ -13,6 +13,9 @@ import (
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
 )
 
+// errNoTransportAbroad: the catalog only knows Vietnamese prices, apps and operators.
+var errNoTransportAbroad = exceptions.ErrNotFound("There is no transport information outside Vietnam", nil)
+
 // GetTripTransport is the trip's transport page (E3-S1/S2/S3/S5): options for its origin, local estimates with
 // the itinerary's real distances, and the current choice.
 func (uc *ItineraryUseCases) GetTripTransport(ctx context.Context, tripID string, caller Caller, lang string) (dto.TripTransportDto, error) {
@@ -32,6 +35,9 @@ func (uc *ItineraryUseCases) tripTransport(ctx context.Context, trip *entity.Tri
 	pc, err := uc.loadReferencedContext(ctx, trip, placeIDs(itinerary.Days))
 	if err != nil {
 		return dto.TripTransportDto{}, err
+	}
+	if pc.destination.Abroad {
+		return dto.TripTransportDto{}, errNoTransportAbroad
 	}
 	g := uc.guide(ctx, trip, lang)
 	if g == nil {
@@ -55,6 +61,13 @@ func (uc *ItineraryUseCases) SaveTripTransport(ctx context.Context, tripID strin
 	}
 	trip := a.trip
 	lang := normLang(in.Lang)
+	dest, err := uc.destination(ctx, trip.DestinationID)
+	if err != nil {
+		return dto.TripTransportDto{}, err
+	}
+	if dest.Abroad {
+		return dto.TripTransportDto{}, errNoTransportAbroad
+	}
 	g := uc.guide(ctx, trip, lang)
 	if g == nil {
 		return dto.TripTransportDto{}, exceptions.ErrServiceUnavailable("Transport information is unavailable, try again later", nil)
@@ -82,7 +95,7 @@ func (uc *ItineraryUseCases) SaveTripTransport(ctx context.Context, tripID strin
 		}
 	}
 	if choice.LocalMode != "" {
-		local := uc.localModel(ctx, trip.DestinationID)
+		local := uc.localModel(ctx, dest)
 		if local == nil {
 			return dto.TripTransportDto{}, exceptions.ErrServiceUnavailable("Transport information is unavailable, try again later", nil)
 		}

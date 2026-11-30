@@ -26,7 +26,7 @@ const (
 	detailsFieldMask = "rating,userRatingCount,regularOpeningHours,location,priceLevel,photos,businessStatus"
 	searchFieldMask  = "places.id,places.displayName,places.formattedAddress,places.rating,places.userRatingCount," +
 		"places.regularOpeningHours,places.location,places.priceLevel,places.photos,places.businessStatus," +
-		"places.primaryType,places.types"
+		"places.primaryType,places.types,places.timeZone" // timeZone is a Pro field: no dearer than the rest (Enterprise)
 	// Businesses (Epic 3 rental providers, Epic 4 stays): contact fields instead of hours/photos; still the Text
 	// Search Enterprise SKU (phone, website, rating and price level all sit in that tier).
 	businessFieldMask = "places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber," +
@@ -72,14 +72,14 @@ func (c *PlacesClient) Enabled() bool {
 	return c.apiKey != ""
 }
 
-func (c *PlacesClient) SearchText(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]out.PlaceDetails, error) {
+func (c *PlacesClient) SearchText(ctx context.Context, query string, area out.SearchArea, maxResults int) ([]out.PlaceDetails, error) {
 	if !c.Enabled() {
 		return nil, out.ErrNotConfigured
 	}
 	var resp struct {
 		Places []place `json:"places"`
 	}
-	if err := c.do(ctx, http.MethodPost, c.baseURL+"/places:searchText", searchFieldMask, c.searchBody(query, bounds, maxResults), &resp); err != nil {
+	if err := c.do(ctx, http.MethodPost, c.baseURL+"/places:searchText", searchFieldMask, c.searchBody(query, area, maxResults), &resp); err != nil {
 		return nil, err
 	}
 	results := make([]out.PlaceDetails, 0, len(resp.Places))
@@ -89,14 +89,14 @@ func (c *PlacesClient) SearchText(ctx context.Context, query string, bounds enti
 	return results, nil
 }
 
-func (c *PlacesClient) SearchBusinesses(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]out.BusinessDetails, error) {
+func (c *PlacesClient) SearchBusinesses(ctx context.Context, query string, area out.SearchArea, maxResults int) ([]out.BusinessDetails, error) {
 	if !c.Enabled() {
 		return nil, out.ErrNotConfigured
 	}
 	var resp struct {
 		Places []place `json:"places"`
 	}
-	if err := c.do(ctx, http.MethodPost, c.baseURL+"/places:searchText", businessFieldMask, c.searchBody(query, bounds, maxResults), &resp); err != nil {
+	if err := c.do(ctx, http.MethodPost, c.baseURL+"/places:searchText", businessFieldMask, c.searchBody(query, area, maxResults), &resp); err != nil {
 		return nil, err
 	}
 	results := make([]out.BusinessDetails, 0, len(resp.Places))
@@ -106,11 +106,11 @@ func (c *PlacesClient) SearchBusinesses(ctx context.Context, query string, bound
 	return results, nil
 }
 
-func (c *PlacesClient) searchBody(query string, bounds entity.GeoBounds, maxResults int) map[string]any {
-	return map[string]any{
+func (c *PlacesClient) searchBody(query string, area out.SearchArea, maxResults int) map[string]any {
+	bounds := area.Bounds
+	body := map[string]any{
 		"textQuery":    query,
 		"languageCode": c.languageCode,
-		"regionCode":   "VN",
 		"pageSize":     min(max(maxResults, 1), 20),
 		"locationRestriction": map[string]any{
 			"rectangle": map[string]any{
@@ -119,6 +119,10 @@ func (c *PlacesClient) searchBody(query string, bounds entity.GeoBounds, maxResu
 			},
 		},
 	}
+	if area.Region != "" {
+		body["regionCode"] = area.Region
+	}
+	return body
 }
 
 func (c *PlacesClient) GetPlaceDetails(ctx context.Context, googlePlaceID string) (*out.PlaceDetails, error) {
@@ -266,6 +270,9 @@ type place struct {
 		Latitude  float64 `json:"latitude"`
 		Longitude float64 `json:"longitude"`
 	} `json:"location"`
+	TimeZone *struct {
+		ID string `json:"id"`
+	} `json:"timeZone"`
 	Photos []struct {
 		Name               string `json:"name"`
 		WidthPx            int    `json:"widthPx"`
@@ -306,6 +313,9 @@ func (p place) toDetails(placeID string) out.PlaceDetails {
 	}
 	if p.DisplayName != nil {
 		d.DisplayName = p.DisplayName.Text
+	}
+	if p.TimeZone != nil {
+		d.TimeZone = p.TimeZone.ID
 	}
 	if p.Location != nil {
 		d.Location = &entity.GeoPoint{Lat: p.Location.Latitude, Lng: p.Location.Longitude}

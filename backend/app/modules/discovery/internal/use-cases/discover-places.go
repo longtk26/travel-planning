@@ -12,6 +12,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	"github.com/longtk26/travel-planning/backend/pkg/textnorm"
+	"github.com/longtk26/travel-planning/backend/pkg/timezone"
 )
 
 // DiscoverPlaces fills destinations with places found on Google (E1-S3): one Text Search per category
@@ -74,6 +75,7 @@ func (uc *DiscoveryUseCases) discoveryTargets(ctx context.Context, slug string) 
 // is not marked as discovered, so the next run retries it.
 func (uc *DiscoveryUseCases) discoverDestination(ctx context.Context, d *entity.Destination, row *dto.DestinationDiscoveryDto, result *dto.DiscoveryResultDto) (bool, error) {
 	seen := map[string]bool{}
+	zones := map[string]int{}
 	for _, q := range rules.DiscoveryQueries {
 		if err := uc.reserveGoogleCall(ctx, discoveryout.SKUTextSearchEnterprise); err != nil {
 			if isQuotaReached(err) {
@@ -84,7 +86,7 @@ func (uc *DiscoveryUseCases) discoverDestination(ctx context.Context, d *entity.
 			}
 			return false, err
 		}
-		found, err := uc.google.SearchText(ctx, fmt.Sprintf("%s ở %s", q.Query, d.Name.Vi), d.Bounds, uc.settings.DiscoveryResultsPerQuery)
+		found, err := uc.google.SearchText(ctx, q.Text(d), searchArea(d), uc.settings.DiscoveryResultsPerQuery)
 		result.GoogleCalls++
 		if err != nil {
 			uc.logger.Warn().Err(err).Str("destination", d.Slug).Str("query", q.Query).Msg("Discovery search failed")
@@ -105,6 +107,9 @@ func (uc *DiscoveryUseCases) discoverDestination(ctx context.Context, d *entity.
 				uc.logger.Error().Err(err).Str("googlePlaceID", details.PlaceID).Msg("Failed to save discovered place")
 				continue
 			}
+			if timezone.Valid(details.TimeZone) {
+				zones[details.TimeZone]++
+			}
 			row.Found++
 			if created {
 				row.Created++
@@ -114,12 +119,34 @@ func (uc *DiscoveryUseCases) discoverDestination(ctx context.Context, d *entity.
 		}
 	}
 
+	if err := uc.saveGoogleTimeZone(ctx, d, zones); err != nil {
+		return false, err
+	}
 	if err := uc.destinations.MarkPlacesDiscovered(ctx, d.ID, uc.now()); err != nil {
 		return false, err
 	}
 	uc.logger.Info().Str("destination", d.Slug).Int("found", row.Found).Int("created", row.Created).
 		Int("updated", row.Updated).Msg("Discovered places")
 	return false, uc.recomputeDestination(ctx, d.ID)
+}
+
+// saveGoogleTimeZone keeps the zone most of the places are in. Vietnam has one zone: nothing to ask Google about.
+func (uc *DiscoveryUseCases) saveGoogleTimeZone(ctx context.Context, d *entity.Destination, zones map[string]int) error {
+	if d.InVietnam() || len(zones) == 0 {
+		return nil
+	}
+	best := ""
+	for zone, n := range zones {
+		if n > zones[best] || (n == zones[best] && zone < best) {
+			best = zone
+		}
+	}
+	now := uc.now()
+	return uc.destinations.SetGoogleTimeZone(ctx, d.ID, best, now, now.Add(uc.settings.SnapshotTTL))
+}
+
+func searchArea(d *entity.Destination) discoveryout.SearchArea {
+	return discoveryout.SearchArea{Bounds: d.Bounds, Region: d.CountryCode}
 }
 
 func (uc *DiscoveryUseCases) saveDiscoveredPlace(ctx context.Context, d *entity.Destination, details *discoveryout.PlaceDetails, category entity.PlaceCategory) (bool, error) {

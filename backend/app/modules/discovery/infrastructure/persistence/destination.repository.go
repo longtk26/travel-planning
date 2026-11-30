@@ -91,7 +91,8 @@ func (r *DestinationRepository) Upsert(ctx context.Context, d *entity.Destinatio
 			"slug_en", "name_vi", "name_en", "tagline_vi", "tagline_en", "intro_vi", "intro_en", "province",
 			"center_lat", "center_lng", "bounds_low_lat", "bounds_low_lng", "bounds_high_lat", "bounds_high_lng", "radius_km",
 			"hero_image_url", "hero_image_credit", "best_months", "typical_weather", "top_areas",
-			"budget_per_day_min_vnd", "budget_per_day_max_vnd", "status", "origin", "search_key", "sort_order", "updated_at",
+			"budget_per_day_min_vnd", "budget_per_day_max_vnd", "status", "origin", "country_code", "time_zone",
+			"search_key", "sort_order", "updated_at",
 		}),
 	}).Create(&model).Error
 	return created, err
@@ -100,6 +101,18 @@ func (r *DestinationRepository) Upsert(ctx context.Context, d *entity.Destinatio
 func (r *DestinationRepository) MarkPlacesDiscovered(ctx context.Context, destinationID string, at time.Time) error {
 	return r.conn(ctx).Model(&models.Destination{}).Where("id = ?", destinationID).
 		Update("places_discovered_at", at).Error
+}
+
+func (r *DestinationRepository) SetGoogleTimeZone(ctx context.Context, destinationID, zone string, fetched, expires time.Time) error {
+	return r.conn(ctx).Model(&models.Destination{}).Where("id = ?", destinationID).Updates(map[string]any{
+		"google_time_zone": zone, "google_time_zone_fetched_at": fetched, "google_time_zone_expires_at": expires,
+		"updated_at": gorm.Expr("now()"),
+	}).Error
+}
+
+func (r *DestinationRepository) PurgeGoogleTimeZones(ctx context.Context, now time.Time) error {
+	return r.conn(ctx).Model(&models.Destination{}).Where("google_time_zone <> '' AND google_time_zone_expires_at <= ?", now).
+		Updates(map[string]any{"google_time_zone": "", "google_time_zone_fetched_at": nil, "google_time_zone_expires_at": nil}).Error
 }
 
 func (r *DestinationRepository) first(ctx context.Context, query string, args ...any) (*entity.Destination, error) {
@@ -242,7 +255,7 @@ func (r *DestinationRepository) CountUserRequestsSince(ctx context.Context, user
 
 func geocodeEntity(m *models.GeocodeCache) *entity.GeocodedArea {
 	return &entity.GeocodedArea{
-		QueryKey: m.QueryKey, Found: m.Found, GooglePlaceID: m.GooglePlaceID, Name: m.Name, Province: m.Province,
+		QueryKey: m.QueryKey, Found: m.Found, GooglePlaceID: m.GooglePlaceID, Name: m.Name, Province: m.Province, CountryCode: m.CountryCode,
 		Types: m.Types.Data, Center: entity.GeoPoint{Lat: m.Lat, Lng: m.Lng},
 		Viewport:  entity.GeoBounds{Low: entity.GeoPoint{Lat: m.LowLat, Lng: m.LowLng}, High: entity.GeoPoint{Lat: m.HighLat, Lng: m.HighLng}},
 		FetchedAt: m.FetchedAt, ExpiresAt: m.ExpiresAt,
@@ -275,7 +288,7 @@ func (r *DestinationRepository) FindGeocodeByPlace(ctx context.Context, googlePl
 
 func (r *DestinationRepository) SaveGeocode(ctx context.Context, a *entity.GeocodedArea) error {
 	row := models.GeocodeCache{
-		QueryKey: a.QueryKey, Found: a.Found, GooglePlaceID: a.GooglePlaceID, Name: a.Name, Province: a.Province,
+		QueryKey: a.QueryKey, Found: a.Found, GooglePlaceID: a.GooglePlaceID, Name: a.Name, Province: a.Province, CountryCode: a.CountryCode,
 		Types: jsonb.Of(append([]string{}, a.Types...)), Lat: a.Center.Lat, Lng: a.Center.Lng,
 		LowLat: a.Viewport.Low.Lat, LowLng: a.Viewport.Low.Lng, HighLat: a.Viewport.High.Lat, HighLng: a.Viewport.High.Lng,
 		FetchedAt: a.FetchedAt, ExpiresAt: a.ExpiresAt,

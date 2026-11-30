@@ -10,6 +10,7 @@ import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { apiGet } from "@/lib/api-client";
 import { requestDestination } from "../api/destinations-api";
+import { locationLabel } from "../format";
 import type { TDestinationOverview, TPrepState } from "../types";
 import { DestinationVisual } from "./DestinationVisual";
 
@@ -85,7 +86,7 @@ export function PreparingDestination({ lang, overview, then, strings: s }: Prepa
     <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
       <div className="flex flex-col gap-5" aria-live="polite">
         <span className="w-fit rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground">
-          {overview.province || overview.name}
+          {locationLabel(lang, overview) || overview.name}
         </span>
         <h1 className="font-display text-4xl leading-tight font-semibold tracking-tight text-foreground sm:text-5xl">
           {failed ? overview.name : t(s.preparingTitle, { name: overview.name })}

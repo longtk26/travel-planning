@@ -46,7 +46,7 @@ func (uc *DiscoveryUseCases) SearchBusinesses(ctx context.Context, destinationID
 		}
 		return nil, err
 	}
-	found, err := uc.google.SearchBusinesses(ctx, query, d.Bounds, maxResults)
+	found, err := uc.google.SearchBusinesses(ctx, query, searchArea(d), maxResults)
 	if err != nil {
 		return nil, err
 	}

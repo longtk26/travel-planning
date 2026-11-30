@@ -55,6 +55,9 @@ type DestinationRefDto struct {
 	Name   string `json:"name"`
 	// Requested: prepared on a traveller's request with places only (no stays or transport to choose).
 	Requested bool `json:"requested"`
+	// Abroad: outside Vietnam, so there is no cost estimate.
+	Abroad      bool   `json:"abroad"`
+	CountryCode string `json:"country_code"`
 }
 
 type NoticeDto struct {
@@ -180,7 +183,7 @@ type TripDetailDto struct {
 	Trip        TripDto              `json:"trip"`
 	Days        []DayDto             `json:"days"`
 	Violations  []rules.Violation    `json:"violations"`
-	Cost        rules.CostBreakdown  `json:"cost"`
+	Cost        *rules.CostBreakdown `json:"cost"` // null abroad: our prices are Vietnamese
 	Attribution *AttributionDto      `json:"attribution"`
 	Constraints ConstraintsDto       `json:"constraints"`
 	Transport   TripTransportInfoDto `json:"transport"`

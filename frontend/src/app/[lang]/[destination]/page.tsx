@@ -10,6 +10,7 @@ import { getDestinationArt } from "@/features/destinations/art";
 import { DestinationVisual } from "@/features/destinations/components/DestinationVisual";
 import { PreparingDestination } from "@/features/destinations/components/PreparingDestination";
 import { WeatherStrip } from "@/features/destinations/components/WeatherStrip";
+import { formatCoordinates, locationLabel } from "@/features/destinations/format";
 import type { TDestinationOverview } from "@/features/destinations/types";
 import { PlaceCard } from "@/features/places/components/PlaceCard";
 import { placeCardStrings } from "@/features/places/strings";
@@ -78,6 +79,7 @@ async function Overview({ params, searchParams }: { params: Params; searchParams
   const inSeason = overview.best_months.includes(currentMonth);
   const currentWeather = overview.typical_weather.find((w) => w.month === currentMonth) ?? null;
   const art = getDestinationArt(overview.slug);
+  const location = locationLabel(lang, overview);
 
   const facts: { icon: ReactNode; label: string; value: string; hint?: string }[] = [];
   if (overview.best_months.length > 0) {
@@ -124,13 +126,15 @@ async function Overview({ params, searchParams }: { params: Params; searchParams
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)] lg:gap-12">
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                <MapPin className="size-3.5 text-primary" aria-hidden />
-                {overview.province}
-              </span>
+              {location && (
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                  <MapPin className="size-3.5 text-primary" aria-hidden />
+                  {location}
+                </span>
+              )}
               <span className="font-mono text-xs tracking-wider uppercase text-muted-foreground/80">
                 {requested
-                  ? `${overview.center.lat.toFixed(2)}°N · ${overview.center.lng.toFixed(2)}°E`
+                  ? formatCoordinates(overview.center.lat, overview.center.lng)
                   : art.coords}
               </span>
               {inSeason && (

@@ -8,21 +8,31 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 )
 
-// DiscoveryQuery is one Google Text Search run per destination ("<Query> ở <destination>").
+// DiscoveryQuery is one Google Text Search run per destination: "<Query> ở <destination>" in Vietnam, QueryEn abroad.
 type DiscoveryQuery struct {
 	Category entity.PlaceCategory // used when Google's place type doesn't decide the category
 	Query    string               // Vietnamese: results and names come back in Vietnamese
+	QueryEn  string
+}
+
+// Text is what to search for in d. Abroad the name is left out: we only know it in Vietnamese ("Luân Đôn"), and the
+// search is already restricted to the destination's area.
+func (q DiscoveryQuery) Text(d *entity.Destination) string {
+	if d.InVietnam() {
+		return q.Query + " ở " + d.Name.Vi
+	}
+	return q.QueryEn
 }
 
 // DiscoveryQueries cover every category once; each returns up to N places (config).
 var DiscoveryQueries = []DiscoveryQuery{
-	{Category: entity.CategoryAttraction, Query: "điểm tham quan nổi tiếng"},
-	{Category: entity.CategoryNature, Query: "danh lam thắng cảnh thiên nhiên"},
-	{Category: entity.CategoryViewpoint, Query: "điểm ngắm cảnh đẹp"},
-	{Category: entity.CategoryFood, Query: "quán ăn đặc sản nổi tiếng"},
-	{Category: entity.CategoryCafe, Query: "quán cà phê đẹp"},
-	{Category: entity.CategoryMarket, Query: "chợ nổi tiếng"},
-	{Category: entity.CategoryNightlife, Query: "phố đêm bar nổi tiếng"},
+	{Category: entity.CategoryAttraction, Query: "điểm tham quan nổi tiếng", QueryEn: "famous tourist attractions"},
+	{Category: entity.CategoryNature, Query: "danh lam thắng cảnh thiên nhiên", QueryEn: "parks and natural scenery"},
+	{Category: entity.CategoryViewpoint, Query: "điểm ngắm cảnh đẹp", QueryEn: "scenic viewpoints"},
+	{Category: entity.CategoryFood, Query: "quán ăn đặc sản nổi tiếng", QueryEn: "famous local food restaurants"},
+	{Category: entity.CategoryCafe, Query: "quán cà phê đẹp", QueryEn: "best cafes"},
+	{Category: entity.CategoryMarket, Query: "chợ nổi tiếng", QueryEn: "famous markets"},
+	{Category: entity.CategoryNightlife, Query: "phố đêm bar nổi tiếng", QueryEn: "popular bars and nightlife"},
 }
 
 // Google primary types we never list as places to visit (stays are Epic 4; services are noise).
@@ -76,6 +86,7 @@ var categoryByType = map[string]entity.PlaceCategory{
 	"historical_landmark": entity.CategoryAttraction, "historical_place": entity.CategoryAttraction,
 	"monument": entity.CategoryAttraction, "place_of_worship": entity.CategoryAttraction,
 	"buddhist_temple": entity.CategoryAttraction, "church": entity.CategoryAttraction,
+	"hindu_temple": entity.CategoryAttraction, "mosque": entity.CategoryAttraction, "synagogue": entity.CategoryAttraction,
 	"amusement_park": entity.CategoryAttraction, "water_park": entity.CategoryAttraction,
 	"zoo": entity.CategoryAttraction, "aquarium": entity.CategoryAttraction, "cultural_landmark": entity.CategoryAttraction,
 }
@@ -113,7 +124,8 @@ var defaultTags = map[entity.PlaceCategory][]string{
 
 var tagsByType = map[string]string{
 	"museum": "culture", "historical_landmark": "history", "historical_place": "history", "monument": "history",
-	"place_of_worship": "culture", "buddhist_temple": "culture", "church": "culture", "cultural_landmark": "culture",
+	"place_of_worship": "culture", "buddhist_temple": "culture", "church": "culture", "hindu_temple": "culture",
+	"mosque": "culture", "synagogue": "culture", "cultural_landmark": "culture",
 	"beach": "beach", "hiking_area": "adventure", "amusement_park": "family", "water_park": "family",
 	"zoo": "family", "aquarium": "family", "observation_deck": "view", "night_market": "night",
 }
@@ -146,13 +158,24 @@ func DefaultDurationMin(category entity.PlaceCategory) int {
 	return 60
 }
 
-// BoundsAround returns the lat/lng rectangle covering radiusKm around center.
+// BoundsAround returns the lat/lng rectangle covering radiusKm around center. Across the 180° meridian (Fiji) the
+// longitudes are inverted (low > high), as Google expects.
 func BoundsAround(center entity.GeoPoint, radiusKm float64) entity.GeoBounds {
 	const kmPerDegreeLat = 111.32
 	dLat := radiusKm / kmPerDegreeLat
-	dLng := radiusKm / (kmPerDegreeLat * math.Cos(center.Lat*math.Pi/180))
+	dLng := radiusKm / (kmPerDegreeLat * max(math.Cos(center.Lat*math.Pi/180), 0.01))
 	return entity.GeoBounds{
-		Low:  entity.GeoPoint{Lat: center.Lat - dLat, Lng: center.Lng - dLng},
-		High: entity.GeoPoint{Lat: center.Lat + dLat, Lng: center.Lng + dLng},
+		Low:  entity.GeoPoint{Lat: max(center.Lat-dLat, -90), Lng: wrapLng(center.Lng - dLng)},
+		High: entity.GeoPoint{Lat: min(center.Lat+dLat, 90), Lng: wrapLng(center.Lng + dLng)},
 	}
+}
+
+func wrapLng(lng float64) float64 {
+	switch {
+	case lng > 180:
+		return lng - 360
+	case lng < -180:
+		return lng + 360
+	}
+	return lng
 }

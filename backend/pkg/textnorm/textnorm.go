@@ -30,6 +30,17 @@ func SearchKey(s string) string {
 	return b.String()
 }
 
+// IsLatin reports whether every letter and digit of s survives SearchKey ("São Paulo" does; "東京" and "København" do
+// not, so their keys would be empty or name something else).
+func IsLatin(s string) bool {
+	for _, r := range norm.NFD.String(dStroke.Replace(s)) {
+		if (unicode.IsLetter(r) || unicode.IsDigit(r)) && SearchKey(string(r)) == "" {
+			return false
+		}
+	}
+	return true
+}
+
 // Slug makes a URL slug: no diacritics, lowercase, words joined by "-" ("Bến Tre" → "ben-tre", "TP. Hồ Chí Minh" →
 // "tp-ho-chi-minh"). Returns "" when nothing usable is left.
 func Slug(s string) string {

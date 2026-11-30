@@ -180,7 +180,7 @@ type CostsDto struct {
 	Notes     []CostNoteViewDto `json:"notes"`
 	Bill      rules.Bill        `json:"bill"`
 	Places    []TripPlaceDto    `json:"places"`
-	Estimate  *rules.PriceRange `json:"estimate_per_person"` // E2-S8 estimate, to compare
+	Estimate  *rules.PriceRange `json:"estimate_per_person"` // E2-S8 estimate, to compare; null abroad
 	CanManage bool              `json:"can_manage"`          // owner or treasurer: edit any note
 
 	// Settle up (Epic 7). Payouts are shown to the group's members only.

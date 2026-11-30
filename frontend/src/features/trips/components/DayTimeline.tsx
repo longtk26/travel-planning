@@ -123,7 +123,7 @@ function dayRoute(day: TItineraryDay) {
         destination: `place_id:${destination.google_place_id}`,
         ...(middle.length ? { waypoints: middle.map((p) => `place_id:${p.google_place_id}`).join("|") } : {}),
         mode: "driving",
-        region: "VN",
+        region: "VN", // abroad too: it decides how Google draws disputed borders
       })}`
     : null;
   return { link: `https://www.google.com/maps/dir/?${link}`, embed };

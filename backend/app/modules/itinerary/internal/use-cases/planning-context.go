@@ -20,7 +20,7 @@ type planningContext struct {
 	constraints rules.Constraints
 	frames      []rules.DayFrame
 	travel      rules.TravelFunc
-	local       transportin.ILocalModel // nil when the transport catalog failed: built-in ride-hailing estimate
+	local       transportin.ILocalModel // nil abroad, or when the transport catalog failed: built-in estimate
 	localMode   string                  // the trip's local mode, or the default (ride-hailing, else taxi)
 	stay        *stayin.Stay            // the chosen stay (Epic 4), nil when none or no longer available
 }
@@ -35,7 +35,7 @@ func (uc *ItineraryUseCases) loadPlanningContext(ctx context.Context, trip *enti
 	if err != nil {
 		return nil, exceptions.ErrInternalServerError("Failed to load places", err)
 	}
-	pc := newContext(trip, dest, uc.localModel(ctx, dest.ID))
+	pc := newContext(trip, dest, uc.localModel(ctx, dest))
 	pc.stay = uc.chosenStay(ctx, trip, "vi")
 	for i := range list {
 		f := toFacts(&list[i])
@@ -51,7 +51,7 @@ func (uc *ItineraryUseCases) loadReferencedContext(ctx context.Context, trip *en
 	if err != nil {
 		return nil, err
 	}
-	pc := newContext(trip, dest, uc.localModel(ctx, dest.ID))
+	pc := newContext(trip, dest, uc.localModel(ctx, dest))
 	pc.stay = uc.chosenStay(ctx, trip, "vi")
 	if err := uc.addPlaces(ctx, pc, placeIDs); err != nil {
 		return nil, err
@@ -86,13 +86,14 @@ func (uc *ItineraryUseCases) addPlaces(ctx context.Context, pc *planningContext,
 }
 
 // localModel loads the destination's local transport prices; a failure only degrades estimates, so it is logged.
-func (uc *ItineraryUseCases) localModel(ctx context.Context, destinationID string) transportin.ILocalModel {
-	if uc.transport == nil {
+// Abroad there are none (the catalog falls back to Vietnamese prices and apps).
+func (uc *ItineraryUseCases) localModel(ctx context.Context, dest discoveryin.PlanningDestination) transportin.ILocalModel {
+	if uc.transport == nil || dest.Abroad {
 		return nil
 	}
-	m, err := uc.transport.Local(ctx, destinationID)
+	m, err := uc.transport.Local(ctx, dest.ID)
 	if err != nil {
-		uc.logger.Warn().Err(err).Str("destination", destinationID).Msg("transport catalog unavailable: default travel estimates")
+		uc.logger.Warn().Err(err).Str("destination", dest.ID).Msg("transport catalog unavailable: default travel estimates")
 		return nil
 	}
 	return m
@@ -112,6 +113,9 @@ func newContext(trip *entity.Trip, dest discoveryin.PlanningDestination, local t
 	if local != nil {
 		pc.localMode = effectiveLocalMode(trip, local)
 		pc.travel = rules.NewTravel(legPricer(local, pc.localMode, trip.PartySize))
+	}
+	if dest.Abroad {
+		pc.travel = rules.TravelAbroad()
 	}
 	return pc
 }

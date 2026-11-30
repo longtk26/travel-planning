@@ -18,8 +18,9 @@ import (
 
 var _ out.IGeocoder = (*GeocodingClient)(nil)
 
-// GeocodingClient calls the Geocoding API, restricted to Vietnam, in the configured language. It uses the same API key
-// as Places (the Geocoding API must be enabled for it). Callers reserve the call first (reserveGoogleCall).
+// GeocodingClient calls the Geocoding API in the configured language, biased to Vietnam (a name that exists in several
+// countries means the Vietnamese one; anything else is found where it is). It uses the same API key as Places (the
+// Geocoding API must be enabled for it). Callers reserve the call first (reserveGoogleCall).
 type GeocodingClient struct {
 	httpClient *http.Client
 	apiKey     string
@@ -35,7 +36,7 @@ func NewGeocodingClient(cfg *configs.Config) out.IGeocoder {
 func (c *GeocodingClient) Enabled() bool { return c.apiKey != "" && c.endpoint != "" }
 
 func (c *GeocodingClient) Geocode(ctx context.Context, query string) (*out.GeocodeResult, error) {
-	return c.get(ctx, url.Values{"address": {query}, "components": {"country:VN"}})
+	return c.get(ctx, url.Values{"address": {query}, "region": {"vn"}})
 }
 
 func (c *GeocodingClient) GeocodePlace(ctx context.Context, placeID string) (*out.GeocodeResult, error) {
@@ -49,8 +50,9 @@ type geocodeResponse struct {
 		PlaceID           string   `json:"place_id"`
 		Types             []string `json:"types"`
 		AddressComponents []struct {
-			LongName string   `json:"long_name"`
-			Types    []string `json:"types"`
+			LongName  string   `json:"long_name"`
+			ShortName string   `json:"short_name"`
+			Types     []string `json:"types"`
 		} `json:"address_components"`
 		Geometry struct {
 			Location latLng `json:"location"`
@@ -123,6 +125,9 @@ func parseGeocode(body []byte) (*out.GeocodeResult, error) {
 		if slices.Contains(comp.Types, "administrative_area_level_1") {
 			res.Province = comp.LongName
 		}
+		if slices.Contains(comp.Types, "country") && isCountryCode(comp.ShortName) {
+			res.CountryCode = comp.ShortName
+		}
 	}
 	if res.Name == "" && len(g.AddressComponents) > 0 {
 		res.Name = g.AddressComponents[0].LongName
@@ -139,4 +144,9 @@ func capitalizeFirst(s string) string {
 	}
 	r[0] = unicode.ToUpper(r[0])
 	return string(r)
+}
+
+// isCountryCode: a country's short name is its ISO code in practice, but Google does not promise it.
+func isCountryCode(s string) bool {
+	return len(s) == 2 && s[0] >= 'A' && s[0] <= 'Z' && s[1] >= 'A' && s[1] <= 'Z'
 }

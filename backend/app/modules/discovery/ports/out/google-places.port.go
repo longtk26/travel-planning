@@ -36,6 +36,13 @@ type PlaceDetails struct {
 	Photos           []entity.PhotoRef
 	PrimaryType      string   // Text Search only
 	Types            []string // Text Search only
+	TimeZone         string   // IANA id; Text Search only, may be empty
+}
+
+// SearchArea is where a Text Search looks: only inside Bounds, with Region (ISO 3166-1 alpha-2, "" = none) as bias.
+type SearchArea struct {
+	Bounds entity.GeoBounds
+	Region string
 }
 
 // BusinessDetails is a business found by name/category (Epic 3 rental providers), with contact data.
@@ -59,10 +66,10 @@ type BusinessDetails struct {
 
 type IGooglePlacesProvider interface {
 	Enabled() bool
-	// SearchText runs Text Search restricted to bounds and returns up to maxResults (1-20), best match first.
-	SearchText(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]PlaceDetails, error)
+	// SearchText runs Text Search restricted to the area and returns up to maxResults (1-20), best match first.
+	SearchText(ctx context.Context, query string, area SearchArea, maxResults int) ([]PlaceDetails, error)
 	// SearchBusinesses is SearchText with a contact field mask (phone, website) instead of hours and photos.
-	SearchBusinesses(ctx context.Context, query string, bounds entity.GeoBounds, maxResults int) ([]BusinessDetails, error)
+	SearchBusinesses(ctx context.Context, query string, area SearchArea, maxResults int) ([]BusinessDetails, error)
 	// GetPlaceDetails uses the fixed sync field mask; returns ErrPlaceNotFound for unknown IDs.
 	GetPlaceDetails(ctx context.Context, googlePlaceID string) (*PlaceDetails, error)
 	// GetPhotoURI resolves a short-lived photo URL without exposing the API key.

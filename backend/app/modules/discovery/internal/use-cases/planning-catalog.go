@@ -47,7 +47,7 @@ func (uc *DiscoveryUseCases) planningDestination(ctx context.Context, d *entity.
 		}
 	}
 	return discoveryin.PlanningDestination{ID: d.ID, Slug: d.Slug, SlugEn: d.SlugEn, NameVi: d.Name.Vi, NameEn: d.Name.En,
-		Requested: d.IsRequested()}, nil
+		Requested: d.IsRequested(), Abroad: !d.InVietnam(), CountryCode: d.CountryCode}, nil
 }
 
 func (uc *DiscoveryUseCases) ListPlanningPlaces(ctx context.Context, destinationID string) ([]discoveryin.PlanningPlace, error) {

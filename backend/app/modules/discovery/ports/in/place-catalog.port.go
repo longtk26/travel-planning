@@ -29,6 +29,10 @@ type PlanningDestination struct {
 	NameEn string
 	// Requested: prepared on a traveller's request, with places only (no curated stays, transport or templates).
 	Requested bool
+	// Abroad: outside Vietnam, so our Vietnamese prices and transport do not apply. CountryCode is ISO 3166-1 alpha-2,
+	// "" when unknown.
+	Abroad      bool
+	CountryCode string
 }
 
 type GeoPoint struct {
@@ -36,7 +40,7 @@ type GeoPoint struct {
 	Lng float64
 }
 
-// WeeklyInterval is an opening interval in minutes since Sunday 00:00, Vietnam time: [Open, Close).
+// WeeklyInterval is an opening interval in minutes since Sunday 00:00, local to the destination: [Open, Close).
 type WeeklyInterval struct {
 	Open  int
 	Close int

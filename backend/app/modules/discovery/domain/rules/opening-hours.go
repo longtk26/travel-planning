@@ -40,9 +40,22 @@ func WeeklyIntervals(oh *entity.OpeningHours) []entity.WeeklyInterval {
 	return out
 }
 
-// MinuteOfWeek returns minutes since Sunday 00:00 in Vietnam time.
-func MinuteOfWeek(t time.Time) int {
-	local := t.In(vntime.Location)
+// Location is where the destination's clocks are: opening hours are local to it. Vietnam time when its zone is unknown.
+func Location(d *entity.Destination, now time.Time) *time.Location {
+	name := d.Zone(now)
+	if name == "" {
+		return vntime.Location
+	}
+	loc, err := time.LoadLocation(name)
+	if err != nil {
+		return vntime.Location
+	}
+	return loc
+}
+
+// MinuteOfWeek returns minutes since Sunday 00:00 on loc's clocks.
+func MinuteOfWeek(t time.Time, loc *time.Location) int {
+	local := t.In(loc)
 	return int(local.Weekday())*minutesPerDay + local.Hour()*60 + local.Minute()
 }
 
@@ -56,11 +69,11 @@ func IsOpenAt(intervals []entity.WeeklyInterval, minuteOfWeek int) bool {
 }
 
 // IsOpenNow returns nil when opening hours are unknown.
-func IsOpenNow(oh *entity.OpeningHours, now time.Time) *bool {
+func IsOpenNow(oh *entity.OpeningHours, now time.Time, loc *time.Location) *bool {
 	if oh == nil || len(oh.Periods) == 0 {
 		return nil
 	}
-	open := IsOpenAt(WeeklyIntervals(oh), MinuteOfWeek(now))
+	open := IsOpenAt(WeeklyIntervals(oh), MinuteOfWeek(now, loc))
 	return &open
 }
 

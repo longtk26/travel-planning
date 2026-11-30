@@ -104,6 +104,12 @@ func EstimateTravel(partySize int) TravelFunc {
 	})
 }
 
+// TravelAbroad estimates legs outside Vietnam: by car, without a cost (our fares are Vietnamese) and without motorbike
+// taxis, which few countries have.
+func TravelAbroad() TravelFunc {
+	return NewTravel(func(int) (TravelMode, int, int64, int64) { return ModeCar, pickupWaitMin, 0, 0 })
+}
+
 // roundVnd rounds to the nearest 1.000 ₫.
 func roundVnd(v int64) int64 {
 	return (v + 500) / 1000 * 1000

@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, MapPin } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { fetchDestinationOverview } from "@/features/destinations/api/destinations-api";
+import { locationLabel } from "@/features/destinations/format";
 import { fetchPlaces } from "@/features/places/api/places-api";
 import { PlaceBrowser } from "@/features/places/components/PlaceBrowser";
 import { PlaceCardSkeleton } from "@/features/places/components/PlaceCard";
@@ -55,6 +56,7 @@ async function Browse({ params, searchParams }: Props) {
   if (destination !== slug) {
     permanentRedirect(routes.places(lang, slug, filtersToSearchParams(filters).toString()));
   }
+  const location = locationLabel(lang, overview);
   const firstPage = await fetchPlaces(slug, filters, 1, lang);
 
   return (
@@ -68,11 +70,15 @@ async function Browse({ params, searchParams }: Props) {
             <ArrowLeft className="size-4" aria-hidden />
             {overview.name}
           </Link>
-          <span className="text-border" aria-hidden>/</span>
-          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-            <MapPin className="size-3.5 text-primary" aria-hidden />
-            {overview.province}
-          </span>
+          {location && (
+            <>
+              <span className="text-border" aria-hidden>/</span>
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                <MapPin className="size-3.5 text-primary" aria-hidden />
+                {location}
+              </span>
+            </>
+          )}
         </div>
 
         <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">

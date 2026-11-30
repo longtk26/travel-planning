@@ -58,7 +58,7 @@ func (uc *DiscoveryUseCases) ListPlaces(ctx context.Context, destinationSlug str
 		filter.Area = &area
 	}
 	if query.OpenNow {
-		minute := rules.MinuteOfWeek(now)
+		minute := rules.MinuteOfWeek(now, rules.Location(d, now))
 		filter.OpenAtMinuteOfWeek = &minute
 	}
 	if query.Lat != nil {
@@ -71,7 +71,7 @@ func (uc *DiscoveryUseCases) ListPlaces(ctx context.Context, destinationSlug str
 	}
 
 	return dto.PlacePageDto{
-		Items: uc.placeCards(places, now, filter.Near),
+		Items: uc.placeCards(d, places, now, filter.Near),
 		Meta:  dto.PageMetaDto{Page: page, PageSize: pageSize, Total: total},
 	}, nil
 }

@@ -11,7 +11,7 @@ const (
 	CategoryNature     = "nature"
 )
 
-// WeeklyInterval is an opening interval in minutes since Sunday 00:00 (Vietnam time): [Open, Close).
+// WeeklyInterval is an opening interval in minutes since Sunday 00:00 (local to the destination): [Open, Close).
 type WeeklyInterval struct {
 	Open  int
 	Close int

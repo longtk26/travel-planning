@@ -34,10 +34,16 @@ type Destination struct {
 	BudgetPerDayMaxVnd int64
 	Status             string
 	Origin             string
+	CountryCode        string
+	TimeZone           string
 	SearchKey          string
 	SortOrder          int
 	PlacesDiscoveredAt *time.Time
 	PlaceCount         int `gorm:"->;-:migration"` // read-only, selected by DestinationRepository.List
+
+	GoogleTimeZone          string // Google content, ≤ 30 days
+	GoogleTimeZoneFetchedAt *time.Time
+	GoogleTimeZoneExpiresAt *time.Time
 
 	CreatedAt time.Time `gorm:"autoCreateTime"`
 	UpdatedAt time.Time `gorm:"autoUpdateTime"`
@@ -69,6 +75,7 @@ type GeocodeCache struct {
 	GooglePlaceID string
 	Name          string
 	Province      string
+	CountryCode   string
 	Types         jsonb.JSONB[[]string]
 	Lat           float64
 	Lng           float64

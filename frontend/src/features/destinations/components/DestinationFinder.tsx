@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
-import { Compass, LoaderCircle, MapPin, Route, Search, Sparkles } from "lucide-react";
+import { Compass, LoaderCircle, MapPin, Route, Search, Sparkles, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SignInButton } from "@/features/auth/components/SignInButton";
@@ -14,7 +14,9 @@ import { routes } from "@/i18n/routes";
 import { t } from "@/i18n/translate";
 import { ApiError } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
+import { countryName } from "@/lib/format";
 import { lookupDestination, requestDestination } from "../api/destinations-api";
+import { isAbroad, locationLabel } from "../format";
 import type { TDestinationCard, TDestinationLookup } from "../types";
 
 /** Google Maps Embed API: free and unlimited; a browser key restricted to the Embed API and our referrers. */
@@ -40,17 +42,24 @@ export type TFinderStrings = {
   error: string;
   mapTitle: string;
   requested: string;
+  abroadHint: string;
+  chinaNote: string;
 };
 
 type Target = "places" | "plan";
 
+/** Google is blocked in mainland China and knows few places there. */
+const CHINA = "CN";
+
+// region stays "VN" wherever the destination is: it decides how Google draws disputed borders, and our readers must
+// see Vietnam's, never another country's.
 function mapSrc(lang: TLocale, result: TDestinationLookup | null, selected: TDestinationCard | null): string {
   const base = { key: embedKey ?? "", language: lang, region: "VN" };
   if (result?.area) {
     return `https://www.google.com/maps/embed/v1/place?${new URLSearchParams({ ...base, q: `place_id:${result.area.place_id}` })}`;
   }
   if (selected) {
-    const q = [selected.name, selected.province, "Việt Nam"].filter(Boolean).join(", ");
+    const q = [selected.name, selected.province, countryName(lang, selected.country_code)].filter(Boolean).join(", ");
     return `https://www.google.com/maps/embed/v1/place?${new URLSearchParams({ ...base, q })}`;
   }
   return `https://www.google.com/maps/embed/v1/view?${new URLSearchParams({ ...base, center: "16.2,106.4", zoom: "5" })}`;
@@ -107,6 +116,7 @@ export function DestinationFinder({ lang, initialQuery, strings: s }: { lang: TL
 
   const result = lookup.data ?? null;
   const selected = result?.destinations.find((d) => d.slug === selectedSlug) ?? null;
+  const areaLocation = result?.area ? locationLabel(lang, result.area) : "";
   const requestError = request.error instanceof ApiError ? request.error : null;
 
   return (
@@ -152,6 +162,7 @@ export function DestinationFinder({ lang, initialQuery, strings: s }: { lang: TL
                 const active = d.slug === (selected?.slug ?? "");
                 const slug = lang === "en" ? d.slug_en : d.slug;
                 const requested = d.origin === "requested";
+                const location = locationLabel(lang, d);
                 // A requested destination may still be preparing: its page waits, then goes on to the target.
                 const href = (target: Target) =>
                   requested ? `${routes.destination(lang, slug)}?then=${target}` : target === "plan" ? routes.plan(lang, slug) : routes.places(lang, slug);
@@ -168,11 +179,11 @@ export function DestinationFinder({ lang, initialQuery, strings: s }: { lang: TL
                         <span className="flex min-w-0 flex-col">
                           <span className="font-semibold text-foreground">{d.name}</span>
                           <span className="text-xs text-muted-foreground">
-                            {d.province}
-                            {requested && ` · ${s.requested}`}
+                            {[location, requested && s.requested].filter(Boolean).join(" · ")}
                           </span>
                         </span>
                       </button>
+                      {active && d.country_code === CHINA && <ChinaNote text={s.chinaNote} />}
                       {active && <Actions seePlaces={s.seePlaces} plan={s.plan} placesHref={href("places")} planHref={href("plan")} />}
                     </div>
                   </li>
@@ -188,14 +199,18 @@ export function DestinationFinder({ lang, initialQuery, strings: s }: { lang: TL
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="font-semibold text-foreground">
                     {result.area.name}
-                    {result.area.province && result.area.province !== result.area.name && (
-                      <span className="font-normal text-muted-foreground"> · {result.area.province}</span>
+                    {areaLocation && areaLocation !== result.area.name && (
+                      <span className="font-normal text-muted-foreground"> · {areaLocation}</span>
                     )}
                   </span>
                   <span className="text-xs font-medium tracking-wide text-pine-foreground uppercase">{s.newTitle}</span>
-                  <span className="text-sm leading-relaxed text-muted-foreground">{t(s.newHint, { name: result.area.name })}</span>
+                  <span className="text-sm leading-relaxed text-muted-foreground">
+                    {t(s.newHint, { name: result.area.name })}
+                    {isAbroad(result.area) && ` ${s.abroadHint}`}
+                  </span>
                 </span>
               </div>
+              {result.area.country_code === CHINA && <ChinaNote text={s.chinaNote} />}
               {!meLoading && !user ? (
                 <SignInButton label={s.signIn} variant="outline" className="h-10 w-fit" />
               ) : (
@@ -246,6 +261,15 @@ export function DestinationFinder({ lang, initialQuery, strings: s }: { lang: TL
         />
       )}
     </section>
+  );
+}
+
+function ChinaNote({ text }: { text: string }) {
+  return (
+    <p className="flex items-start gap-2 rounded-xl bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-foreground">
+      <TriangleAlert className="mt-0.5 size-4 shrink-0 text-ochre" aria-hidden />
+      {text}
+    </p>
   );
 }
 

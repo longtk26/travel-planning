@@ -23,6 +23,7 @@ type DestinationCardDto struct {
 	BestMonths      []int               `json:"best_months"`
 	Status          string              `json:"status"` // published | coming_soon
 	Origin          string              `json:"origin"` // curated | requested
+	CountryCode     string              `json:"country_code"`
 	PlaceCount      int                 `json:"place_count"`
 }
 
@@ -75,10 +76,11 @@ type DestinationOverviewDto struct {
 	Seo             SeoDto              `json:"seo"`
 
 	// Destinations on request: places only, prepared in the background.
-	Origin    string `json:"origin"`               // curated | requested
-	PrepState string `json:"prep_state"`           // queued | running | ready | failed (curated: ready)
-	PrepError string `json:"prep_error,omitempty"` // failed: quota (try again later) | no_places
-	PlaceID   string `json:"place_id,omitempty"`   // requested: the Google place id, to ask again after a failure
+	Origin      string `json:"origin"` // curated | requested
+	CountryCode string `json:"country_code"`
+	PrepState   string `json:"prep_state"`           // queued | running | ready | failed (curated: ready)
+	PrepError   string `json:"prep_error,omitempty"` // failed: quota (try again later) | no_places
+	PlaceID     string `json:"place_id,omitempty"`   // requested: the Google place id, to ask again after a failure
 }
 
 // DestinationLookupQueryDto is the homepage search ("where do you want to go?").
@@ -97,11 +99,13 @@ type DestinationLookupDto struct {
 
 // LookupAreaDto is Google content (Geocoding): shown, never kept beyond 30 days.
 type LookupAreaDto struct {
-	PlaceID  string           `json:"place_id"`
-	Name     string           `json:"name"`
-	Province string           `json:"province"`
-	Center   GeoPointDto      `json:"center"`
-	Bounds   entity.GeoBounds `json:"bounds"`
+	PlaceID  string `json:"place_id"`
+	Name     string `json:"name"`
+	Province string `json:"province"`
+	// CountryCode is ISO 3166-1 alpha-2, "" when unknown. Outside VN there is no cost estimate; CN gets a warning.
+	CountryCode string           `json:"country_code"`
+	Center      GeoPointDto      `json:"center"`
+	Bounds      entity.GeoBounds `json:"bounds"`
 }
 
 type RequestDestinationDto struct {

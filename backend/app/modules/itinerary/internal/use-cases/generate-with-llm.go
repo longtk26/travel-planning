@@ -143,6 +143,7 @@ func buildProposalRequest(pc *planningContext, locked [][]entity.Item) (itinerar
 	}
 	req := itineraryout.ProposalRequest{
 		Destination: pc.destination.NameVi,
+		Country:     pc.destination.CountryCode,
 		PartySize:   trip.PartySize,
 		Budget:      string(trip.BudgetLevel),
 		Pace:        string(trip.Pace),

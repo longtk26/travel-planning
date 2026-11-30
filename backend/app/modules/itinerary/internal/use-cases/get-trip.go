@@ -44,7 +44,11 @@ func (uc *ItineraryUseCases) tripDetail(ctx context.Context, trip *entity.Trip, 
 	}
 	lang = normLang(lang)
 	days := pc.withStay(itinerary.Days)
-	out := uc.buildDetail(pc, days, lang, uc.guide(ctx, trip, lang))
+	var guide *transportin.Guide
+	if !pc.destination.Abroad { // the guide lists Vietnamese ride apps and taxis
+		guide = uc.guide(ctx, trip, lang)
+	}
+	out := uc.buildDetail(pc, days, lang, guide)
 	out.Stay = uc.stayInfo(ctx, pc, days, lang)
 	return out, nil
 }
@@ -86,6 +90,9 @@ func (uc *ItineraryUseCases) buildDetail(pc *planningContext, days []entity.Day,
 				place = pc.places[*it.PlaceID]
 			}
 			cost, category, exact := rules.ItemCost(it, place, trip.BudgetLevel)
+			if pc.destination.Abroad { // our prices are Vietnamese: only what the traveller entered
+				cost, exact = rules.OwnCost(it)
+			}
 			costItems = append(costItems, rules.CostItem{Category: category, PerPerson: cost})
 			item := dto.ItemDto{
 				ID: it.ID, Type: string(it.Type), Kind: it.Kind, StartMin: it.StartMin, EndMin: it.EndMin,
@@ -153,9 +160,12 @@ func (uc *ItineraryUseCases) buildDetail(pc *planningContext, days []entity.Day,
 	if total, units, ok := stayCost(trip, pc.stay); ok {
 		costIn.Accommodation, costIn.StayUnits = &total, units
 	}
-	out.Cost = rules.EstimateCost(costIn)
-	if (rt.outbound == nil) != (rt.ret == nil) {
-		out.Cost.Notes = append(out.Cost.Notes, "intercity_one_way")
+	if !pc.destination.Abroad {
+		cost := rules.EstimateCost(costIn)
+		if (rt.outbound == nil) != (rt.ret == nil) {
+			cost.Notes = append(cost.Notes, "intercity_one_way")
+		}
+		out.Cost = &cost
 	}
 	out.Transport = dto.TripTransportInfoDto{
 		LocalMode: pc.localMode, LocalChosen: trip.Transport.LocalMode != "" && trip.Transport.LocalMode == pc.localMode,
@@ -214,7 +224,7 @@ func destinationRef(pc *planningContext, lang string) dto.DestinationRefDto {
 		name = pc.destination.NameEn
 	}
 	return dto.DestinationRefDto{ID: pc.destination.ID, Slug: pc.destination.Slug, SlugEn: pc.destination.SlugEn, Name: name,
-		Requested: pc.destination.Requested}
+		Requested: pc.destination.Requested, Abroad: pc.destination.Abroad, CountryCode: pc.destination.CountryCode}
 }
 
 func placeDto(id string, p *entity.PlaceFacts) *dto.ItemPlaceDto {

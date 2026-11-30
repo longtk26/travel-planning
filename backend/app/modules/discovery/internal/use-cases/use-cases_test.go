@@ -14,6 +14,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
+	"github.com/longtk26/travel-planning/backend/pkg/vntime"
 )
 
 var ctx = context.Background()
@@ -130,7 +131,7 @@ func TestListPlacesBuildsFilterAndComputesOpenNowAndDistance(t *testing.T) {
 	if len(got.Tags) != 2 || got.Tags[0] != "sunrise" || got.Tags[1] != "check-in" {
 		t.Errorf("tags = %v", got.Tags)
 	}
-	if got.OpenAtMinuteOfWeek == nil || *got.OpenAtMinuteOfWeek != rules.MinuteOfWeek(testNow) {
+	if got.OpenAtMinuteOfWeek == nil || *got.OpenAtMinuteOfWeek != rules.MinuteOfWeek(testNow, vntime.Location) {
 		t.Errorf("open-now minute = %v", got.OpenAtMinuteOfWeek)
 	}
 

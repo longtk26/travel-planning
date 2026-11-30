@@ -101,7 +101,7 @@ func (uc *ItineraryUseCases) costs(ctx context.Context, a *tripAccess, lang stri
 			}
 		}
 	}
-	if est, err := uc.tripDetail(ctx, a.trip, lang); err == nil {
+	if est, err := uc.tripDetail(ctx, a.trip, lang); err == nil && est.Cost != nil {
 		out.Estimate = &est.Cost.PerPerson
 	}
 	if err := uc.settleView(ctx, a, members, payments, &out); err != nil {

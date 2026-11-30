@@ -18,6 +18,8 @@ export type TDestinationCard = {
   status: TDestinationStatus;
   /** requested = prepared on a traveller's request: places only (no curated stays, transport or photo). */
   origin: TDestinationOrigin;
+  /** ISO 3166-1 alpha-2; "" when unknown (open sea, disputed islands). */
+  country_code: string;
   place_count: number;
 };
 
@@ -36,6 +38,7 @@ export type TLookupArea = {
   place_id: string;
   name: string;
   province: string;
+  country_code: string;
   center: TGeoPoint;
   bounds: { low: TGeoPoint; high: TGeoPoint };
 };
@@ -71,6 +74,7 @@ export type TDestinationOverview = {
   place_count: number;
   seo: { title: string; description: string; canonical_slug: string; alternates: Record<string, string> };
   origin: TDestinationOrigin;
+  country_code: string;
   prep_state: TPrepState;
   prep_error?: "quota" | "no_places" | "error";
   place_id?: string;

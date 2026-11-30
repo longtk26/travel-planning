@@ -48,7 +48,7 @@ func (p *ClaudeProposer) Enabled() bool { return p.client != nil }
 func (p *ClaudeProposer) Model() string { return p.model }
 
 // systemPrompt is fixed so it can be cached; everything trip-specific goes in the user message.
-const systemPrompt = `You plan trips in Vietnam for a travel app. Given a trip and a list of candidate places, you decide
+const systemPrompt = `You plan trips for a Vietnamese travel app. Given a trip and a list of candidate places, you decide
 which places the group visits on each day and in what order, and which restaurant they eat at for each meal.
 
 The app's scheduler assigns the exact times and enforces opening hours, travel time and meal windows after you answer,
@@ -118,6 +118,9 @@ func (p *ClaudeProposer) Propose(ctx context.Context, req itineraryout.ProposalR
 func buildUserMessage(req itineraryout.ProposalRequest) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "Destination: %s\nGroup: %d people, budget %s, pace %s\n", req.Destination, req.PartySize, req.Budget, req.Pace)
+	if req.Country != "" {
+		fmt.Fprintf(&b, "Country (ISO code): %s\n", req.Country)
+	}
 	if len(req.Interests) > 0 {
 		fmt.Fprintf(&b, "Interests: %s\n", strings.Join(req.Interests, ", "))
 	}

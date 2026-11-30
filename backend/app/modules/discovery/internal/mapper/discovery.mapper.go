@@ -9,6 +9,7 @@ import (
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain/entity"
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/dto"
 	"github.com/longtk26/travel-planning/backend/pkg/jsonb"
+	"github.com/longtk26/travel-planning/backend/pkg/vntime"
 )
 
 const googleMapsProvider = "Google Maps"
@@ -42,10 +43,15 @@ func (m *DiscoveryMapper) DestinationModelToEntity(d *models.Destination) *entit
 		BudgetPerDayMaxVnd: d.BudgetPerDayMaxVnd,
 		Status:             entity.DestinationStatus(d.Status),
 		Origin:             entity.DestinationOrigin(d.Origin),
+		CountryCode:        d.CountryCode,
+		TimeZone:           d.TimeZone,
 		SortOrder:          d.SortOrder,
 		SearchKey:          d.SearchKey,
 		PlacesDiscoveredAt: d.PlacesDiscoveredAt,
 		PlaceCount:         d.PlaceCount,
+
+		GoogleTimeZone:          d.GoogleTimeZone,
+		GoogleTimeZoneExpiresAt: d.GoogleTimeZoneExpiresAt,
 	}
 }
 
@@ -77,6 +83,8 @@ func (m *DiscoveryMapper) DestinationEntityToModel(d *entity.Destination) models
 		BudgetPerDayMaxVnd: d.BudgetPerDayMaxVnd,
 		Status:             string(d.Status),
 		Origin:             originOrCurated(d.Origin),
+		CountryCode:        d.CountryCode,
+		TimeZone:           d.TimeZone,
 		SearchKey:          d.SearchKey,
 		SortOrder:          d.SortOrder,
 	}
@@ -102,6 +110,8 @@ func (m *DiscoveryMapper) DestinationSeedToEntity(s *dto.DestinationSeedDto) *en
 		BudgetPerDayMaxVnd: s.BudgetPerDay.MaxVnd,
 		Status:             entity.DestinationStatus(s.Status),
 		SortOrder:          s.SortOrder,
+		CountryCode:        entity.CountryVietnam, // curated destinations are all Vietnamese
+		TimeZone:           vntime.Location.String(),
 	}
 }
 
@@ -255,6 +265,7 @@ func (m *DiscoveryMapper) DestinationToCard(d *entity.Destination, lang entity.L
 		BestMonths:      nonNil(d.BestMonths),
 		Status:          string(d.Status),
 		Origin:          originOrCurated(d.Origin),
+		CountryCode:     d.CountryCode,
 		PlaceCount:      d.PlaceCount,
 	}
 }
@@ -296,8 +307,9 @@ func (m *DiscoveryMapper) DestinationToOverview(d *entity.Destination, lang enti
 			CanonicalSlug: canonical,
 			Alternates:    map[string]string{string(entity.LangVi): d.Slug, string(entity.LangEn): d.SlugEn},
 		},
-		Origin:    originOrCurated(d.Origin),
-		PrepState: string(entity.PrepReady),
+		Origin:      originOrCurated(d.Origin),
+		CountryCode: d.CountryCode,
+		PrepState:   string(entity.PrepReady),
 	}
 }
 

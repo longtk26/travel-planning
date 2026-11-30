@@ -157,7 +157,7 @@ func (imp *placeImport) resolveGoogle(ctx context.Context, place *entity.Place, 
 		details, err = imp.uc.google.GetPlaceDetails(ctx, *place.GooglePlaceID)
 	} else {
 		var results []discoveryout.PlaceDetails
-		results, err = imp.uc.google.SearchText(ctx, row.Query, imp.destination.Bounds, 5)
+		results, err = imp.uc.google.SearchText(ctx, row.Query, searchArea(imp.destination), 5)
 		if err == nil && len(results) == 0 {
 			err = discoveryout.ErrPlaceNotFound
 		}

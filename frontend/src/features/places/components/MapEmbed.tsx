@@ -1,6 +1,7 @@
 /**
  * Google Maps Embed API (free, unlimited). Needs a browser key restricted by HTTP referrer to the
  * Maps Embed API only; never the server's Places key. Renders nothing when the key is not set.
+ * region is always VN, abroad too: it decides how Google draws disputed borders.
  */
 const embedKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY;
 

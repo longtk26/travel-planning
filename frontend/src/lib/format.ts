@@ -20,6 +20,12 @@ export function formatNumber(lang: TLocale, value: number, fractionDigits = 0): 
   }).format(value);
 }
 
+/** Country name from its ISO code, in the UI language; "" when unknown. */
+export function countryName(lang: TLocale, code: string): string {
+  if (!/^[A-Z]{2}$/.test(code)) return "";
+  return new Intl.DisplayNames(intlLocale[lang], { type: "region", fallback: "none" }).of(code) ?? "";
+}
+
 export function formatDistance(lang: TLocale, meters: number): string {
   if (meters < 1000) return `${formatNumber(lang, Math.round(meters / 10) * 10)} m`;
   return `${formatNumber(lang, meters / 1000, 1)} km`;

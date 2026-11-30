@@ -68,11 +68,31 @@ type Destination struct {
 	BudgetPerDayMaxVnd int64
 	Status             DestinationStatus
 	Origin             DestinationOrigin // "" is read as curated
+	CountryCode        string            // ISO 3166-1 alpha-2; "" when Google gives none (open sea, disputed islands)
+	TimeZone           string            // IANA zone from our own lookup, see Zone
 	SortOrder          int
 	SearchKey          string // diacritic-free key derived from names, see rules.DestinationSearchKey
 
 	PlacesDiscoveredAt *time.Time // last successful Google discovery run; nil = never
 	PlaceCount         int        // read model: visible places (filled by List)
+
+	// Google's time zone, more exact than ours in countries with several; Google content, read only until it expires.
+	GoogleTimeZone          string
+	GoogleTimeZoneExpiresAt *time.Time
+}
+
+// CountryVietnam is the only country with curated content, prices and transport.
+const CountryVietnam = "VN"
+
+// InVietnam reports whether our Vietnamese prices, transport and stays apply.
+func (d *Destination) InVietnam() bool { return d.CountryCode == CountryVietnam }
+
+// Zone is the IANA time zone in use at now: Google's while it may be kept, otherwise ours.
+func (d *Destination) Zone(now time.Time) string {
+	if d.GoogleTimeZone != "" && d.GoogleTimeZoneExpiresAt != nil && now.Before(*d.GoogleTimeZoneExpiresAt) {
+		return d.GoogleTimeZone
+	}
+	return d.TimeZone
 }
 
 // IsRequested reports a destination prepared on request rather than curated.
@@ -109,6 +129,7 @@ type GeocodedArea struct {
 	GooglePlaceID string
 	Name          string
 	Province      string
+	CountryCode   string
 	Types         []string
 	Center        GeoPoint
 	Viewport      GeoBounds

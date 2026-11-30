@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 	"time"
 
 	"github.com/longtk26/travel-planning/backend/app/modules/discovery/domain"
@@ -13,6 +14,7 @@ import (
 	discoveryout "github.com/longtk26/travel-planning/backend/app/modules/discovery/ports/out"
 	"github.com/longtk26/travel-planning/backend/pkg/exceptions"
 	"github.com/longtk26/travel-planning/backend/pkg/textnorm"
+	"github.com/longtk26/travel-planning/backend/pkg/timezone"
 )
 
 // Destinations on request. A traveller types where they want to go; known destinations match by name, anything else
@@ -47,7 +49,7 @@ func (uc *DiscoveryUseCases) LookupDestination(ctx context.Context, q, lang stri
 	}
 	out := dto.DestinationLookupDto{Destinations: []dto.DestinationCardDto{}, MapSearch: uc.geocoder.Enabled()}
 
-	known, err := uc.destinations.List(ctx, domain.DestinationFilter{SearchKey: key, Statuses: publishedStatuses()})
+	known, err := uc.destinationsNamed(ctx, key)
 	if err != nil {
 		return out, exceptions.ErrInternalServerError("Failed to search destinations", err)
 	}
@@ -72,7 +74,7 @@ func (uc *DiscoveryUseCases) LookupDestination(ctx context.Context, q, lang stri
 		return out, nil
 	case area == nil || !area.Found:
 		return out, nil
-	case rules.AreaAcceptable(area.Types) != nil:
+	case rules.AreaAcceptable(area) != nil:
 		out.TooBroad = true
 		return out, nil
 	}
@@ -85,10 +87,22 @@ func (uc *DiscoveryUseCases) LookupDestination(ctx context.Context, q, lang stri
 		return out, nil
 	}
 	out.Area = &dto.LookupAreaDto{
-		PlaceID: area.GooglePlaceID, Name: area.Name, Province: area.Province,
+		PlaceID: area.GooglePlaceID, Name: area.Name, Province: area.Province, CountryCode: area.CountryCode,
 		Center: dto.GeoPointDto{Lat: area.Center.Lat, Lng: area.Center.Lng}, Bounds: area.Viewport,
 	}
 	return out, nil
+}
+
+// destinationsNamed lists the published destinations a search names, without Google.
+func (uc *DiscoveryUseCases) destinationsNamed(ctx context.Context, key string) ([]entity.Destination, error) {
+	if !rules.MatchesNames(key) {
+		return nil, nil
+	}
+	found, err := uc.destinations.List(ctx, domain.DestinationFilter{SearchKey: key, Statuses: publishedStatuses()})
+	if err != nil {
+		return nil, err
+	}
+	return slices.DeleteFunc(found, func(d entity.Destination) bool { return !rules.NameMatches(&d, key) }), nil
 }
 
 // geocode returns the cached result for the query, or calls Google once (reserved) and caches it ≤ 30 days.
@@ -111,6 +125,7 @@ func (uc *DiscoveryUseCases) geocode(ctx context.Context, key, query string) (*e
 	area := &entity.GeocodedArea{QueryKey: key, Found: res != nil, FetchedAt: now, ExpiresAt: now.Add(rules.GeoTTL)}
 	if res != nil {
 		area.GooglePlaceID, area.Name, area.Province, area.Types = res.PlaceID, res.Name, res.Province, res.Types
+		area.CountryCode = res.CountryCode
 		area.Center, area.Viewport = res.Center, res.Viewport
 	}
 	if err := uc.destinations.SaveGeocode(ctx, area); err != nil {
@@ -132,7 +147,7 @@ func (uc *DiscoveryUseCases) destinationForArea(ctx context.Context, area *entit
 	if err != nil {
 		return nil, err
 	}
-	return rules.ContainingDestination(all, area.Center), nil
+	return rules.ContainingDestination(all, area.Center, area.CountryCode), nil
 }
 
 // RequestDestination turns a place found by LookupDestination into a destination and queues its preparation.
@@ -156,7 +171,7 @@ func (uc *DiscoveryUseCases) RequestDestination(ctx context.Context, userID stri
 	if err != nil {
 		return dto.RequestDestinationResultDto{}, exceptions.ErrInternalServerError("Failed to load the place", err)
 	}
-	if err := rules.AreaAcceptable(area.Types); err != nil {
+	if err := rules.AreaAcceptable(area); err != nil {
 		return dto.RequestDestinationResultDto{}, exceptions.ErrBadRequest(err.Error(), nil)
 	}
 
@@ -209,6 +224,7 @@ func (uc *DiscoveryUseCases) newRequestedDestination(ctx context.Context, area *
 		Center: area.Center, RadiusKm: radius, Bounds: rules.BoundsAround(area.Center, radius),
 		BestMonths: []int{}, TypicalWeather: []entity.MonthlyWeather{}, TopAreas: []entity.DestinationArea{},
 		Status: entity.DestinationPublished, Origin: entity.OriginRequested, SortOrder: requestedSortOrder,
+		CountryCode: area.CountryCode, TimeZone: timezone.Nearest(area.CountryCode, area.Center.Lat, area.Center.Lng),
 	}
 	d.SearchKey = rules.DestinationSearchKey(d)
 	if err := rules.ValidateDestination(d); err != nil {
@@ -244,6 +260,9 @@ func (uc *DiscoveryUseCases) PrepareDestinations(ctx context.Context) (bool, err
 	uc.refreshGeometry(ctx, now)
 	if err := uc.destinations.PurgeGeocodes(ctx, now); err != nil {
 		uc.logger.Warn().Err(err).Msg("Failed to purge expired geocoding results")
+	}
+	if err := uc.destinations.PurgeGoogleTimeZones(ctx, now); err != nil {
+		uc.logger.Warn().Err(err).Msg("Failed to purge expired time zones")
 	}
 	if !uc.google.Enabled() {
 		return false, nil

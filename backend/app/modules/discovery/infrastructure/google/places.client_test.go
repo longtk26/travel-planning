@@ -126,19 +126,33 @@ func TestSearchTextRestrictsToBounds(t *testing.T) {
 		var body map[string]any
 		_ = json.NewDecoder(r.Body).Decode(&body)
 		rect := body["locationRestriction"].(map[string]any)["rectangle"].(map[string]any)
-		if rect["low"].(map[string]any)["latitude"].(float64) != 11.85 || body["textQuery"] != "Hồ Xuân Hương" || body["pageSize"].(float64) != 10 {
+		if rect["low"].(map[string]any)["latitude"].(float64) != 11.85 || body["textQuery"] != "Hồ Xuân Hương" || body["pageSize"].(float64) != 10 || body["regionCode"] != "TH" {
 			t.Errorf("unexpected body %v", body)
 		}
-		_, _ = w.Write([]byte(`{"places": [{"id": "ChIJlake", "displayName": {"text": "Hồ Xuân Hương"}, "rating": 4.5, "userRatingCount": 30000, "primaryType": "lake", "types": ["lake", "tourist_attraction"]}]}`))
+		_, _ = w.Write([]byte(`{"places": [{"id": "ChIJlake", "displayName": {"text": "Hồ Xuân Hương"}, "rating": 4.5, "userRatingCount": 30000, "primaryType": "lake", "types": ["lake", "tourist_attraction"], "timeZone": {"id": "Asia/Bangkok"}}]}`))
 	})
-	results, err := c.SearchText(context.Background(), "Hồ Xuân Hương", entity.GeoBounds{
+	results, err := c.SearchText(context.Background(), "Hồ Xuân Hương", out.SearchArea{Region: "TH", Bounds: entity.GeoBounds{
 		Low: entity.GeoPoint{Lat: 11.85, Lng: 108.33}, High: entity.GeoPoint{Lat: 12.08, Lng: 108.58},
-	}, 10)
+	}}, 10)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(results) != 1 || results[0].PlaceID != "ChIJlake" || results[0].DisplayName != "Hồ Xuân Hương" || results[0].PrimaryType != "lake" || len(results[0].Types) != 2 {
+	if len(results) != 1 || results[0].PlaceID != "ChIJlake" || results[0].DisplayName != "Hồ Xuân Hương" || results[0].PrimaryType != "lake" || len(results[0].Types) != 2 || results[0].TimeZone != "Asia/Bangkok" {
 		t.Fatalf("results = %+v", results)
+	}
+}
+
+func TestSearchTextWithoutACountryHasNoRegion(t *testing.T) {
+	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		if region, ok := body["regionCode"]; ok {
+			t.Errorf("regionCode = %v", region)
+		}
+		_, _ = w.Write([]byte(`{}`))
+	})
+	if _, err := c.SearchText(context.Background(), "x", out.SearchArea{}, 10); err != nil {
+		t.Fatal(err)
 	}
 }
 

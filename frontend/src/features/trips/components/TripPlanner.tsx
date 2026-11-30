@@ -151,8 +151,13 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
     { icon: <Wallet className="size-3.5 text-pine" />, text: `${s.plan.budgets[trip.budget_level]} · ${s.plan.paces[trip.pace]}` },
   ];
 
+  // The last step is the cost estimate, which there is none of abroad.
+  const generatingStrings = cost ? s : { ...s, progress: s.progress.slice(0, -1) };
+
   const perPersonShort =
-    cost.per_person.min === cost.per_person.max
+    cost === null
+      ? null
+      : cost.per_person.min === cost.per_person.max
       ? formatVndShort(cost.per_person.min)
       : `${formatVndShort(cost.per_person.min)}–${formatVndShort(cost.per_person.max)}`;
 
@@ -267,11 +272,11 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
       </div>
 
       {!hasPlan || generatingAll ? (
-        <GeneratingPanel generating={planner.generate.isPending} onGenerate={() => planner.runGenerate(undefined)} strings={s} />
+        <GeneratingPanel generating={planner.generate.isPending} onGenerate={() => planner.runGenerate(undefined)} strings={generatingStrings} />
       ) : (
         <>
           {/* Mobile operational summary strip: validation + per-person budget in one tap without scrolling to the bottom */}
-          <div className="grid grid-cols-2 gap-2 lg:hidden">
+          <div className={cn("grid gap-2 lg:hidden", perPersonShort && "grid-cols-2")}>
             <button
               type="button"
               onClick={() => setSummaryOpen(true)}
@@ -292,19 +297,21 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setSummaryOpen(true)}
-              className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 py-2 text-left transition-colors hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
-            >
-              <span className="flex min-w-0 items-center gap-1.5">
-                <Wallet className="size-4 shrink-0 text-pine" aria-hidden />
-                <span className="truncate font-mono text-xs font-semibold tabular-nums text-foreground">
-                  {perPersonShort}
-                  <span className="font-sans font-normal text-muted-foreground">{s.perPerson}</span>
+            {perPersonShort && (
+              <button
+                type="button"
+                onClick={() => setSummaryOpen(true)}
+                className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 py-2 text-left transition-colors hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              >
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <Wallet className="size-4 shrink-0 text-pine" aria-hidden />
+                  <span className="truncate font-mono text-xs font-semibold tabular-nums text-foreground">
+                    {perPersonShort}
+                    <span className="font-sans font-normal text-muted-foreground">{s.perPerson}</span>
+                  </span>
                 </span>
-              </span>
-            </button>
+              </button>
+            )}
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.9fr)] lg:items-start lg:gap-10">
@@ -341,7 +348,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
               {days.map((d) => (
                 <TabsContent key={d.index} value={String(d.index)} className="mt-0">
                   {planner.generate.isPending && planner.generate.variables === d.index ? (
-                    <GeneratingPanel generating onGenerate={() => undefined} strings={s} />
+                    <GeneratingPanel generating onGenerate={() => undefined} strings={generatingStrings} />
                   ) : (
                     <DayTimeline
                       lang={lang}
@@ -368,7 +375,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
               <ReviewPanel days={days} violations={violations} onJump={jump} strings={s} />
               {!trip.destination.requested && <TransportSummary detail={detail} lang={lang} strings={s.transport} />}
               <StaySummary detail={detail} lang={lang} strings={s.stay} onInspectStay={setInspectedStay} />
-              <CostSummary cost={cost} strings={s} />
+              {cost && <CostSummary cost={cost} strings={s} />}
               {detail.attribution && (
                 <p className="text-xs text-muted-foreground">{t(s.attribution, { provider: detail.attribution.provider })}</p>
               )}
@@ -393,7 +400,7 @@ export function TripPlanner({ lang, tripId, autoGenerate, addPlaceId, strings: s
           </SheetHeader>
           <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-4">
             <ReviewPanel days={days} violations={violations} onJump={jump} strings={s} />
-            <CostSummary cost={cost} strings={s} />
+            {cost && <CostSummary cost={cost} strings={s} />}
             <StaySummary
               detail={detail}
               lang={lang}

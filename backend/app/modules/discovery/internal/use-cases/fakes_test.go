@@ -75,6 +75,20 @@ func (f *fakeDestinations) MarkPlacesDiscovered(_ context.Context, id string, at
 	return nil
 }
 
+func (f *fakeDestinations) SetGoogleTimeZone(_ context.Context, id, zone string, _, expires time.Time) error {
+	f.byID[id].GoogleTimeZone, f.byID[id].GoogleTimeZoneExpiresAt = zone, &expires
+	return nil
+}
+
+func (f *fakeDestinations) PurgeGoogleTimeZones(_ context.Context, now time.Time) error {
+	for _, d := range f.byID {
+		if d.GoogleTimeZoneExpiresAt != nil && !d.GoogleTimeZoneExpiresAt.After(now) {
+			d.GoogleTimeZone, d.GoogleTimeZoneExpiresAt = "", nil
+		}
+	}
+	return nil
+}
+
 func (f *fakeDestinations) Upsert(ctx context.Context, d *entity.Destination) (bool, error) {
 	existing, err := f.FindBySlug(ctx, d.Slug)
 	if err == nil {
@@ -325,17 +339,19 @@ type fakeGoogle struct {
 	details    map[string]*discoveryout.PlaceDetails // google place id → details
 	search     map[string][]discoveryout.PlaceDetails
 	businesses map[string][]discoveryout.BusinessDetails
+	areas      []discoveryout.SearchArea // of the Text Searches, in order
 	calls      int
 }
 
 func (f *fakeGoogle) Enabled() bool { return f.enabled }
 
-func (f *fakeGoogle) SearchText(_ context.Context, query string, _ entity.GeoBounds, _ int) ([]discoveryout.PlaceDetails, error) {
+func (f *fakeGoogle) SearchText(_ context.Context, query string, area discoveryout.SearchArea, _ int) ([]discoveryout.PlaceDetails, error) {
 	f.calls++
+	f.areas = append(f.areas, area)
 	return f.search[query], nil
 }
 
-func (f *fakeGoogle) SearchBusinesses(_ context.Context, query string, _ entity.GeoBounds, _ int) ([]discoveryout.BusinessDetails, error) {
+func (f *fakeGoogle) SearchBusinesses(_ context.Context, query string, _ discoveryout.SearchArea, _ int) ([]discoveryout.BusinessDetails, error) {
 	f.calls++
 	return f.businesses[query], nil
 }
@@ -536,8 +552,8 @@ func newFixture() *fixture {
 			"dest-da-lat": {
 				ID: "dest-da-lat", Slug: "da-lat", SlugEn: "dalat", Status: entity.DestinationPublished,
 				Name:      entity.LocalizedText{Vi: "Đà Lạt", En: "Da Lat"},
-				SearchKey: "dalat|dalat|dalat",
-				Bounds:    entity.GeoBounds{Low: entity.GeoPoint{Lat: 11.85, Lng: 108.33}, High: entity.GeoPoint{Lat: 12.08, Lng: 108.58}},
+				SearchKey: "dalat|dalat|dalat", CountryCode: "VN", TimeZone: "Asia/Ho_Chi_Minh",
+				Bounds: entity.GeoBounds{Low: entity.GeoPoint{Lat: 11.85, Lng: 108.33}, High: entity.GeoPoint{Lat: 12.08, Lng: 108.58}},
 			},
 			"dest-hoi-an": {ID: "dest-hoi-an", Slug: "hoi-an", SlugEn: "hoian", Status: entity.DestinationComingSoon, SearchKey: "hoian|hoian|hoian"},
 			"dest-draft":  {ID: "dest-draft", Slug: "draft-city", SlugEn: "draft-city", Status: entity.DestinationDraft, SearchKey: "draftcity"},

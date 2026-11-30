@@ -15,7 +15,16 @@ export const interests: TInterest[] = ["nature", "food", "cafe", "photo", "cultu
 export type TPriceRange = { min: number; max: number };
 
 /** requested: prepared on a traveller's request with places only (no stays or transport to choose). */
-export type TDestinationRef = { id: string; slug: string; slug_en: string; name: string; requested?: boolean };
+export type TDestinationRef = {
+  id: string;
+  slug: string;
+  slug_en: string;
+  name: string;
+  requested?: boolean;
+  /** Outside Vietnam: no cost estimate. */
+  abroad?: boolean;
+  country_code?: string;
+};
 
 export type TNotice = {
   code: "must_visit_closed" | "must_visit_no_time" | "must_visit_unknown";
@@ -182,7 +191,8 @@ export type TTripDetail = {
   trip: TTrip;
   days: TItineraryDay[];
   violations: TViolation[];
-  cost: TCostBreakdown;
+  /** null outside Vietnam (our prices are Vietnamese). */
+  cost: TCostBreakdown | null;
   attribution: TAttribution | null;
   constraints: {
     meals: { kind: string; start_min: number; end_min: number }[];

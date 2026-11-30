@@ -11,7 +11,7 @@ best places there (attractions, food, cafés, viewpoints, markets, nightlife, na
 ## Scope
 
 - **In:** destination catalog, place (POI) catalog per destination, Google Places sync, ranking, filters, place detail page.
-- **Out:** user-generated reviews (later), destinations outside Vietnam.
+- **Out:** user-generated reviews (later), curated content outside Vietnam (places on request only, E1-S12).
 
 ## Key decisions / constraints
 
@@ -181,7 +181,7 @@ trip, even when it is not one of the curated destinations.
   Capped at 50 a month and 5 per traveller a day; off the homepage grid and out of scheduled jobs (refreshed on use).
 - Built 2026-11-29: see "Destinations on request" below and `backend/README.md`.
 
-### E1-S12 — Destinations outside Vietnam (P1, next)
+### E1-S12 — Destinations outside Vietnam (P1) ✅
 
 **As a** traveller **I want** to search places abroad (e.g. Bangkok, Singapore) **so that** I can see places and get a
 basic itinerary there too, the same way as E1-S11.
@@ -202,6 +202,7 @@ basic itinerary there too, the same way as E1-S11.
 - Out of scope: curated content, stays, transport and photos for foreign destinations; per-country currencies.
 - Context (2026-11-29): dropping the restriction alone is small; the time-zone and cost points above are what keep
   foreign trips correct. See `pdm/README.md` §4 for the wider "other countries" discussion.
+- Built 2026-11-30: see "Destinations outside Vietnam" below and `backend/README.md`.
 
 ---
 
@@ -216,6 +217,24 @@ basic itinerary there too, the same way as E1-S11.
   planner (or the LLM when configured). Capped at 50 new destinations a month and 5 per traveller a day.
 - Requested destinations stay off the homepage grid and out of scheduled jobs; they are refreshed when used. Their
   coordinates are Google content: refreshed by place id before 30 days. Popular ones are candidates for curation.
+
+## Destinations outside Vietnam (2026-11-30)
+
+- **Search:** Geocoding is biased to Vietnam instead of restricted to it. A name matches a foreign destination in the
+  notebook only when it is the whole name ("York" is not New York); other scripts (東京) are searched as typed. A
+  landmark leads to a destination only in the same country (Johor Bahru is not in Singapore).
+- **Too broad:** countries and continents, and abroad any area over 400 km across (California). City-states (a country
+  under 100 km across: Singapore, Monaco) are fine.
+- **Time zone:** our own lookup (IANA `zone.tab`, by country and position) is stored for good; Google's `timeZone`
+  (same Text Search call, no extra cost) overrides it for at most 30 days, like all Google content. An IANA zone is
+  used rather than a UTC offset, which would be an hour off after a daylight-saving change. Once Google's answer has
+  expired (nobody looked at the destination for a month), a place near a zone border can be an hour off until it is
+  viewed again and refreshed (Nashville: our lookup says Eastern, Google says Central).
+- **Prices:** no cost estimate, ride fares, ride apps, taxis or transport page outside Vietnam; legs are estimated by
+  car. Amounts the traveller enters, group cost notes and settling up are unchanged.
+- **Maps** keep `region=VN` everywhere: it decides how Google draws disputed borders, so it must not follow the
+  destination's country. Text Search's `regionCode` does follow it.
+- Not checked against the live Google APIs yet: result quality of the English queries abroad.
 
 ## Destination photos (2026-11-29)
 

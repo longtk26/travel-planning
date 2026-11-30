@@ -15,9 +15,10 @@ func (uc *DiscoveryUseCases) GetPlaceDetail(ctx context.Context, placeID, lang s
 		return dto.PlaceDetailDto{}, err
 	}
 
+	now := uc.now()
 	var openNow *bool
 	if p.Snapshot != nil {
-		openNow = rules.IsOpenNow(p.Snapshot.OpeningHours, uc.now())
+		openNow = rules.IsOpenNow(p.Snapshot.OpeningHours, now, rules.Location(d, now))
 	}
 	return uc.mapper.PlaceToDetail(p, d, entity.ParseLang(lang), openNow), nil
 }

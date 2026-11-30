@@ -19,6 +19,9 @@ func (uc *TransportUseCases) GetGuide(ctx context.Context, destinationSlug, orig
 	if err != nil {
 		return transportin.DestinationGuide{}, err
 	}
+	if d.Abroad { // only Vietnamese prices, apps and operators are known
+		return transportin.DestinationGuide{}, exceptions.ErrNotFound("There is no transport information outside Vietnam", nil)
+	}
 	lang = normLang(lang)
 	g, err := uc.Guide(ctx, d.ID, origin, lang)
 	if err != nil {

@@ -59,24 +59,32 @@ Google-sourced fields come with `attribution: {provider: "Google Maps", required
 
 ### Destinations on request
 
-The homepage search ("Bạn muốn đi đâu?") finds any place in Vietnam. Known destinations match by name; anything else is
-looked up with the **Geocoding API** (one reserved call, `geocoding.request` SKU, 10,000 free/month, its own daily
+The homepage search ("Bạn muốn đi đâu?") finds any place, in Vietnam or abroad (E1-S12). Known destinations match by
+name; anything else is looked up with the **Geocoding API** (one reserved call, `geocoding.request` SKU, 10,000 free/month, its own daily
 budget; results cached ≤ 30 days in `geocode_cache`). A place inside one of our destinations (a landmark of Hà Nội)
 leads to that destination.
 
 | Endpoint | Notes |
 |---|---|
-| `GET /api/v1/destination-lookup?q=&lang=` | `{destinations, area, map_search, too_broad}`: known destinations, or a Google `area` (place id, name, province, center, viewport) not in the notebook |
+| `GET /api/v1/destination-lookup?q=&lang=` | `{destinations, area, map_search, too_broad}`: known destinations, or a Google `area` (place id, name, province, country, center, viewport) not in the notebook |
 | `POST /api/v1/destination-requests` | Signed in. `{place_id}` of a looked-up area → creates a destination (`origin = requested`, places only) and queues it; 202 `{slug, prep_state}`. 429 `REQUEST_CAP` (monthly cap, default 50) / `REQUEST_LIMIT` (5 per traveller per day) |
 
 The **preparer** runs inside the API process (`StartPreparer`, never in a request; `DESTINATION_REQUESTS_PREPARE=false`
 turns it off, `go run ./cmd/cli prepare-destinations` drains the queue by hand). Each pass refreshes Google coordinates
 due within 5 days (they are Google content, ≤ 30 days, refreshed by place id), then claims one destination
 (`SKIP LOCKED`) and runs the usual place discovery (7 Text Search calls): `queued → running → ready`, or `failed`
-(`quota`, `no_places`). Requested destinations are left out of the homepage list and of the scheduled jobs (discovery,
+(`quota`, `no_places`). Outside Vietnam the queries are in English and `regionCode` follows the destination's country.
+Requested destinations are left out of the homepage list and of the scheduled jobs (discovery,
 stays, rental shops, transport seeds); their places are re-discovered when someone views them and they are older than
 the refresh window. The overview adds `origin`, `prep_state`, `prep_error` and `place_id`; trips carry
 `destination.requested` (no stay or transport tabs). Planning uses the rule-based planner (no curated template).
+
+**Outside Vietnam.** Destinations have a `country_code` (ISO 3166-1 alpha-2, `''` when Google gives none) and a time
+zone used for "open now": `time_zone` is our own lookup (`pkg/timezone`, IANA `zone.tab`), overridden by
+`google_time_zone` until it expires (≤ 30 days, DB check; the preparer purges it). Cards, the overview and the lookup's
+`area` carry `country_code`; trips carry `destination.abroad` and `destination.country_code`. When `abroad`, `cost` and
+`estimate_per_person` are null, items only show amounts the traveller entered, legs have no fares, and the transport
+endpoints answer 404.
 
 ## Transport API (Epic 3)
 

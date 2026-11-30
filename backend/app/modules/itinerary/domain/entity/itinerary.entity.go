@@ -50,7 +50,7 @@ func (t LocalizedText) In(lang string) string {
 	return t.Vi
 }
 
-// Item is one time block. Times are minutes since midnight of the day, Asia/Ho_Chi_Minh.
+// Item is one time block. Times are minutes since midnight of the day, local to the destination.
 //
 // Google content is never stored here: a place item keeps only PlaceID; its name, location and hours are read
 // live from the catalog. Title and Location are the traveller's own text/pin for custom items.

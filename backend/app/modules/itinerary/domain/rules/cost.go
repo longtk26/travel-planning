@@ -77,6 +77,18 @@ func spend(p *entity.PlaceFacts, fallback PriceRange) (PriceRange, bool) {
 	return fallback, false
 }
 
+// OwnCost is the per-person amount the traveller entered for an item; ok is false when they entered none.
+func OwnCost(it *entity.Item) (PriceRange, bool) {
+	if it.CostMinVnd == nil {
+		return PriceRange{}, false
+	}
+	r := PriceRange{Min: *it.CostMinVnd, Max: *it.CostMinVnd}
+	if it.CostMaxVnd != nil && *it.CostMaxVnd >= r.Min {
+		r.Max = *it.CostMaxVnd
+	}
+	return r, true
+}
+
 // ItemCost returns the per-person cost of an item, its category and whether the amount is exact.
 func ItemCost(it *entity.Item, p *entity.PlaceFacts, budget entity.BudgetLevel) (PriceRange, CostCategory, bool) {
 	prices := pricesFor(budget)
@@ -98,13 +110,9 @@ func ItemCost(it *entity.Item, p *entity.PlaceFacts, budget entity.BudgetLevel) 
 	}
 
 	if it.CostMinVnd != nil {
-		r := PriceRange{Min: *it.CostMinVnd, Max: *it.CostMinVnd}
-		if it.CostMaxVnd != nil && *it.CostMaxVnd >= r.Min {
-			r.Max = *it.CostMaxVnd
-		}
+		r, _ := OwnCost(it)
 		return r, category, r.Min == r.Max
 	}
-
 	switch it.Type {
 	case entity.ItemMeal:
 		fallback := prices.Meal

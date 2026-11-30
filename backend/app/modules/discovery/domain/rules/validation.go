@@ -74,7 +74,12 @@ func ValidateDestination(d *entity.Destination) error {
 	if !d.Status.IsValid() {
 		errs = append(errs, fmt.Errorf("status %q is not valid", d.Status))
 	}
-	if d.Bounds.Low.Lat >= d.Bounds.High.Lat || d.Bounds.Low.Lng >= d.Bounds.High.Lng {
+	// An area across the 180° meridian has low.lng > high.lng (its width is then counted around the globe).
+	width := d.Bounds.High.Lng - d.Bounds.Low.Lng
+	if width < 0 {
+		width += 360
+	}
+	if d.Bounds.Low.Lat >= d.Bounds.High.Lat || width <= 0 || width > 180 {
 		errs = append(errs, errors.New("bounds.low must be south-west of bounds.high"))
 	}
 	for _, m := range d.BestMonths {
