@@ -3,7 +3,8 @@
 #   api        apply pending migrations (MIGRATE_ON_START=true by default), then run the HTTP API
 #   migrate    apply pending migrations and exit
 #   setup      migrate, seed and discover: the same steps as `make be` before the API starts (Google calls are
-#              capped by the app's monthly/daily budgets). Run it once per release as a one-off job.
+#              capped by the app's monthly/daily budgets). Safe to run on every release: seeds are upserts and
+#              discovery skips fresh destinations; a failed Google step is reported but never fails the release.
 #   worker     Google snapshot refresh + discovery for stale destinations every WORKER_EVERY (default 6h)
 #   cli ARGS   any CLI command, e.g. `cli google-usage`, `cli discover-places --destination da-lat --force`
 set -e
@@ -18,12 +19,13 @@ db_url() {
   fi
 }
 
-# Steps that call Google are skipped without a key (the app then runs on curated data only).
+# Steps that call Google are skipped without a key (the app then runs on curated data only). A failure (daily
+# budget reached, Google down) is reported and the rest continues: the worker retries stale destinations later.
 with_google() {
-  if [ -n "$GOOGLE_PLACES_API_KEY" ]; then
-    ./cli "$@"
-  else
+  if [ -z "$GOOGLE_PLACES_API_KEY" ]; then
     echo "GOOGLE_PLACES_API_KEY is empty: skipping $1"
+  elif ! ./cli "$@"; then
+    echo "WARNING: $1 failed; the worker retries it on its next pass" >&2
   fi
 }
 

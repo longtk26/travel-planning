@@ -5,7 +5,7 @@
 # Secrets (fly secrets set ... --app travel-planning), see backend/README.md "Deploy":
 #   DB_URL  postgresql://user:pass@host/db?sslmode=require  (app + migrations; Neon: the direct host, no "-pooler")
 #   GOOGLE_PLACES_API_KEY GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET ADMIN_EMAILS
-# First release only, after the first deploy: seed + discover places
+# Seeding runs on every deploy (release_command = setup); to rerun it by hand:
 #   fly ssh console --app travel-planning -C "docker-entrypoint setup"
 
 app = 'travel-planning'
@@ -16,10 +16,12 @@ primary_region = 'sin'
 
 [deploy]
   strategy = 'rolling'
-  release_command = 'migrate'
+  # Migrate, seed (upserts) and discover places for new/stale destinations before the new version starts.
+  release_command = 'setup'
+  release_command_timeout = '15m' # the first release discovers every destination on Google
 
 [env]
-  APP_BASE_URL = 'https://travel-planning.vercel.app'
+  APP_BASE_URL = 'https://travel-planning-vi.vercel.app'
   ENV = 'production'
   LOG_LEVEL = 'info'
   MIGRATE_ON_START = 'false'
