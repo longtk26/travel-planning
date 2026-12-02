@@ -57,6 +57,26 @@ The `/api/v1` rewrite is fixed at build time while server components read `API_B
 container the same value. Only the web container needs to be public: browsers reach the API through `/api/v1` on the
 site's own domain. Its health probe is `/favicon.ico`.
 
+### Fly.io (API) + Vercel (web)
+
+`backend/fly.toml` describes the API app (region `sin`); launch it from GitHub with `backend` as the working directory.
+The web app runs on Vercel.
+
+1. **Postgres**: any managed Postgres (Fly Managed Postgres, Neon, Supabase…). Set the API's secrets:
+   `fly secrets set DB_HOST=… DB_PORT=5432 DB_USER=… DB_PASSWORD=… DB_NAME=… DB_SSLMODE=require --app travel-planning-api`
+   (plus `DB_URL` if the password has special characters), and `GOOGLE_PLACES_API_KEY`, `GOOGLE_OAUTH_CLIENT_ID`,
+   `GOOGLE_OAUTH_CLIENT_SECRET`, `ADMIN_EMAILS`.
+2. **API** (`travel-planning-api`): each deploy runs `migrate` as the release command, then starts two processes from
+   the same image, `app` (HTTP API, always on: it prepares requested destinations in the background) and `worker`.
+3. **Seed once**: `fly ssh console --app travel-planning-api -C "docker-entrypoint setup"`.
+4. **Web on Vercel**: root directory `frontend`, environment variables `API_BASE_URL=https://travel-planning-api.fly.dev`
+   (used at build by the `/api/v1` rewrite and at runtime), `NEXT_PUBLIC_SITE_URL=https://<vercel domain>` and
+   `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY` (optional, homepage map). Redeploy after changing them.
+5. **`APP_BASE_URL`** in `backend/fly.toml` = the Vercel domain (Secure cookies, sign-in callback); redeploy the API.
+6. **Google sign-in**: add `https://<vercel domain>/api/v1/auth/google/callback` as an authorised redirect URI.
+
+App names are global on Fly: if you rename the API app, update `API_BASE_URL` on Vercel.
+
 ## Commands
 
 | Command | What it does |

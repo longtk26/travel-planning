@@ -31,7 +31,7 @@ make sync | make worker every=6h | make recompute destination=da-lat   # Google 
 make newmg name=add_x                                              # new SQL migration pair
 ```
 
-Deploy: `backend/Dockerfile` (API + CLI + migrations + seeds; entrypoint commands `api`, `migrate`, `setup`, `worker`, `cli …`), `frontend/Dockerfile` (Next.js standalone; `API_BASE_URL` is a build arg and a runtime env), and `docker-compose.deploy.yml` for a single server; see `backend/README.md` "Deploy".
+Deploy: `backend/Dockerfile` (API + CLI + migrations + seeds; entrypoint commands `api`, `migrate`, `setup`, `worker`, `cli …`), `frontend/Dockerfile` (Next.js standalone; `API_BASE_URL` is a build arg and a runtime env), and `docker-compose.deploy.yml` for a single server, or the API on Fly.io (`backend/fly.toml`) with the web app on Vercel; see `backend/README.md` "Deploy".
 
 The CLI (`go run ./cmd/cli <command>`) builds the same Fx container as the API via `app.BuildCLIContainer` but never starts HTTP. Without `GOOGLE_PLACES_API_KEY`, Google calls are skipped and places carry curated data only.
 

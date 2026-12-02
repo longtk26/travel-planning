@@ -1,0 +1,65 @@
+# Fly.io config for the Go API (+ background worker). Launch it with "backend" as the working directory.
+# The web app runs on Vercel with API_BASE_URL=https://<this app>.fly.dev. App names are global on Fly: if
+# "travel-planning-api" is taken, rename it here and in Vercel's API_BASE_URL.
+#
+# Secrets (fly secrets set ... --app travel-planning-api), see backend/README.md "Deploy":
+#   DB_HOST DB_PORT DB_USER DB_PASSWORD DB_NAME DB_SSLMODE  (and DB_URL if the password has special characters)
+#   GOOGLE_PLACES_API_KEY GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET ADMIN_EMAILS
+# First release only, after the first deploy: seed + discover places
+#   fly ssh console --app travel-planning-api -C "docker-entrypoint setup"
+
+app = "travel-planning-api"
+primary_region = "sin" # Singapore, closest to Vietnam
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  ENV = "production"
+  PORT = "8080"
+  LOG_LEVEL = "info"
+  MIGRATE_ON_START = "false" # the release command below migrates once per deploy
+  # The site's public URL (the web app on Vercel): Secure cookies, Google sign-in callback. Set it to your Vercel
+  # domain (or custom domain).
+  APP_BASE_URL = "https://travel-planning.vercel.app"
+  WORKER_EVERY = "6h"
+
+[deploy]
+  release_command = "migrate" # runs in a temporary machine before the new version starts
+  strategy = "rolling"
+
+# One image, two processes (entrypoint commands of backend/docker-entrypoint.sh).
+[processes]
+  app = "api"       # HTTP API; also prepares destinations requested from the homepage search in the background
+  worker = "worker" # Google snapshot refresh, discovery for stale destinations, purge of expired bank details
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Keep the API running: background work (requested destinations, admin counters) lives in the process.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    grace_period = "20s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  processes = ["app"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+  processes = ["worker"]
