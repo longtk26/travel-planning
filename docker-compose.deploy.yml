@@ -1,0 +1,83 @@
+# Example single-server deployment: Postgres + API + background worker + Next.js.
+#
+#   cp backend/.env.example backend/.env.production   # fill in secrets; ENV=production; see backend/README.md "Deploy"
+#   cp .env.example .env                               # SITE_URL and the Maps Embed key for the web build
+#   docker compose -f docker-compose.deploy.yml up -d --build
+#   docker compose -f docker-compose.deploy.yml run --rm setup   # once per release: seed + discover places
+#
+# Only "web" is published: the browser reaches the API through the web container's /api/v1 rewrite, so the API stays
+# on the private network. Put HTTPS in front of port 3000 (Caddy, nginx, a cloud load balancer): with ENV=production
+# the session cookies are Secure and Google sign-in needs https://<your domain>/api/v1/auth/google/callback.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: ${DB_NAME:-travel_planning}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-travel_planning}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    image: travel-planning-api
+    restart: unless-stopped
+    command: ["api"] # applies pending migrations, then serves on :8080
+    env_file: ./backend/.env.production
+    environment: &db
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-travel_planning}
+      DB_SSLMODE: disable
+      DB_URL: "" # built from DB_* by the entrypoint
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker: # Google snapshot refresh + discovery for stale destinations, every 6 hours
+    image: travel-planning-api
+    restart: unless-stopped
+    command: ["worker"]
+    env_file: ./backend/.env.production
+    environment: *db
+    depends_on:
+      api:
+        condition: service_healthy
+
+  setup: # one-off: docker compose -f docker-compose.deploy.yml run --rm setup
+    image: travel-planning-api
+    command: ["setup"]
+    env_file: ./backend/.env.production
+    environment: *db
+    profiles: ["setup"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        API_BASE_URL: http://api:8080
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:?set SITE_URL in .env, e.g. https://example.com}
+        NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY: ${MAPS_EMBED_API_KEY:-}
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://api:8080 # must match the build arg (the rewrite is fixed at build time)
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

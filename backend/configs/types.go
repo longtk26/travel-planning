@@ -14,6 +14,7 @@ type DatabaseConfig struct {
 	User     string `mapstructure:"DB_USER"`
 	Password string `mapstructure:"DB_PASSWORD"`
 	Name     string `mapstructure:"DB_NAME"`
+	SSLMode  string `mapstructure:"DB_SSLMODE"` // disable (local) | require | verify-full (managed Postgres)
 }
 
 type GooglePlacesConfig struct {

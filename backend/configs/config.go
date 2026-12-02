@@ -30,6 +30,7 @@ func LoadConfig() *Config {
 			User:     getEnv("DB_USER", "postgres"),
 			Password: getEnv("DB_PASSWORD", "postgres"),
 			Name:     getEnv("DB_NAME", "travel_planning"),
+			SSLMode:  getEnv("DB_SSLMODE", "disable"),
 		},
 		GooglePlaces: GooglePlacesConfig{
 			APIKey:          getEnv("GOOGLE_PLACES_API_KEY", ""),

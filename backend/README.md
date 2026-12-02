@@ -25,6 +25,38 @@ the CLI/worker only (never on a visitor request) and refreshes a destination aft
 (`make import`, e.g. `seeds/places/da-lat.csv`) is an optional editorial layer that discovery never overwrites.
 Without `GOOGLE_PLACES_API_KEY`, discovery is skipped.
 
+## Deploy (Docker)
+
+Two images, built from `backend/Dockerfile` and `frontend/Dockerfile`; `docker-compose.deploy.yml` at the repo root wires
+them for a single server (Postgres + API + worker + web) and documents the steps.
+
+**API image** (`docker build -t travel-planning-api backend`): the API and the CLI, migrations and seeds. Its
+entrypoint takes a command:
+
+| Command | What it does |
+|---|---|
+| `api` (default) | Applies pending migrations (`MIGRATE_ON_START=true`), then serves on `$PORT` (8080). `GET /healthz` for probes |
+| `migrate` | Applies migrations and exits |
+| `setup` | Migrate, seed destinations/templates/transport/areas and discover places, rentals and stays on Google (skipped without a key). The production counterpart of `make be`'s setup: run it once per release as a one-off job |
+| `worker` | `sync-places` every `WORKER_EVERY` (6h): Google snapshot refresh + discovery for stale destinations |
+| `cli …` | Any CLI command, e.g. `cli google-usage` |
+
+Production settings on top of `.env.example`:
+
+- `ENV=production` (Secure cookies: serve the site over **HTTPS**), `APP_BASE_URL=https://<your domain>`.
+- Google sign-in: add `https://<your domain>/api/v1/auth/google/callback` as an authorised redirect URI.
+- Database: `DB_HOST/PORT/USER/PASSWORD/NAME`, `DB_SSLMODE=require` for managed Postgres. Migrations use `DB_URL` when
+  set, else a URL built from `DB_*` (set `DB_URL` yourself if the password has special characters).
+- `GOOGLE_PLACES_API_KEY` (Places API (New) + Geocoding API enabled) — the monthly caps keep usage in the free tier.
+- Destinations on request are prepared by the API process (`DESTINATION_REQUESTS_PREPARE=true`); with several API
+  replicas each claims work safely.
+
+**Web image** (`frontend/Dockerfile`, Next.js standalone server on :3000): build args `API_BASE_URL` (how the web
+container reaches the API, e.g. `http://api:8080`), `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY`.
+The `/api/v1` rewrite is fixed at build time while server components read `API_BASE_URL` at runtime, so give the
+container the same value. Only the web container needs to be public: browsers reach the API through `/api/v1` on the
+site's own domain. Its health probe is `/favicon.ico`.
+
 ## Commands
 
 | Command | What it does |

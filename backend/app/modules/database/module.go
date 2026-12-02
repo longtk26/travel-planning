@@ -15,12 +15,13 @@ import (
 )
 
 func InitDatabaseConnection(config *configs.Config, logger zerolog.Logger) (*gorm.DB, error) {
-	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=disable TimeZone=UTC",
+	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=%s TimeZone=UTC",
 		config.Database.Host,
 		config.Database.User,
 		config.Database.Password,
 		config.Database.Name,
 		config.Database.Port,
+		config.Database.SSLMode,
 	)
 	logger.Info().Msg("Connecting to the database...")
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{

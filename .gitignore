@@ -1,0 +1,4 @@
+# Deployment settings for docker-compose.deploy.yml (secrets): never commit
+.env
+.env.*
+!.env.example

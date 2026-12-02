@@ -34,6 +34,7 @@ func NewGinEngine(sessions middlewares.SessionResolver, recorder middlewares.Req
 	gin.Use(middlewares.Session(sessions, middlewares.SessionCookieSettings{
 		MaxAge: config.Auth.SessionMaxAge, Secure: config.Auth.CookieSecure,
 	}))
+	gin.GET("/healthz", healthz)
 	return gin
 }
 
@@ -57,4 +58,9 @@ func RunHTTPServer(lifecycle fx.Lifecycle, server *http.Server) {
 			return server.Shutdown(ctx)
 		},
 	})
+}
+
+// healthz answers liveness probes from load balancers and container platforms (no database or Google call).
+func healthz(c *gin.Context) {
+	c.JSON(http.StatusOK, map[string]string{"status": "ok"})
 }
