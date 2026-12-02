@@ -25,6 +25,7 @@ func LoadConfig() *Config {
 			LogLevel: getEnv("LOG_LEVEL", "info"),
 		},
 		Database: DatabaseConfig{
+			URL:      getEnv("DB_URL", ""),
 			Host:     getEnv("DB_HOST", "localhost"),
 			Port:     getEnv("DB_PORT", "5432"),
 			User:     getEnv("DB_USER", "postgres"),

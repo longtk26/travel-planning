@@ -2,6 +2,11 @@
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
+# Secrets (fly secrets set ... --app travel-planning), see backend/README.md "Deploy":
+#   DB_URL  postgresql://user:pass@host/db?sslmode=require  (app + migrations; Neon: the direct host, no "-pooler")
+#   GOOGLE_PLACES_API_KEY GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET ADMIN_EMAILS
+# First release only, after the first deploy: seed + discover places
+#   fly ssh console --app travel-planning -C "docker-entrypoint setup"
 
 app = 'travel-planning'
 primary_region = 'sin'

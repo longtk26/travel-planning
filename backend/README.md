@@ -45,8 +45,9 @@ Production settings on top of `.env.example`:
 
 - `ENV=production` (Secure cookies: serve the site over **HTTPS**), `APP_BASE_URL=https://<your domain>`.
 - Google sign-in: add `https://<your domain>/api/v1/auth/google/callback` as an authorised redirect URI.
-- Database: `DB_HOST/PORT/USER/PASSWORD/NAME`, `DB_SSLMODE=require` for managed Postgres. Migrations use `DB_URL` when
-  set, else a URL built from `DB_*` (set `DB_URL` yourself if the password has special characters).
+- Database: either `DB_URL` (e.g. `postgresql://user:pass@host/db?sslmode=require`; used by the app and the
+  migrations, special characters in the password URL-encoded) or `DB_HOST/PORT/USER/PASSWORD/NAME` with
+  `DB_SSLMODE=require` for managed Postgres. On Neon, use the direct host (no `-pooler`): migrations take a session lock.
 - `GOOGLE_PLACES_API_KEY` (Places API (New) + Geocoding API enabled) — the monthly caps keep usage in the free tier.
 - Destinations on request are prepared by the API process (`DESTINATION_REQUESTS_PREPARE=true`); with several API
   replicas each claims work safely.
@@ -62,14 +63,13 @@ site's own domain. Its health probe is `/favicon.ico`.
 `backend/fly.toml` describes the API app (region `sin`); launch it from GitHub with `backend` as the working directory.
 The web app runs on Vercel.
 
-1. **Postgres**: any managed Postgres (Fly Managed Postgres, Neon, Supabase…). Set the API's secrets:
-   `fly secrets set DB_HOST=… DB_PORT=5432 DB_USER=… DB_PASSWORD=… DB_NAME=… DB_SSLMODE=require --app travel-planning-api`
-   (plus `DB_URL` if the password has special characters), and `GOOGLE_PLACES_API_KEY`, `GOOGLE_OAUTH_CLIENT_ID`,
-   `GOOGLE_OAUTH_CLIENT_SECRET`, `ADMIN_EMAILS`.
-2. **API** (`travel-planning-api`): each deploy runs `migrate` as the release command, then starts two processes from
+1. **Postgres**: any managed Postgres (Neon, Supabase, Fly Managed Postgres…). Set the API's secrets:
+   `fly secrets set DB_URL='postgresql://…?sslmode=require' --app travel-planning` (Neon: the direct host, no
+   `-pooler`), and `GOOGLE_PLACES_API_KEY`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `ADMIN_EMAILS`.
+2. **API** (`travel-planning`): each deploy runs `migrate` as the release command, then starts two processes from
    the same image, `app` (HTTP API, always on: it prepares requested destinations in the background) and `worker`.
-3. **Seed once**: `fly ssh console --app travel-planning-api -C "docker-entrypoint setup"`.
-4. **Web on Vercel**: root directory `frontend`, environment variables `API_BASE_URL=https://travel-planning-api.fly.dev`
+3. **Seed once**: `fly ssh console --app travel-planning -C "docker-entrypoint setup"`.
+4. **Web on Vercel**: root directory `frontend`, environment variables `API_BASE_URL=https://travel-planning.fly.dev`
    (used at build by the `/api/v1` rewrite and at runtime), `NEXT_PUBLIC_SITE_URL=https://<vercel domain>` and
    `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY` (optional, homepage map). Redeploy after changing them.
 5. **`APP_BASE_URL`** in `backend/fly.toml` = the Vercel domain (Secure cookies, sign-in callback); redeploy the API.

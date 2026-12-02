@@ -9,6 +9,7 @@ type ServerConfig struct {
 }
 
 type DatabaseConfig struct {
+	URL      string `mapstructure:"DB_URL"` // when set, used instead of the DB_* fields below (and by migrations)
 	Host     string `mapstructure:"DB_HOST"`
 	Port     string `mapstructure:"DB_PORT"`
 	User     string `mapstructure:"DB_USER"`
